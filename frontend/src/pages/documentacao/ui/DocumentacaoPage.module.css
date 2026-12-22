@@ -1,0 +1,7 @@
+.frame {
+  display: block;
+  width: 100%;
+  /* Altura da janela menos o padding de 32px em cima e embaixo do <main> */
+  height: calc(100vh - 64px);
+  border: 0;
+}

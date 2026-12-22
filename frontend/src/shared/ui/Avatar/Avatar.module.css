@@ -1,0 +1,26 @@
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  user-select: none;
+}
+
+.workspace {
+  width: 30px;
+  height: 33px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-strong);
+  color: var(--color-avatar-workspace-text);
+  font-size: 16px;
+}
+
+.user {
+  width: 29px;
+  height: 29px;
+  border-radius: var(--radius-full);
+  background: var(--color-avatar-bg);
+  color: var(--color-avatar-text);
+  font-size: var(--font-size-xs);
+}

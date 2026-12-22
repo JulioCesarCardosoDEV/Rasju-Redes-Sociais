@@ -1,0 +1,38 @@
+.root {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 14px 11px;
+  border-radius: var(--radius-md);
+  text-align: left;
+}
+
+.root:hover {
+  background: var(--color-surface);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.type {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-subtle);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+  stroke-width: 1.6;
+}

@@ -1,0 +1,29 @@
+# Banco de dados local do Rasju (PostgreSQL 17).
+# Uso, a partir da pasta backend:
+#   docker compose up -d      -> sobe o banco em segundo plano
+#   docker compose down       -> para o banco (os dados continuam salvos no volume)
+#   docker compose down -v    -> para o banco e APAGA os dados
+#
+# As variáveis vêm do arquivo .env (que não vai para o Git).
+
+services:
+  postgres:
+    image: postgres:17
+    container_name: rasju-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rasju}
+      POSTGRES_USER: ${POSTGRES_USER:-rasju}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no arquivo .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - rasju-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rasju} -d ${POSTGRES_DB:-rasju}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  rasju-pgdata:
