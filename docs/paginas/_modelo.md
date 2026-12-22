@@ -11,8 +11,8 @@ Uma ou duas frases: para que serve a tela e quem a usa.
 | Item | Valor |
 |---|---|
 | Rota | `/exemplo` |
-| Código | `frontend/src/pages/exemplo/` |
-| Página principal | `ui/ExemploPage.tsx` |
+| Código | `frontend/src/paginas/exemplo/` |
+| Página principal | `interface/ExemploPage.tsx` |
 | Item no menu | Sim/Não (qual seção) |
 
 ## O que a tela mostra

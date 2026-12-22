@@ -1,11 +1,11 @@
-# Componentes compartilhados (`shared/ui`)
+# Componentes compartilhados (`compartilhado/ui`)
 
-Pasta: `frontend/src/shared/ui/`
+Pasta: `frontend/src/compartilhado/interface/`
 
 Peças genéricas, sem regra de negócio, que servem em qualquer tela. Importe sempre pelo índice:
 
 ```ts
-import { Avatar, Badge, Logo } from '@/shared/ui'
+import { Avatar, Badge, Logo } from '@/compartilhado/ui'
 ```
 
 | Componente | Props | O que é |
@@ -13,8 +13,8 @@ import { Avatar, Badge, Logo } from '@/shared/ui'
 | `Avatar` | `initials`, `variant` (`'user'` círculo, `'workspace'` quadrado arredondado) | Iniciais em fundo colorido |
 | `Badge` | `children` | Etiqueta pequena com um valor, como o "12" ao lado de Publicações |
 | `Logo` | `size` (padrão 40) | Quadrado azul com o "H" vazado |
-| `LinkedinIcon` | `size`, `className` | Ícone de marca do LinkedIn (o Lucide não tem ícones de marca) |
-| `PagePlaceholder` | `title` | Conteúdo provisório das telas ainda não construídas |
+| `IconeLinkedin` | `size`, `className` | Ícone de marca do LinkedIn (o Lucide não tem ícones de marca) |
+| `PlaceholderPagina` | `title` | Conteúdo provisório das telas ainda não construídas |
 
 ## Como ler as props
 
@@ -77,8 +77,8 @@ className={`${styles.avatar} ${styles[variant]}`}
 | `Avatar` | `<Avatar initials="S." variant="workspace" />` | `initials` |
 | `Badge` | `<Badge>12</Badge>` | `children` |
 | `Logo` | `<Logo />` ou `<Logo size={60} />` | não (`size` = 40) |
-| `LinkedinIcon` | `<LinkedinIcon size={20} />` | não (`size` = 17) |
-| `PagePlaceholder` | `<PagePlaceholder title="Contatos" />` | `title` |
+| `IconeLinkedin` | `<IconeLinkedin size={20} />` | não (`size` = 17) |
+| `PlaceholderPagina` | `<PlaceholderPagina title="Contatos" />` | `title` |
 
 Regra prática: **se a prop não tem `?`, ela é obrigatória.**
 
@@ -92,6 +92,6 @@ Cada componente fica em sua pasta com o `.tsx` e o `.module.css`.
 
 ## Adicionar um componente
 
-1. Crie `shared/ui/NomeDoComponente/NomeDoComponente.tsx` e `.module.css`.
-2. Exporte em `shared/ui/index.ts`.
+1. Crie `compartilhado/interface/NomeDoComponente/NomeDoComponente.tsx` e `.module.css`.
+2. Exporte em `compartilhado/interface/index.ts`.
 3. Registre nesta tabela.

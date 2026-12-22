@@ -1,0 +1,27 @@
+import { createBrowserRouter, Navigate } from 'react-router'
+
+import { PaginaCalendario } from '@/paginas/calendario'
+import { PaginaConfiguracoes } from '@/paginas/configuracoes'
+import { PaginaContatos } from '@/paginas/contatos'
+import { PaginaDesempenho } from '@/paginas/desempenho'
+import { PaginaPublicacoes } from '@/paginas/publicacoes'
+import { PaginaVisaoGeral } from '@/paginas/visao-geral'
+import { ROTAS } from '@/compartilhado/configuracao'
+import { LayoutAplicativo } from '@/widgets/layout-aplicativo'
+import { PaginaDocumentacao } from '@/paginas/documentacao'
+
+export const roteador = createBrowserRouter([
+  {
+    element: <LayoutAplicativo />,
+    children: [
+      { index: true, element: <Navigate to={ROTAS.visaoGeral} replace /> },
+      { path: ROTAS.visaoGeral, element: <PaginaVisaoGeral /> },
+      { path: ROTAS.desempenho, element: <PaginaDesempenho /> },
+      { path: ROTAS.publicacoes, element: <PaginaPublicacoes /> },
+      { path: ROTAS.calendario, element: <PaginaCalendario /> },
+      { path: ROTAS.contatos, element: <PaginaContatos /> },
+      { path: ROTAS.configuracoes, element: <PaginaConfiguracoes /> },
+      { path: ROTAS.documentacao, element: <PaginaDocumentacao /> },
+    ],
+  },
+])

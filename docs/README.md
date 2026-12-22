@@ -9,7 +9,7 @@ Documentação do projeto, em Markdown. Fica na raiz, ao lado de `frontend/`, po
 | [arquitetura.md](arquitetura.md) | Como o código é organizado (camadas, slices, segments) e as regras de import |
 | [design-tokens.md](design-tokens.md) | Cores, fontes, espaçamentos e raios do sistema |
 | [componentes/shared-ui.md](componentes/shared-ui.md) | Componentes genéricos reutilizáveis (Avatar, Badge, Logo...) |
-| [widgets/sidebar.md](widgets/sidebar.md) | Barra lateral: partes, dados e comportamento |
+| [widgets/barra-lateral.md](widgets/barra-lateral.md) | Barra lateral: partes, dados e comportamento |
 | [widgets/app-layout.md](widgets/app-layout.md) | Estrutura comum a todas as telas |
 | [paginas/README.md](paginas/README.md) | Lista de telas, rotas e onde achar cada uma |
 | [guias/adicionar-pagina.md](guias/adicionar-pagina.md) | Passo a passo para criar uma nova tela |

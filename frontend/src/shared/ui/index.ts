@@ -1,5 +1,0 @@
-export { Avatar } from './Avatar/Avatar'
-export { Badge } from './Badge/Badge'
-export { LinkedinIcon } from './LinkedinIcon/LinkedinIcon'
-export { Logo } from './Logo/Logo'
-export { PagePlaceholder } from './PagePlaceholder/PagePlaceholder'

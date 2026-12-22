@@ -1,0 +1,5 @@
+export { Avatar } from './Avatar/Avatar'
+export { Badge } from './Badge/Badge'
+export { IconeLinkedin } from './IconeLinkedin/IconeLinkedin'
+export { Logo } from './Logo/Logo'
+export { PlaceholderPagina } from './PlaceholderPagina/PlaceholderPagina'

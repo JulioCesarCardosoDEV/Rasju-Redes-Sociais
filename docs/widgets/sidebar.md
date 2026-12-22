@@ -1,22 +1,22 @@
 # Barra lateral (sidebar)
 
-Pasta: `frontend/src/widgets/sidebar/`
+Pasta: `frontend/src/widgets/barra-lateral/`
 Uso: aparece em todas as telas, dentro do [app-layout](app-layout.md).
 
 ## Estrutura de arquivos
 
 ```
-widgets/sidebar/
-├── index.ts                     exporta só <Sidebar />
+widgets/barra-lateral/
+├── index.ts                     exporta só <BarraLateral />
 ├── model/
 │   ├── navigation.ts            itens do menu e redes
 │   └── mock.ts                  workspace e usuário (dados fictícios)
-└── ui/
-    ├── Sidebar.tsx              monta tudo
-    ├── SidebarItem.tsx          cada linha clicável do menu
-    ├── WorkspaceSwitcher.tsx    card "Studio Social"
-    ├── HelpCard.tsx             card "Conexões que vão além"
-    └── UserMenu.tsx             usuário no rodapé
+└── interface/
+    ├── BarraLateral.tsx              monta tudo
+    ├── ItemBarraLateral.tsx          cada linha clicável do menu
+    ├── TrocadorEspaco.tsx    card "Studio Social"
+    ├── CartaoAjuda.tsx             card "Conexões que vão além"
+    └── MenuUsuario.tsx             usuário no rodapé
     (cada .tsx tem um .module.css com o mesmo nome)
 ```
 
@@ -25,29 +25,29 @@ widgets/sidebar/
 | Bloco | Componente | Observações |
 |---|---|---|
 | Logo | `Logo` (shared) | |
-| Workspace | `WorkspaceSwitcher` | Nome, descrição e seta. Ainda sem ação ao clicar |
-| **Principal** | `SidebarItem` × 5 | Visão geral, Desempenho, Publicações (com contador), Calendário, Contatos |
-| **Suas redes** | `SidebarItem` | LinkedIn com ponto verde (conectado). O botão `+` ainda não faz nada |
-| Card de ajuda | `HelpCard` | Link "Explore a central de ajuda" |
-| Rodapé | `SidebarItem` × 2 | Configurações (tela) e Central de ajuda (link externo) |
-| Usuário | `UserMenu` | Avatar, nome e tipo de conta. Ainda sem ação ao clicar |
+| Workspace | `TrocadorEspaco` | Nome, descrição e seta. Ainda sem ação ao clicar |
+| **Principal** | `ItemBarraLateral` × 5 | Visão geral, Desempenho, Publicações (com contador), Calendário, Contatos |
+| **Suas redes** | `ItemBarraLateral` | LinkedIn com ponto verde (conectado). O botão `+` ainda não faz nada |
+| Card de ajuda | `CartaoAjuda` | Link "Explore a central de ajuda" |
+| Rodapé | `ItemBarraLateral` × 2 | Configurações (tela) e Central de ajuda (link externo) |
+| Usuário | `MenuUsuario` | Avatar, nome e tipo de conta. Ainda sem ação ao clicar |
 
 ## Onde mudar cada coisa
 
 | Quero... | Edite |
 |---|---|
-| Adicionar, remover ou renomear item do menu principal | `model/navigation.ts` → `mainNavigation` |
-| Adicionar uma rede social | `model/navigation.ts` → `networks` |
+| Adicionar, remover ou renomear item do menu principal | `model/navigation.ts` → `navegacaoPrincipal` |
+| Adicionar uma rede social | `model/navigation.ts` → `redes` |
 | Trocar nome do workspace ou do usuário | `model/mock.ts` |
 | Mudar o contador de Publicações | `model/navigation.ts` (campo `badge`, hoje fixo em 12) |
-| Mudar cores ou espaçamentos | `shared/styles/tokens.css` (veja [design-tokens](../design-tokens.md)) |
-| Mudar a URL da central de ajuda | `shared/config/routes.ts` → `HELP_CENTER_URL` |
-| Mudar largura da barra | `--sidebar-width` em `tokens.css` |
+| Mudar cores ou espaçamentos | `compartilhado/styles/tokens.css` (veja [design-tokens](../design-tokens.md)) |
+| Mudar a URL da central de ajuda | `compartilhado/config/routes.ts` → `URL_CENTRAL_AJUDA` |
+| Mudar largura da barra | `--largura-barra-lateral` em `tokens.css` |
 
 ## Comportamento
 
-- **Item ativo:** o `SidebarItem` com `to` usa `NavLink`, do React Router, que sabe qual rota está aberta. O ativo ganha fundo azul claro, texto azul em negrito e uma barra de 3px na borda esquerda da barra lateral.
-- **Três tipos de item**, escolhidos pelas props do `SidebarItem`:
+- **Item ativo:** o `ItemBarraLateral` com `to` usa `NavLink`, do React Router, que sabe qual rota está aberta. O ativo ganha fundo azul claro, texto azul em negrito e uma barra de 3px na borda esquerda da barra lateral.
+- **Três tipos de item**, escolhidos pelas props do `ItemBarraLateral`:
   - `to="/rota"`: link interno
   - `href="https://..."`: link externo (abre em nova aba)
   - nenhuma das duas: botão

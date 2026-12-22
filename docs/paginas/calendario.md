@@ -8,14 +8,14 @@ Tela de calendário do sistema, acessada pelo item **Calendário** da seção Pr
 
 | Item | Valor |
 |---|---|
-| Rota | `/calendario` (`ROUTES.calendario`) |
-| Código | `frontend/src/pages/calendario/` |
-| Página principal | `ui/CalendarioPage.tsx` |
-| Item no menu | Sim, seção Principal (`widgets/sidebar/model/navigation.ts`) |
+| Rota | `/calendario` (`ROTAS.calendario`) |
+| Código | `frontend/src/paginas/calendario/` |
+| Página principal | `interface/PaginaCalendario.tsx` |
+| Item no menu | Sim, seção Principal (`widgets/barra-lateral/model/navigation.ts`) |
 
 ## O que a tela mostra
 
-Hoje, só o título "Calendário" e o aviso "Esta tela ainda será construída", pelo componente `PagePlaceholder`.
+Hoje, só o título "Calendário" e o aviso "Esta tela ainda será construída", pelo componente `PlaceholderPagina`.
 
 ## Dados
 

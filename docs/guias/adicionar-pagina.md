@@ -4,10 +4,10 @@ Exemplo: criar a tela **Relatórios** em `/relatorios`.
 
 ## 1. Criar a rota
 
-Em `frontend/src/shared/config/routes.ts`:
+Em `frontend/src/compartilhado/config/routes.ts`:
 
 ```ts
-export const ROUTES = {
+export const ROTAS = {
   // ...
   relatorios: '/relatorios',
 } as const
@@ -16,46 +16,46 @@ export const ROUTES = {
 ## 2. Criar a página
 
 ```
-frontend/src/pages/relatorios/
+frontend/src/paginas/relatorios/
 ├── index.ts
-└── ui/
+└── interface/
     └── RelatoriosPage.tsx
 ```
 
-`ui/RelatoriosPage.tsx`:
+`interface/RelatoriosPage.tsx`:
 
 ```tsx
-import { PagePlaceholder } from '@/shared/ui'
+import { PlaceholderPagina } from '@/compartilhado/ui'
 
 export function RelatoriosPage() {
-  return <PagePlaceholder title="Relatórios" />
+  return <PlaceholderPagina title="Relatórios" />
 }
 ```
 
 `index.ts`:
 
 ```ts
-export { RelatoriosPage } from './ui/RelatoriosPage'
+export { RelatoriosPage } from './interface/RelatoriosPage'
 ```
 
-## 3. Registrar no router
+## 3. Registrar no roteador
 
 Em `frontend/src/app/router.tsx`, importe a página e adicione dentro de `children`:
 
 ```tsx
-import { RelatoriosPage } from '@/pages/relatorios'
+import { RelatoriosPage } from '@/paginas/relatorios'
 
-{ path: ROUTES.relatorios, element: <RelatoriosPage /> },
+{ path: ROTAS.relatorios, element: <RelatoriosPage /> },
 ```
 
 ## 4. Colocar no menu lateral (se for o caso)
 
-Em `frontend/src/widgets/sidebar/model/navigation.ts`, adicione em `mainNavigation`:
+Em `frontend/src/widgets/barra-lateral/model/navigation.ts`, adicione em `navegacaoPrincipal`:
 
 ```ts
 import { FileChartColumn } from 'lucide-react'
 
-{ label: 'Relatórios', to: ROUTES.relatorios, icon: FileChartColumn },
+{ label: 'Relatórios', to: ROTAS.relatorios, icon: FileChartColumn },
 ```
 
 Ícones disponíveis: https://lucide.dev/icons
@@ -76,6 +76,6 @@ npm run lint
 
 ## Erros comuns
 
-- **Tela abre em branco ou 404:** esqueceu o passo 3 (router).
-- **Item do menu não fica azul:** o `to` do menu deve ser exatamente o mesmo caminho da rota. Use sempre `ROUTES`.
+- **Tela abre em branco ou 404:** esqueceu o passo 3 (roteador).
+- **Item do menu não fica azul:** o `to` do menu deve ser exatamente o mesmo caminho da rota. Use sempre `ROTAS`.
 - **Erro de import `@/...`:** reinicie o `npm run dev` e confira o `tsconfig.app.json`.

@@ -1,0 +1,1 @@
+export { PaginaDocumentacao } from './interface/PaginaDocumentacao'

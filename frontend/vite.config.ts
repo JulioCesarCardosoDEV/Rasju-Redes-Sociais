@@ -11,7 +11,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      // "@/shared/ui" -> "src/shared/ui"
+      // "@/compartilhado/interface" -> "src/compartilhado/interface"
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },

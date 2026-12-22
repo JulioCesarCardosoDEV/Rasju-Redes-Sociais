@@ -1,6 +1,6 @@
 # Design tokens
 
-Arquivo: `frontend/src/shared/styles/tokens.css`
+Arquivo: `frontend/src/compartilhado/styles/tokens.css`
 
 É o único lugar onde cores, fontes, espaçamentos e raios são definidos. Os componentes usam `var(--nome)`. Para mudar a identidade visual, edite só esse arquivo.
 
@@ -13,7 +13,7 @@ Arquivo: `frontend/src/shared/styles/tokens.css`
 
 ## `tokens.css` e `global.css`: qual a diferença?
 
-São dois arquivos em `frontend/src/shared/styles/`, com papéis diferentes.
+São dois arquivos em `frontend/src/compartilhado/styles/`, com papéis diferentes.
 
 | | `tokens.css` | `global.css` |
 |---|---|---|
@@ -31,7 +31,7 @@ Em vez de escrever `#27689b` em vários arquivos, damos um **nome** ao valor e u
 /* tokens.css: define uma vez */
 --color-primary: #27689b;
 
-/* Badge.module.css, SidebarItem.module.css...: usam o nome */
+/* Badge.module.css, ItemBarraLateral.module.css...: usam o nome */
 color: var(--color-primary);
 ```
 
@@ -120,7 +120,7 @@ Fonte: **Inter** (variável), com fallback para a fonte do sistema.
 
 ## Layout
 
-`--sidebar-width`: 230px
+`--largura-barra-lateral`: 230px
 
 ## Como adicionar um token
 

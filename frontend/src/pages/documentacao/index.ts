@@ -1,1 +1,0 @@
-export { DocumentacaoPage } from './ui/DocumentacaoPage'
