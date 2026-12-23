@@ -1,24 +1,41 @@
+import { useId } from 'react'
+
+import styles from './Logo.module.css'
+
 interface LogoProps {
   size?: number
 }
 
-/** Logo do Rasju Redes Sociais (quadrado azul com o "H" vazado). */
+/*
+  Logo do Rasju Redes Sociais: quadrado arredondado da marca, com uma moldura fina
+  vazada por dentro e o "R" vazado no centro (as partes vazadas mostram o fundo).
+  Ao lado vem o nome da marca.
+*/
 export function Logo({ size = 40 }: LogoProps) {
+  // useId devolve caracteres (":r0:") que não servem como id de SVG
+  const idMascara = `logo-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="28 26 40 40"
-      fill="none"
-      role="img"
-      aria-label="Rasju Redes Sociais"
-    >
-      <path
-        fillRule="evenodd"
-        clipRule="evenodd"
-        fill="var(--color-brand)"
-        d="M36.8 26H59.2C60.3556 26 61.5 26.2276 62.5676 26.6699C63.6353 27.1121 64.6054 27.7603 65.4225 28.5775C66.2397 29.3946 66.8879 30.3647 67.3301 31.4324C67.7724 32.5001 68 33.6444 68 34.8V57.2C68 58.3556 67.7724 59.5 67.3301 60.5676C66.8879 61.6353 66.2397 62.6054 65.4225 63.4225C64.6054 64.2397 63.6353 64.8879 62.5676 65.3301C61.5 65.7724 60.3556 66 59.2 66H36.8C34.4661 66 32.2278 65.0729 30.5775 63.4225C28.9271 61.7722 28 59.5339 28 57.2V34.8C28 32.4661 28.9271 30.2278 30.5775 28.5775C32.2278 26.9271 34.4661 26 36.8 26ZM35.2 35.6H41.6V50.8H44V55.6H35.2V35.6ZM45.6 35.6H51.2V46.8H45.6V35.6ZM51.2 52.8C51.2 52.4323 51.1276 52.0682 50.9869 51.7285C50.8461 51.3888 50.6399 51.0801 50.3799 50.8201C50.1199 50.5601 49.8112 50.3539 49.4715 50.2131C49.1318 50.0724 48.7677 50 48.4 50C48.0323 50 47.6682 50.0724 47.3285 50.2131C46.9888 50.3539 46.6801 50.5601 46.4201 50.8201C46.1601 51.0801 45.9539 51.3888 45.8131 51.7285C45.6724 52.0682 45.6 52.4323 45.6 52.8C45.6 53.1677 45.6724 53.5318 45.8131 53.8715C45.9539 54.2112 46.1601 54.5199 46.4201 54.7799C46.6801 55.0399 46.9888 55.2461 47.3285 55.3869C47.6682 55.5276 48.0323 55.6 48.4 55.6C48.7677 55.6 49.1318 55.5276 49.4715 55.3869C49.8112 55.2461 50.1199 55.0399 50.3799 54.7799C50.6399 54.5199 50.8461 54.2112 50.9869 53.8715C51.1276 53.5318 51.2 53.1677 51.2 52.8ZM54.4 35.6H59.2L62.4 55.6H57.6L54.4 35.6Z"
-      />
-    </svg>
+    <div className={styles.root}>
+      <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <defs>
+          <mask id={idMascara}>
+            <rect width="40" height="40" fill="#fff" />
+            <rect x="3.2" y="3.2" width="33.6" height="33.6" rx="5" stroke="#000" strokeWidth="1.6" />
+            <g stroke="#000" strokeWidth="4.2" fill="none">
+              <path d="M14.5 10.9V29.1" />
+              <path d="M14.5 13H19.5C22.8 13 24.5 14.6 24.5 17C24.5 19.4 22.8 21 19.5 21H14.5" />
+              <path d="M19.5 21L25.5 29.1" />
+            </g>
+          </mask>
+        </defs>
+        <rect width="40" height="40" rx="9" fill="var(--color-brand)" mask={`url(#${idMascara})`} />
+      </svg>
+
+      <div className={styles.texto}>
+        <span className={styles.nome}>Rasju</span>
+        <span className={styles.subtitulo}>Redes Sociais</span>
+      </div>
+    </div>
   )
 }
