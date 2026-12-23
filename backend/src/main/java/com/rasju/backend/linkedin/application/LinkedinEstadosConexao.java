@@ -24,9 +24,6 @@ public class LinkedinEstadosConexao {
     private final SecureRandom random = new SecureRandom();
     private final Map<String, Registro> estados = new ConcurrentHashMap<>();
 
-    private record Registro(String usuarioId, Instant criadoEm) {
-    }
-
     /** Gera um state aleatório e não previsível, associado ao usuário que iniciou a conexão. */
     public String gerar(String usuarioId) {
         byte[] bytes = new byte[32];
@@ -49,5 +46,8 @@ public class LinkedinEstadosConexao {
             return Optional.empty();
         }
         return Optional.of(registro.usuarioId());
+    }
+
+    private record Registro(String usuarioId, Instant criadoEm) {
     }
 }
