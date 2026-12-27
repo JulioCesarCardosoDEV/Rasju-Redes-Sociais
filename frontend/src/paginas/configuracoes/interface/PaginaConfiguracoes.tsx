@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
 
-import { IconeLinkedin } from '@/compartilhado/interface'
-
 import {
   buscarContaLinkedin,
   conectarLinkedin,
   desconectarLinkedin,
   type ContaLinkedin,
-} from '../dados/conexoes'
+} from '@/compartilhado/dados/conexoes'
+import { IconeLinkedin, ModalConfirmacao } from '@/compartilhado/interface'
+
 import { CardConexao } from './CardConexao'
 import styles from './PaginaConfiguracoes.module.css'
 
@@ -20,6 +20,7 @@ type EstadoConexao =
 export function PaginaConfiguracoes() {
   const [estado, setEstado] = useState<EstadoConexao>({ tipo: 'carregando' })
   const [erroAcao, setErroAcao] = useState<string | null>(null)
+  const [confirmandoDesconexao, setConfirmandoDesconexao] = useState(false)
   const [params] = useSearchParams()
 
   // Quando o backend devolve o usuário com ?linkedin=conectado ou ?linkedin=erro
@@ -40,6 +41,14 @@ export function PaginaConfiguracoes() {
   }, [])
 
   const conta = estado.tipo === 'ok' ? estado.conta : null
+
+  function handlePedirDesconexao() {
+    setConfirmandoDesconexao(true)
+  }
+
+  function handleCancelarDesconexao() {
+    setConfirmandoDesconexao(false)
+  }
 
   async function handleDesconectar() {
     try {
@@ -89,12 +98,24 @@ export function PaginaConfiguracoes() {
                 conectada={conta !== null}
                 detalhes={detalhes}
                 onConectar={conectarLinkedin}
-                onDesconectar={handleDesconectar}
+                onDesconectar={handlePedirDesconexao}
               />
               {erroAcao && <p className={styles.avisoErro}>{erroAcao}</p>}
             </li>
           </ul>
         )}
+
+        <ModalConfirmacao
+          aberto={confirmandoDesconexao}
+          titulo="Desconectar o LinkedIn?"
+          mensagem="Sua conta do LinkedIn deixa de ser conectada ao Rasju. Seus dados pessoais continuam salvos, e você pode conectar de novo quando quiser."
+          textoConfirmar="Desconectar"
+          onConfirmar={() => {
+            setConfirmandoDesconexao(false)
+            handleDesconectar()
+          }}
+          onCancelar={handleCancelarDesconexao}
+        />
       </section>
     </section>
   )
