@@ -1,4 +1,4 @@
-/** Dados da conta do LinkedIn, como o backend devolve em GET /linkedin/conta. */
+/** Dados da conta do LinkedIn */
 export interface ContaLinkedin {
   nome: string
   email: string
@@ -16,7 +16,13 @@ export async function buscarContaLinkedin(): Promise<ContaLinkedin | null> {
   return resposta.json()
 }
 
-/** Começa a conexão: o backend redireciona para a tela de autorização do LinkedIn. */
+/** Desconecta a conta do LinkedIn */
+export async function desconectarLinkedin(): Promise<void> {
+  const resposta = await fetch('/linkedin/conta', { method: 'DELETE' })
+  if (!resposta.ok) throw new Error(`Falha ao desconectar: ${resposta.status}`)
+}
+
+/** Começa a conexão */
 export function conectarLinkedin() {
   window.location.href = '/linkedin/conectar'
 }

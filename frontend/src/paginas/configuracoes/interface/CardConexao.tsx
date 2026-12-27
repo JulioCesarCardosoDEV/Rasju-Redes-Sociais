@@ -1,27 +1,29 @@
 import type { ComponentType } from 'react'
-import { Link } from 'lucide-react'
+import { Link, Unlink } from 'lucide-react'
 
-import styles from './CartaoConexao.module.css'
+import styles from './CardConexao.module.css'
 
-interface CartaoConexaoProps {
+interface CardConexaoProps {
   icon: ComponentType<{ size?: number; className?: string }>
   nome: string
   conectada: boolean
   detalhes?: { rotulo: string; valor: string }[]
   onConectar?: () => void
+  onDesconectar?: () => void
 }
 
 /**
  * Uma rede social na tela de conexões.
  * Conectada: mostra os dados da conta. Não conectada: o cartão inteiro é um botão para conectar.
  */
-export function CartaoConexao({
+export function CardConexao({
   icon: Icone,
   nome,
   conectada,
   detalhes = [],
   onConectar,
-}: CartaoConexaoProps) {
+  onDesconectar,
+}: CardConexaoProps) {
   const conteudo = (
     <>
       <div className={styles.icone}>
@@ -59,7 +61,15 @@ export function CartaoConexao({
   )
 
   if (conectada) {
-    return <article className={styles.root}>{conteudo}</article>
+    return (
+      <article className={styles.root}>
+        {conteudo}
+        <button type="button" className={styles.botaoDesconectar} onClick={onDesconectar}>
+          <Unlink size={14} />
+          Desconectar
+        </button>
+      </article>
+    )
   }
 
   return (

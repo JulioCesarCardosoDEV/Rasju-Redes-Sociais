@@ -3,8 +3,13 @@ import { useSearchParams } from 'react-router'
 
 import { IconeLinkedin } from '@/compartilhado/interface'
 
-import { buscarContaLinkedin, conectarLinkedin, type ContaLinkedin } from '../modelo/conexoes'
-import { CartaoConexao } from './CartaoConexao'
+import {
+  buscarContaLinkedin,
+  conectarLinkedin,
+  desconectarLinkedin,
+  type ContaLinkedin,
+} from '../modelo/conexoes'
+import { CardConexao } from './CardConexao'
 import styles from './PaginaConfiguracoes.module.css'
 
 type EstadoConexao =
@@ -14,6 +19,7 @@ type EstadoConexao =
 
 export function PaginaConfiguracoes() {
   const [estado, setEstado] = useState<EstadoConexao>({ tipo: 'carregando' })
+  const [erroAcao, setErroAcao] = useState<string | null>(null)
   const [params] = useSearchParams()
 
   // Quando o backend devolve o usuário com ?linkedin=conectado ou ?linkedin=erro
@@ -34,6 +40,16 @@ export function PaginaConfiguracoes() {
   }, [])
 
   const conta = estado.tipo === 'ok' ? estado.conta : null
+
+  async function handleDesconectar() {
+    try {
+      await desconectarLinkedin()
+      setErroAcao(null)
+      setEstado({ tipo: 'ok', conta: null })
+    } catch {
+      setErroAcao('Não foi possível desconectar o LinkedIn. Tente de novo.')
+    }
+  }
 
   const detalhes = conta
     ? [
@@ -67,13 +83,15 @@ export function PaginaConfiguracoes() {
         {estado.tipo === 'ok' && (
           <ul className={styles.lista}>
             <li>
-              <CartaoConexao
+              <CardConexao
                 icon={IconeLinkedin}
                 nome="LinkedIn"
                 conectada={conta !== null}
                 detalhes={detalhes}
                 onConectar={conectarLinkedin}
+                onDesconectar={handleDesconectar}
               />
+              {erroAcao && <p className={styles.avisoErro}>{erroAcao}</p>}
             </li>
           </ul>
         )}
