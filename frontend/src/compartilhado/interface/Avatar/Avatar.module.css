@@ -24,3 +24,13 @@
   color: var(--color-avatar-text);
   font-size: var(--font-size-xs);
 }
+
+.grande {
+  width: 128px;
+  height: 128px;
+  font-size: 2.75rem;
+}
+
+.imagem {
+  object-fit: cover;
+}

@@ -6,6 +6,7 @@ export const ROTAS = {
   calendario: '/calendario',
   contatos: '/contatos',
   configuracoes: '/configuracoes',
+  perfil: '/perfil',
   documentacao: '/documentacao',
 } as const
 

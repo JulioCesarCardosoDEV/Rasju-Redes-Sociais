@@ -4,6 +4,7 @@ import { PaginaCalendario } from '@/paginas/calendario'
 import { PaginaConfiguracoes } from '@/paginas/configuracoes'
 import { PaginaContatos } from '@/paginas/contatos'
 import { PaginaDesempenho } from '@/paginas/desempenho'
+import { PaginaPerfil } from '@/paginas/perfil'
 import { PaginaPublicacoes } from '@/paginas/publicacoes'
 import { PaginaVisaoGeral } from '@/paginas/visao-geral'
 import { ROTAS } from '@/compartilhado/configuracao'
@@ -21,6 +22,7 @@ export const roteador = createBrowserRouter([
       { path: ROTAS.calendario, element: <PaginaCalendario /> },
       { path: ROTAS.contatos, element: <PaginaContatos /> },
       { path: ROTAS.configuracoes, element: <PaginaConfiguracoes /> },
+      { path: ROTAS.perfil, element: <PaginaPerfil /> },
       { path: ROTAS.documentacao, element: <PaginaDocumentacao /> },
     ],
   },
