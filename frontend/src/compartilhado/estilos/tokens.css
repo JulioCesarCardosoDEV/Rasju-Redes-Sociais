@@ -24,10 +24,12 @@
   --color-surface-strong: #ecf2f6;
   --color-surface-badge: #f0f3f6;
   --color-border: #e6ecf1;
+  --color-border-medium: #cdd6e0;
   --color-border-strong: #8494a8;
 
   /* Status */
   --color-success: #54a68c;
+  --color-success-strong: #2b8a6a;
   --color-danger: #b4443c;
   --color-danger-hover: #9c3a33;
 
@@ -64,4 +66,5 @@
 
   /* Layout */
   --largura-barra-lateral: 230px;
+  --largura-barra-lateral-recolhida: 72px;
 }
