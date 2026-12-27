@@ -48,5 +48,5 @@
 }
 
 .avisoErro {
-  color: #b4443c;
+  color: var(--color-danger);
 }

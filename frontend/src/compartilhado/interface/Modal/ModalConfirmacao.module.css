@@ -1,0 +1,51 @@
+.mensagem {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.5;
+  color: var(--color-text-body);
+}
+
+.acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.botaoCancelar,
+.botaoPerigo {
+  height: 40px;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.botaoCancelar {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-bg);
+  color: var(--color-text-body);
+}
+
+.botaoCancelar:hover {
+  background: var(--color-surface);
+}
+
+.botaoPerigo {
+  border: 1px solid var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-text-on-dark);
+}
+
+.botaoPerigo:hover {
+  border-color: var(--color-danger-hover);
+  background: var(--color-danger-hover);
+}
+
+.botaoCancelar:focus-visible,
+.botaoPerigo:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}

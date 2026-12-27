@@ -12,6 +12,7 @@
 
   /* Texto */
   --color-text: #293d4c;
+  --color-text-body: #4a5865;
   --color-text-muted: #68686c;
   --color-text-subtle: #8494a8;
   --color-text-on-dark: #ffffff;
@@ -23,9 +24,12 @@
   --color-surface-strong: #ecf2f6;
   --color-surface-badge: #f0f3f6;
   --color-border: #e6ecf1;
+  --color-border-strong: #8494a8;
 
   /* Status */
   --color-success: #54a68c;
+  --color-danger: #b4443c;
+  --color-danger-hover: #9c3a33;
 
   /* Avatar de usuário */
   --color-avatar-bg: #e9e1d7;
