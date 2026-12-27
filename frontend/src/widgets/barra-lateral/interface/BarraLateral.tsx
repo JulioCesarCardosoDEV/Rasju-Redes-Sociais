@@ -1,6 +1,9 @@
 import { CircleHelp, ExternalLink, Plus, Settings } from 'lucide-react'
+import { useLocation } from 'react-router'
 
 import { URL_CENTRAL_AJUDA, ROTAS } from '@/compartilhado/configuracao'
+import { iniciaisDoNome } from '@/compartilhado/dados/iniciais'
+import { useContaLinkedin } from '@/compartilhado/dados/useContaLinkedin'
 import { Logo } from '@/compartilhado/interface'
 
 import { usuarioAtual, espacoAtual } from '../dados/dadosSimulados'
@@ -12,6 +15,18 @@ import { MenuUsuario } from './MenuUsuario'
 import { TrocadorEspaco } from './TrocadorEspaco'
 
 export function BarraLateral() {
+  const { pathname } = useLocation()
+  const { conta } = useContaLinkedin(pathname)
+
+  const usuario = conta
+    ? {
+        name: conta.nome,
+        accountType: 'Conta do LinkedIn',
+        initials: iniciaisDoNome(conta.nome),
+        imagemUrl: conta.urlFoto,
+      }
+    : usuarioAtual
+
   return (
     <aside className={styles.sidebar}>
       <div className={styles.logo}>
@@ -74,8 +89,10 @@ export function BarraLateral() {
             />
           </li>
         </ul>
-        <div className={styles.divider} />
-        <MenuUsuario {...usuarioAtual} />
+      </div>
+
+      <div className={styles.usuario}>
+        <MenuUsuario {...usuario} />
       </div>
     </aside>
   )
