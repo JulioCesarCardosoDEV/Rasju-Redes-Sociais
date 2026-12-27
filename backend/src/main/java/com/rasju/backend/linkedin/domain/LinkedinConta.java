@@ -51,6 +51,19 @@ public class LinkedinConta {
                 nome, email, urlFoto, tokenAcesso, tokenExpiraEm);
     }
 
+    /**
+     * Cria o objeto de uma conta que já existe no banco, com o mesmo id e a mesma data de conexão,
+     * para que ela possa ser alterada (token, perfil) e salva de volta na mesma linha.
+     * Não valida de novo como o conectar, porque um token salvo pode já ter expirado.
+     * Uso exclusivo da camada de persistência.
+     */
+    public static LinkedinConta criarObjetoParaAtualizarDadosAPartirDoBanco(UUID id, String usuarioId, String linkedinId, Instant conectadaEm,
+                                          String nome, String email, String urlFoto,
+                                          String tokenAcesso, Instant tokenExpiraEm) {
+        return new LinkedinConta(id, usuarioId, linkedinId, conectadaEm,
+                nome, email, urlFoto, tokenAcesso, tokenExpiraEm);
+    }
+
     /** Troca o token quando o usuário reconecta ou quando o token é renovado. */
     public void atualizarToken(String novoToken, Instant novaExpiracao, Instant agora) {
         exigirTexto(novoToken, "novoToken");
