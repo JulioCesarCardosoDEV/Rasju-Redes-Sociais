@@ -1,11 +1,15 @@
 package com.rasju.backend.linkedin.interfaces;
 
 import com.rasju.backend.linkedin.application.LinkedinConexaoService;
+import com.rasju.backend.linkedin.application.LinkedinPerfilService;
+import com.rasju.backend.linkedin.application.LinkedinResumoPerfil;
+import com.rasju.backend.linkedin.domain.LinkedinConta;
 import java.net.URI;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,13 +28,16 @@ public class LinkedinConexaoController {
     private static final Logger log = LoggerFactory.getLogger(LinkedinConexaoController.class);
 
     private final LinkedinConexaoService conexao;
+    private final LinkedinPerfilService perfil;
     private final String usuarioDeTeste;
     private final String urlRetornoFrontend;
 
     public LinkedinConexaoController(LinkedinConexaoService conexao,
+                                     LinkedinPerfilService perfil,
                                      @Value("${linkedin.usuario-de-teste}") String usuarioDeTeste,
                                      @Value("${linkedin.url-retorno-frontend}") String urlRetornoFrontend) {
         this.conexao = conexao;
+        this.perfil = perfil;
         this.usuarioDeTeste = usuarioDeTeste;
         this.urlRetornoFrontend = urlRetornoFrontend;
     }
@@ -46,7 +53,25 @@ public class LinkedinConexaoController {
     @GetMapping("/conta")
     public ResponseEntity<ContaLinkedinResposta> conta() {
         return conexao.buscarConta(usuarioDeTeste)
-                .map(conta -> ResponseEntity.ok(ContaLinkedinResposta.de(conta)))
+                .map(conta -> ResponseEntity.ok(ContaLinkedinResposta.de(conta, urlDaFoto(conta))))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /** Foto de perfil guardada no nosso banco. */
+    @GetMapping("/foto")
+    public ResponseEntity<byte[]> foto() {
+        return perfil.buscarFoto(usuarioDeTeste)
+                .map(foto -> ResponseEntity.ok()
+                        .contentType(MediaType.parseMediaType(foto.tipo()))
+                        .body(foto.conteudo()))
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /** Resumo do perfil importado do LinkedIn. */
+    @GetMapping("/perfil")
+    public ResponseEntity<LinkedinResumoPerfil> perfil() {
+        return perfil.buscar(usuarioDeTeste)
+                .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
@@ -71,6 +96,11 @@ public class LinkedinConexaoController {
             log.warn("Falha ao finalizar a conexão com o LinkedIn: {}", e.getMessage());
             return redirecionar(urlRetornoFrontend + "?linkedin=erro");
         }
+    }
+
+    /** Prefere a foto guardada. Sem ela, usa a do login, que vem em 100x100. */
+    private String urlDaFoto(LinkedinConta conta) {
+        return perfil.temFoto(conta.id()) ? "/linkedin/foto" : conta.urlFoto();
     }
 
     private ResponseEntity<Void> redirecionar(String url) {
