@@ -82,8 +82,23 @@ public class LinkedinConta {
         this.urlFoto = urlFoto;
     }
 
+    /**
+     * Desconecta a conta: apaga só o token. Os dados pessoais (nome, e-mail, foto) continuam guardados,
+     * para que o usuário volte a conectar sem perder o que já foi importado.
+     */
+    public void desconectar() {
+        this.tokenAcesso = null;
+        this.tokenExpiraEm = null;
+    }
+
+    /** Diz se a conta tem um token guardado, ou seja, se está conectada no momento. */
+    public boolean conectada() {
+        return tokenAcesso != null;
+    }
+
+    /** Sem token, a conta conta como expirada. */
     public boolean tokenExpirado(Instant agora) {
-        return !agora.isBefore(tokenExpiraEm);
+        return tokenExpiraEm == null || !agora.isBefore(tokenExpiraEm);
     }
 
     private static void exigirTexto(String valor, String campo) {

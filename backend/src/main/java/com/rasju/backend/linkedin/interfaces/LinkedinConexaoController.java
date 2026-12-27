@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -47,6 +48,13 @@ public class LinkedinConexaoController {
         return conexao.buscarConta(usuarioDeTeste)
                 .map(conta -> ResponseEntity.ok(ContaLinkedinResposta.de(conta)))
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /** Desconecta a conta do LinkedIn: remove só o token, e mantém os dados pessoais. Responde 204 sempre. */
+    @DeleteMapping("/conta")
+    public ResponseEntity<Void> desconectar() {
+        conexao.desconectar(usuarioDeTeste);
+        return ResponseEntity.noContent().build();
     }
 
     /**

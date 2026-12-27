@@ -33,10 +33,11 @@ public class LinkedinContaEntity {
     @Column(name = "url_foto")
     private String urlFoto;
 
-    @Column(name = "token_acesso", nullable = false, length = 2048)
+    /** Nulo quando a conta está desconectada. Os dados pessoais acima continuam guardados. */
+    @Column(name = "token_acesso", length = 2048)
     private String tokenAcesso;
 
-    @Column(name = "token_expira_em", nullable = false)
+    @Column(name = "token_expira_em")
     private Instant tokenExpiraEm;
 
     /** Exigido pelo JPA. Não usar no código de negócio. */

@@ -35,9 +35,21 @@ public class LinkedinConexaoService {
         return linkedin.urlDeAutorizacao(state);
     }
 
-    /** Devolve a conta do LinkedIn do usuário, se ele já tiver conectado. */
+    /** Devolve a conta do LinkedIn do usuário, se ela estiver conectada. Conta desconectada conta como ausente. */
     public Optional<LinkedinConta> buscarConta(String usuarioId) {
-        return contas.buscarPorUsuario(usuarioId);
+        return contas.buscarPorUsuario(usuarioId).filter(LinkedinConta::conectada);
+    }
+
+    /**
+     * Desconecta a conta do LinkedIn: remove só o token, e mantém os dados pessoais para a próxima conexão.
+     * Não há revogação no LinkedIn: o token continua válido lá até expirar.
+     */
+    @Transactional
+    public void desconectar(String usuarioId) {
+        contas.buscarPorUsuario(usuarioId).ifPresent(conta -> {
+            conta.desconectar();
+            contas.salvar(conta);
+        });
     }
 
     /**
