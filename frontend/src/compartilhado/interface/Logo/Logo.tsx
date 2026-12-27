@@ -34,12 +34,10 @@ export function Logo({ size = 40, apenasMarca = false }: LogoProps) {
         <rect width="40" height="40" rx="9" fill="var(--color-brand)" mask={`url(#${idMascara})`} />
       </svg>
 
-      {!apenasMarca && (
-        <div className={styles.texto}>
-          <span className={styles.nome}>Rasju</span>
-          <span className={styles.subtitulo}>Redes Sociais</span>
-        </div>
-      )}
+      <div className={`${styles.texto} ${apenasMarca ? styles.textoOculto : ""}`}>
+        <span className={styles.nome}>Rasju</span>
+        <span className={styles.subtitulo}>Redes Sociais</span>
+      </div>
     </div>
   )
 }

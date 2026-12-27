@@ -40,8 +40,12 @@ export function ItemBarraLateral({
     <>
       <Icon size={18} className={styles.icon} />
       <span className={recolhido ? styles.textoOculto : styles.label}>{label}</span>
-      {!recolhido && badge !== undefined && <Badge>{badge}</Badge>}
-      {!recolhido && trailing}
+      {badge !== undefined && (
+        <span className={recolhido ? styles.textoOculto : styles.extra}>
+          <Badge>{badge}</Badge>
+        </span>
+      )}
+      {trailing && <span className={recolhido ? styles.textoOculto : styles.extra}>{trailing}</span>}
     </>
   )
 

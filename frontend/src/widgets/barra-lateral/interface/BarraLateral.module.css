@@ -2,6 +2,7 @@
 .wrapper {
   /* Mesma cor para a linha da barra e para o círculo de alternar */
   --cor-borda-barra: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg));
+  --cor-circulo-alternar: color-mix(in srgb, var(--color-text-badge) 50%, var(--color-border-strong));
 
   position: relative;
   flex-shrink: 0;
@@ -25,6 +26,8 @@
   padding: 12px var(--espacamento-horizontal-barra-lateral) var(--space-2);
   border-right: 1px solid var(--cor-borda-barra);
   background: var(--color-bg);
+  /* Texto que ainda está encolhendo não pode criar barra de rolagem horizontal */
+  overflow-x: hidden;
   overflow-y: auto;
 }
 
@@ -43,8 +46,7 @@
 }
 
 .logo:focus-visible,
-.alternar:focus-visible,
-.fecharButton:focus-visible {
+.alternar:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
@@ -75,6 +77,7 @@
   line-height: 16px;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
+  transition: opacity 150ms ease 120ms;
   color: var(--color-text-muted);
 }
 
@@ -105,22 +108,6 @@
   background: var(--color-surface);
 }
 
-/* Seta à direita do cabeçalho "Suas redes" */
-.fecharButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  margin: -6px 0 -6px auto;
-  border-radius: var(--radius-md);
-  color: var(--color-text-muted);
-}
-
-.fecharButton:hover {
-  background: var(--color-surface);
-}
-
 /* Círculo na borda direita da barra: seta para a esquerda ao recolher, para a direita ao expandir */
 .alternar {
   position: absolute;
@@ -132,16 +119,16 @@
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--cor-circulo-alternar);
   border-radius: var(--radius-full);
   background: var(--color-bg);
-  color: var(--color-border-strong);
+  color: var(--cor-circulo-alternar);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
   cursor: pointer;
 }
 
 .alternar svg {
-  stroke: var(--color-border-strong);
+  stroke: var(--cor-circulo-alternar);
   stroke-width: 2.4;
 }
 
@@ -169,14 +156,21 @@
   position: sticky;
   bottom: calc(-1 * var(--space-2));
   margin-top: 10px;
+  /* Vai de borda a borda da barra (anula o espaçamento lateral do aside) */
+  margin-left: calc(-1 * var(--espacamento-horizontal-barra-lateral));
+  margin-right: calc(-1 * var(--espacamento-horizontal-barra-lateral));
   border-top: 1px solid var(--color-border);
   background: var(--color-bg);
 }
 
 /* Barra recolhida: trilho só com ícones, sem rótulos */
+/* Espaço maior nas laterais deixa o círculo de alternar na borda, sem cobrir os ícones.
+   A barra azul do item ativo é recalculada para continuar encostada na borda da barra. */
 .sidebar.recolhida {
-  padding-left: 7px;
-  padding-right: 7px;
+  --espacamento-horizontal-barra-lateral: 27px;
+
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 .sidebar.recolhida .logo {
@@ -192,20 +186,19 @@
 /* Títulos continuam para leitores de tela, mas não aparecem */
 .sidebar.recolhida .sectionLabel {
   position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 60ms ease;
+}
+
+.sidebar.recolhida .usuario {
+  margin-left: -16px;
+  margin-right: -16px;
 }
 
 .sidebar.recolhida .sectionHeader {
   display: block;
   margin-bottom: 0;
-}
-
-.sidebar.recolhida .fecharButton {
-  display: none;
 }
 
 .sidebar.recolhida .section {

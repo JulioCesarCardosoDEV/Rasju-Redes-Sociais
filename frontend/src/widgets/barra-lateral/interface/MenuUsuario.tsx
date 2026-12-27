@@ -26,15 +26,11 @@ export function MenuUsuario({ name, accountType, initials, imagemUrl, recolhido 
       title={recolhido ? name : undefined}
     >
       <Avatar initials={initials} variant="user" imagemUrl={imagemUrl} />
-      {!recolhido && (
-        <>
-          <span className={styles.text}>
-            <span className={styles.name}>{name}</span>
-            <span className={styles.type}>{accountType}</span>
-          </span>
-          <ChevronRight size={16} className={styles.chevron} />
-        </>
-      )}
+      <span className={`${styles.text} ${recolhido ? styles.textoOculto : ''}`}>
+        <span className={styles.name}>{name}</span>
+        <span className={styles.type}>{accountType}</span>
+      </span>
+      <ChevronRight size={16} className={`${styles.chevron} ${recolhido ? styles.textoOculto : ''}`} />
     </NavLink>
   )
 }

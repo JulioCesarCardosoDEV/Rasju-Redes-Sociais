@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, CircleHelp, ExternalLink, Settings } from 'lucide-react'
+import { ChevronLeft, ChevronRight, CircleHelp, Settings } from 'lucide-react'
 import { useState } from 'react'
 import { useLocation } from 'react-router'
 
@@ -63,14 +63,6 @@ export function BarraLateral() {
             <h2 id="barra-lateral-redes" className={styles.sectionLabel}>
               Suas redes
             </h2>
-            <button
-              type="button"
-              className={styles.fecharButton}
-              onClick={alternar}
-              aria-label="Recolher barra lateral"
-            >
-              <ChevronLeft size={18} />
-            </button>
           </div>
           <ul className={styles.list}>
             {redes.map((network) => (
@@ -104,7 +96,6 @@ export function BarraLateral() {
                 label="Central de ajuda"
                 href={URL_CENTRAL_AJUDA}
                 recolhido={recolhida}
-                trailing={<ExternalLink size={16} />}
               />
             </li>
           </ul>

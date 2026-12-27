@@ -1,10 +1,10 @@
 .root {
   display: flex;
   align-items: center;
-  gap: 13px;
-  width: calc(100% + 11px);
-  margin-left: -11px;
-  padding: 14px 11px;
+  gap: 10px;
+  width: 100%;
+  margin-left: 0;
+  padding: 12px var(--espacamento-horizontal-barra-lateral);
   border-radius: var(--radius-md);
   color: inherit;
   text-align: left;
@@ -20,11 +20,20 @@
 }
 
 .text {
+  transition: opacity 150ms ease 120ms;
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+}
+
+/* Nome e tipo numa linha só: se não cabem, cortam com reticências em vez de quebrar a linha */
+.name,
+.type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .name {
@@ -39,6 +48,7 @@
 }
 
 .chevron {
+  transition: opacity 150ms ease 120ms;
   flex-shrink: 0;
   color: var(--color-text-subtle);
   stroke-width: 1.6;
@@ -50,4 +60,12 @@
   margin-left: 0;
   justify-content: center;
   padding: 11px 0;
+}
+
+/* Recolhida: texto e seta saem do fluxo e somem antes da barra encolher */
+.textoOculto {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 60ms ease;
 }

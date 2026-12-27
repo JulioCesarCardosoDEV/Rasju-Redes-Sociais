@@ -1,4 +1,5 @@
 .root {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -9,6 +10,16 @@
   flex-direction: column;
   gap: 2px;
   line-height: 1;
+  /* Ao expandir, o texto aparece só depois que a barra já alargou */
+  transition: opacity 150ms ease 120ms;
+}
+
+/* Recolhida: o texto sai do fluxo e some antes da barra encolher */
+.textoOculto {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 60ms ease;
 }
 
 .nome {
