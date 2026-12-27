@@ -4,6 +4,8 @@ import styles from './Logo.module.css'
 
 interface LogoProps {
   size?: number
+  /** Mostra só a marca, sem o nome ao lado (usado com a barra lateral recolhida). */
+  apenasMarca?: boolean
 }
 
 /*
@@ -11,7 +13,7 @@ interface LogoProps {
   vazada por dentro e o "R" vazado no centro (as partes vazadas mostram o fundo).
   Ao lado vem o nome da marca.
 */
-export function Logo({ size = 40 }: LogoProps) {
+export function Logo({ size = 40, apenasMarca = false }: LogoProps) {
   // useId devolve caracteres (":r0:") que não servem como id de SVG
   const idMascara = `logo-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
 
@@ -32,10 +34,12 @@ export function Logo({ size = 40 }: LogoProps) {
         <rect width="40" height="40" rx="9" fill="var(--color-brand)" mask={`url(#${idMascara})`} />
       </svg>
 
-      <div className={styles.texto}>
-        <span className={styles.nome}>Rasju</span>
-        <span className={styles.subtitulo}>Redes Sociais</span>
-      </div>
+      {!apenasMarca && (
+        <div className={styles.texto}>
+          <span className={styles.nome}>Rasju</span>
+          <span className={styles.subtitulo}>Redes Sociais</span>
+        </div>
+      )}
     </div>
   )
 }

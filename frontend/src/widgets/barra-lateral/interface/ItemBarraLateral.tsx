@@ -10,6 +10,8 @@ interface BaseProps {
   label: string
   badge?: number
   trailing?: React.ReactNode
+  /** Barra recolhida: mostra só o ícone (o nome vira dica ao passar o mouse). */
+  recolhido?: boolean
 }
 
 /**
@@ -25,21 +27,33 @@ type ItemBarraLateralProps = BaseProps &
     | { to?: never; href?: never }
   )
 
-export function ItemBarraLateral({ icon: Icon, label, badge, trailing, to, href }: ItemBarraLateralProps) {
+export function ItemBarraLateral({
+  icon: Icon,
+  label,
+  badge,
+  trailing,
+  recolhido = false,
+  to,
+  href,
+}: ItemBarraLateralProps) {
   const content = (
     <>
       <Icon size={18} className={styles.icon} />
-      <span className={styles.label}>{label}</span>
-      {badge !== undefined && <Badge>{badge}</Badge>}
-      {trailing}
+      <span className={recolhido ? styles.textoOculto : styles.label}>{label}</span>
+      {!recolhido && badge !== undefined && <Badge>{badge}</Badge>}
+      {!recolhido && trailing}
     </>
   )
+
+  const classe = `${styles.item} ${recolhido ? styles.recolhido : ''}`
+  const dica = recolhido ? label : undefined
 
   if (to) {
     return (
       <NavLink
         to={to}
-        className={({ isActive }) => `${styles.item} ${isActive ? styles.active : ''}`}
+        title={dica}
+        className={({ isActive }) => `${classe} ${isActive ? styles.active : ''}`}
       >
         {content}
       </NavLink>
@@ -48,14 +62,14 @@ export function ItemBarraLateral({ icon: Icon, label, badge, trailing, to, href 
 
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={styles.item}>
+      <a href={href} target="_blank" rel="noreferrer" title={dica} className={classe}>
         {content}
       </a>
     )
   }
 
   return (
-    <button type="button" className={styles.item}>
+    <button type="button" title={dica} className={classe}>
       {content}
     </button>
   )

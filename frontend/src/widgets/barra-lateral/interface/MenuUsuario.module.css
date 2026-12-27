@@ -2,7 +2,8 @@
   display: flex;
   align-items: center;
   gap: 13px;
-  width: 100%;
+  width: calc(100% + 11px);
+  margin-left: -11px;
   padding: 14px 11px;
   border-radius: var(--radius-md);
   color: inherit;
@@ -41,4 +42,12 @@
   flex-shrink: 0;
   color: var(--color-text-subtle);
   stroke-width: 1.6;
+}
+
+/* Barra recolhida: só o avatar, centralizado */
+.recolhido {
+  width: auto;
+  margin-left: 0;
+  justify-content: center;
+  padding: 11px 0;
 }

@@ -1,37 +1,77 @@
+/* Fica fora do aside para o círculo de alternar poder sair da borda sem ser cortado pelo overflow */
+.wrapper {
+  /* Mesma cor para a linha da barra e para o círculo de alternar */
+  --cor-borda-barra: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg));
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--largura-barra-lateral);
+  height: 100%;
+  transition: width 200ms ease;
+}
+
+.wrapperRecolhida {
+  width: var(--largura-barra-lateral-recolhida);
+}
+
 .sidebar {
   /* Usado também pela barra azul do item ativo (ItemBarraLateral.module.css) */
   --espacamento-horizontal-barra-lateral: 18px;
 
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  width: var(--largura-barra-lateral);
+  width: 100%;
   height: 100%;
-  padding: 26px var(--espacamento-horizontal-barra-lateral) var(--space-2);
-  border-right: 1px solid var(--color-border);
+  padding: 12px var(--espacamento-horizontal-barra-lateral) var(--space-2);
+  border-right: 1px solid var(--cor-borda-barra);
   background: var(--color-bg);
   overflow-y: auto;
 }
 
+/* Botão reseta o visual padrão; continua clicável no logo inteiro */
 .logo {
-  margin-bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.logo:focus-visible,
+.alternar:focus-visible,
+.fecharButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.logo + .section {
+  margin-top: 19px;
 }
 
 .section {
-  margin-top: 32px;
+  margin-top: 12px;
+}
+
+.footer > .list {
+  margin-left: -14px;
 }
 
 .sectionHeader {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
+  justify-content: flex-start;
+  gap: 4px;
+  margin-bottom: 5px;
 }
 
 .sectionLabel {
-  padding-left: 14px;
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  font-weight: 800;
   line-height: 16px;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
@@ -40,13 +80,14 @@
 
 /* Fora do cabeçalho com botão, o título precisa da própria margem */
 .section > .sectionLabel {
-  margin-bottom: 14px;
+  margin-bottom: 5px;
 }
 
 .list {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin-left: -14px;
 }
 
 .addButton {
@@ -55,12 +96,56 @@
   justify-content: center;
   width: 28px;
   height: 28px;
-  margin-right: var(--space-2);
+  margin: -6px 0;
   border-radius: var(--radius-md);
   color: var(--color-text-muted);
 }
 
 .addButton:hover {
+  background: var(--color-surface);
+}
+
+/* Seta à direita do cabeçalho "Suas redes" */
+.fecharButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: -6px 0 -6px auto;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.fecharButton:hover {
+  background: var(--color-surface);
+}
+
+/* Círculo na borda direita da barra: seta para a esquerda ao recolher, para a direita ao expandir */
+.alternar {
+  position: absolute;
+  top: 17px;
+  right: -15px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-border-strong);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+  cursor: pointer;
+}
+
+.alternar svg {
+  stroke: var(--color-border-strong);
+  stroke-width: 2.4;
+}
+
+.alternar:hover {
   background: var(--color-surface);
 }
 
@@ -79,10 +164,6 @@
   padding-top: var(--space-6);
 }
 
-.helpCard {
-  margin: 0 var(--space-2) var(--space-4);
-}
-
 /* Fica visível mesmo quando a barra rola */
 .usuario {
   position: sticky;
@@ -90,4 +171,49 @@
   margin-top: 10px;
   border-top: 1px solid var(--color-border);
   background: var(--color-bg);
+}
+
+/* Barra recolhida: trilho só com ícones, sem rótulos */
+.sidebar.recolhida {
+  padding-left: 7px;
+  padding-right: 7px;
+}
+
+.sidebar.recolhida .logo {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebar.recolhida .list,
+.sidebar.recolhida .footer > .list {
+  margin-left: 0;
+}
+
+/* Títulos continuam para leitores de tela, mas não aparecem */
+.sidebar.recolhida .sectionLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.sidebar.recolhida .sectionHeader {
+  display: block;
+  margin-bottom: 0;
+}
+
+.sidebar.recolhida .fecharButton {
+  display: none;
+}
+
+.sidebar.recolhida .section {
+  margin-top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    transition: none;
+  }
 }

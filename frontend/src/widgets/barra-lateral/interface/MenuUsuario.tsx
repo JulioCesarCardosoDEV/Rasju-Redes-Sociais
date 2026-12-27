@@ -11,22 +11,30 @@ interface UserMenuProps {
   accountType: string
   initials: string
   imagemUrl?: string | null
+  recolhido?: boolean
 }
 
-/** Leva para o perfil. */
-export function MenuUsuario({ name, accountType, initials, imagemUrl }: UserMenuProps) {
+/** Leva para o perfil. Recolhido, mostra só o avatar. */
+export function MenuUsuario({ name, accountType, initials, imagemUrl, recolhido = false }: UserMenuProps) {
   return (
     <NavLink
       to={ROTAS.perfil}
-      className={({ isActive }) => `${styles.root} ${isActive ? styles.active : ''}`}
+      className={({ isActive }) =>
+        `${styles.root} ${isActive ? styles.active : ''} ${recolhido ? styles.recolhido : ''}`
+      }
       aria-label={`Perfil de ${name}`}
+      title={recolhido ? name : undefined}
     >
       <Avatar initials={initials} variant="user" imagemUrl={imagemUrl} />
-      <span className={styles.text}>
-        <span className={styles.name}>{name}</span>
-        <span className={styles.type}>{accountType}</span>
-      </span>
-      <ChevronRight size={16} className={styles.chevron} />
+      {!recolhido && (
+        <>
+          <span className={styles.text}>
+            <span className={styles.name}>{name}</span>
+            <span className={styles.type}>{accountType}</span>
+          </span>
+          <ChevronRight size={16} className={styles.chevron} />
+        </>
+      )}
     </NavLink>
   )
 }
