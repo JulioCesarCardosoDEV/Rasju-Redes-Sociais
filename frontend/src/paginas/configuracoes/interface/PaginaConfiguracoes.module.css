@@ -31,3 +31,22 @@
   flex-direction: column;
   gap: var(--space-3);
 }
+
+.aviso,
+.avisoSucesso,
+.avisoErro {
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.aviso {
+  color: var(--color-text-muted);
+}
+
+.avisoSucesso {
+  color: var(--color-success);
+}
+
+.avisoErro {
+  color: #b4443c;
+}

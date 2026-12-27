@@ -1,46 +1,70 @@
 import type { ComponentType } from 'react'
-import { Unlink } from 'lucide-react'
+import { Link } from 'lucide-react'
 
 import styles from './CartaoConexao.module.css'
 
 interface CartaoConexaoProps {
   icon: ComponentType<{ size?: number; className?: string }>
   nome: string
-  detalhes: { rotulo: string; valor: string }[]
-  onDesconectar?: () => void
+  conectada: boolean
+  detalhes?: { rotulo: string; valor: string }[]
+  onConectar?: () => void
 }
 
-/** Uma rede conectada: ícone, status e os dados da conta, com ação de desconectar. */
-export function CartaoConexao({ icon: Icone, nome, detalhes, onDesconectar }: CartaoConexaoProps) {
-  return (
-    <article className={styles.root}>
+/**
+ * Uma rede social na tela de conexões.
+ * Conectada: mostra os dados da conta. Não conectada: o cartão inteiro é um botão para conectar.
+ */
+export function CartaoConexao({
+  icon: Icone,
+  nome,
+  conectada,
+  detalhes = [],
+  onConectar,
+}: CartaoConexaoProps) {
+  const conteudo = (
+    <>
       <div className={styles.icone}>
         <Icone size={22} />
       </div>
 
       <div className={styles.corpo}>
         <div className={styles.cabecalho}>
-          <h3 className={styles.nome}>{nome}</h3>
-          <span className={styles.status}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            Conectado
+          <span className={styles.nome}>{nome}</span>
+          <span className={conectada ? styles.status : styles.statusDesconectado}>
+            <span className={conectada ? styles.statusDot : styles.statusDotDesconectado} aria-hidden="true" />
+            {conectada ? 'Conectado' : 'Não conectado'}
           </span>
         </div>
 
-        <dl className={styles.detalhes}>
-          {detalhes.map((detalhe) => (
-            <div key={detalhe.rotulo} className={styles.detalhe}>
-              <dt>{detalhe.rotulo}</dt>
-              <dd>{detalhe.valor}</dd>
-            </div>
-          ))}
-        </dl>
+        {conectada && (
+          <dl className={styles.detalhes}>
+            {detalhes.map((detalhe) => (
+              <div key={detalhe.rotulo} className={styles.detalhe}>
+                <dt>{detalhe.rotulo}</dt>
+                <dd>{detalhe.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
 
-      <button type="button" className={styles.botao} onClick={onDesconectar}>
-        <Unlink size={14} />
-        Desconectar
-      </button>
-    </article>
+      {!conectada && (
+        <span className={styles.acao}>
+          <Link size={14} />
+          Conectar
+        </span>
+      )}
+    </>
+  )
+
+  if (conectada) {
+    return <article className={styles.root}>{conteudo}</article>
+  }
+
+  return (
+    <button type="button" className={styles.rootClicavel} onClick={onConectar}>
+      {conteudo}
+    </button>
   )
 }

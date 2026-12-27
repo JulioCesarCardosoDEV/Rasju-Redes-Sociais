@@ -15,4 +15,10 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    proxy: {
+      // Em desenvolvimento, "/linkedin/..." vai para o backend, evitando CORS
+      '/linkedin': 'http://localhost:8080',
+    },
+  },
 })

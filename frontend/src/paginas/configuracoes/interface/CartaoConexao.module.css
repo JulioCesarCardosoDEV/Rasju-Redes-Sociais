@@ -1,11 +1,33 @@
-.root {
+/* Base comum: conectado (article) e não conectado (button) têm a mesma aparência */
+.root,
+.rootClicavel {
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  width: 100%;
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background: var(--color-bg);
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+/* Não conectado: o cartão inteiro responde ao clique, e a borda escurece no hover */
+.rootClicavel {
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.rootClicavel:hover {
+  border-color: var(--color-text-subtle);
+  background: var(--color-surface);
+}
+
+.rootClicavel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .icone {
@@ -39,7 +61,8 @@
   color: var(--color-text);
 }
 
-.status {
+.status,
+.statusDesconectado {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -48,11 +71,20 @@
   color: var(--color-text-muted);
 }
 
-.statusDot {
+.statusDesconectado {
+  color: var(--color-text-subtle);
+}
+
+.statusDot,
+.statusDotDesconectado {
   width: 5px;
   height: 5px;
   border-radius: var(--radius-full);
   background: var(--color-success);
+}
+
+.statusDotDesconectado {
+  background: var(--color-text-subtle);
 }
 
 .detalhes {
@@ -77,20 +109,13 @@
   color: var(--color-text-muted);
 }
 
-.botao {
+/* Rótulo "Conectar" à direita, na cor de ação do sistema */
+.acao {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted);
-}
-
-.botao:hover {
-  background: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary);
 }
