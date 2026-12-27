@@ -8,7 +8,7 @@ import {
   conectarLinkedin,
   desconectarLinkedin,
   type ContaLinkedin,
-} from '../modelo/conexoes'
+} from '../dados/conexoes'
 import { CardConexao } from './CardConexao'
 import styles from './PaginaConfiguracoes.module.css'
 

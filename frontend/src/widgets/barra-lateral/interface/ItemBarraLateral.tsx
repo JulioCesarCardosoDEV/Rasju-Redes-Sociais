@@ -2,7 +2,7 @@ import { NavLink } from 'react-router'
 
 import { Badge } from '@/compartilhado/interface'
 
-import type { ComponenteIcone } from '../modelo/navegacao'
+import type { ComponenteIcone } from '../dados/navegacao'
 import styles from './ItemBarraLateral.module.css'
 
 interface BaseProps {
