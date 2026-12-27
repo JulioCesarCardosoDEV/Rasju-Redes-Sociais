@@ -20,9 +20,10 @@
   width: 29px;
   height: 29px;
   border-radius: var(--radius-full);
-  background: var(--color-avatar-bg);
-  color: var(--color-avatar-text);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #4a86b8 100%);
+  color: #fff;
   font-size: var(--font-size-xs);
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 3px var(--color-primary-soft);
 }
 
 .grande {
