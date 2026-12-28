@@ -22,9 +22,6 @@ public class LinkedinOAuthClient implements LinkedinIntegracao {
     private static final String URL_TOKEN = "https://www.linkedin.com/oauth/v2/accessToken";
     private static final String URL_PERFIL = "https://api.linkedin.com/v2/userinfo";
 
-    // "openid" + "profile" + "email" são o escopo do login com OpenID Connect
-    private static final String ESCOPOS = "openid profile email";
-
     private final LinkedinProperties props;
     private final RestClient restClient;
 
@@ -40,7 +37,7 @@ public class LinkedinOAuthClient implements LinkedinIntegracao {
                 + "&client_id=" + codificar(props.clientId())
                 + "&redirect_uri=" + codificar(props.redirectUri())
                 + "&state=" + codificar(state)
-                + "&scope=" + codificar(ESCOPOS);
+                + "&scope=" + codificar(props.escopos());
     }
 
     /** Troca o código devolvido pelo LinkedIn por um token de acesso. Usa o client_secret. */

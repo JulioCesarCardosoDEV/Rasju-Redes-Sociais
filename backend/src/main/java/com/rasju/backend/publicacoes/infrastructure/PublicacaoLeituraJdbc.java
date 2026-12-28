@@ -1,6 +1,7 @@
 package com.rasju.backend.publicacoes.infrastructure;
 
 import com.rasju.backend.publicacoes.application.Publicacao;
+import com.rasju.backend.publicacoes.application.Publicacao.Origem;
 import com.rasju.backend.publicacoes.application.Publicacao.Rede;
 import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
 import com.rasju.backend.publicacoes.application.PublicacaoImagem;
@@ -29,7 +30,8 @@ public class PublicacaoLeituraJdbc implements PublicacaoLeitura {
         return jdbc.query("""
                 SELECT p.id, p.tipo, p.assunto, p.publicado_em_relativo,
                        p.curtidas, p.comentarios, p.compartilhamentos, p.impressoes,
-                       EXISTS (SELECT 1 FROM linkedin_publicacao_imagem i WHERE i.publicacao_id = p.id) AS tem_imagem
+                       EXISTS (SELECT 1 FROM linkedin_publicacao_imagem i WHERE i.publicacao_id = p.id) AS tem_imagem,
+                       p.url, p.origem, p.urn_rede
                 FROM linkedin_publicacao p
                 JOIN linkedin_conta c ON c.id = p.conta_id
                 WHERE c.usuario_id = ?
@@ -60,6 +62,9 @@ public class PublicacaoLeituraJdbc implements PublicacaoLeitura {
                 rs.getObject("comentarios", Integer.class),
                 rs.getObject("compartilhamentos", Integer.class),
                 rs.getObject("impressoes", Integer.class),
-                rs.getBoolean("tem_imagem"));
+                rs.getBoolean("tem_imagem"),
+                rs.getString("url"),
+                Origem.valueOf(rs.getString("origem").toUpperCase(Locale.ROOT)),
+                rs.getString("urn_rede"));
     }
 }

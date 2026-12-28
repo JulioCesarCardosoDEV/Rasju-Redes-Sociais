@@ -1,15 +1,29 @@
 package com.rasju.backend.publicacoes.interfaces;
 
+import com.rasju.backend.publicacoes.application.NovaPublicacao;
+import com.rasju.backend.publicacoes.application.NovaPublicacao.Destino;
 import com.rasju.backend.publicacoes.application.Publicacao;
+import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
+import com.rasju.backend.publicacoes.application.PublicacaoImagem;
+import com.rasju.backend.publicacoes.application.PublicacaoNaRedeIndisponivelException;
 import com.rasju.backend.publicacoes.application.PublicacaoService;
+import java.io.IOException;
+import java.net.URI;
 import java.util.List;
+import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 /** Usa o prefixo /api porque /publicacoes já é o endereço da tela no frontend. */
 @RestController
@@ -29,6 +43,50 @@ public class PublicacaoController {
     @GetMapping
     public List<Publicacao> listar() {
         return publicacoes.listar(usuarioDeTeste);
+    }
+
+    /** Diz se é possível publicar direto no LinkedIn agora. */
+    @GetMapping("/destinos")
+    public Map<String, Boolean> destinos() {
+        return Map.of("publicarNoLinkedin", publicacoes.publicarNaRedeDisponivel(usuarioDeTeste));
+    }
+
+    /**
+     * Cadastra uma publicação, com imagem e destino opcionais. Responde 201 com o id, 400 se faltar dado
+     * ou o arquivo não for aceito, e 409 se não houver conta conectada ou se o LinkedIn recusar a publicação.
+     */
+    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Map<String, Long>> cadastrar(@RequestParam Tipo tipo,
+                                                       @RequestParam String assunto,
+                                                       @RequestParam(required = false) String url,
+                                                       @RequestParam(required = false) Destino destino,
+                                                       @RequestParam(required = false) MultipartFile imagem)
+            throws IOException {
+        PublicacaoImagem arquivo = imagem == null || imagem.isEmpty() ? null
+                : new PublicacaoImagem(imagem.getContentType(), imagem.getBytes());
+        NovaPublicacao nova = new NovaPublicacao(tipo, assunto, url, arquivo, destino);
+
+        return publicacoes.cadastrar(usuarioDeTeste, nova)
+                .map(id -> ResponseEntity.created(URI.create("/api/publicacoes/" + id)).body(Map.of("id", id)))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.CONFLICT).build());
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, String>> dadosInvalidos(IllegalArgumentException erro) {
+        return ResponseEntity.badRequest().body(Map.of("erro", erro.getMessage()));
+    }
+
+    @ExceptionHandler(PublicacaoNaRedeIndisponivelException.class)
+    public ResponseEntity<Map<String, String>> naRedeIndisponivel(PublicacaoNaRedeIndisponivelException erro) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", erro.getMessage()));
+    }
+
+    /** Remove a publicação daqui e, se houver vínculo, do LinkedIn. 204 se removeu, 404 se não existir. */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> remover(@PathVariable long id) {
+        return publicacoes.remover(usuarioDeTeste, id)
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 
     /** Imagem da publicação, ou 404 se ela não tiver. */
