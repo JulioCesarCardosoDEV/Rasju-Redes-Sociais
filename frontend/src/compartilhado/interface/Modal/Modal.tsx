@@ -7,9 +7,10 @@ interface ModalProps {
   titulo: string
   children: ReactNode
   onFechar: () => void
+  largura?: string
 }
 
-export function Modal({ aberto, titulo, children, onFechar }: ModalProps) {
+export function Modal({ aberto, titulo, children, onFechar, largura }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const idTitulo = useId()
 
@@ -48,6 +49,7 @@ export function Modal({ aberto, titulo, children, onFechar }: ModalProps) {
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      style={largura ? { width: largura } : undefined}
       aria-labelledby={idTitulo}
       onKeyDown={handleTeclado}
       onCancel={(evento) => {

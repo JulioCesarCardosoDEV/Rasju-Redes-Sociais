@@ -1,12 +1,13 @@
 import { ChartNoAxesColumn, MessageCircle, Repeat2, ThumbsUp } from 'lucide-react'
+import { useState } from 'react'
 
 import { urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
-import { IconeLinkedin } from '@/compartilhado/interface'
+import { IconeLinkedin, Modal } from '@/compartilhado/interface'
 
 import styles from './CardPublicacao.module.css'
 
-/** Uma publicação em formato de post. Sem imagem, o assunto ocupa a capa. */
 export function CardPublicacao({ publicacao }: { publicacao: Publicacao }) {
+  const [imagemAberta, setImagemAberta] = useState(false)
   const assunto = publicacao.assunto ?? 'Sem assunto'
   const metricas = [
     { singular: 'curtida', plural: 'curtidas', valor: publicacao.curtidas, icone: ThumbsUp },
@@ -18,7 +19,24 @@ export function CardPublicacao({ publicacao }: { publicacao: Publicacao }) {
   return (
     <article className={styles.root}>
       {publicacao.temImagem ? (
-        <img className={styles.imagem} src={urlImagemPublicacao(publicacao.id)} alt="" loading="lazy" />
+        <>
+          <button
+            type="button"
+            className={styles.botaoImagem}
+            onClick={() => setImagemAberta(true)}
+            aria-label={`Ampliar imagem: ${assunto}`}
+          >
+            <img className={styles.imagem} src={urlImagemPublicacao(publicacao.id)} alt="" loading="lazy" />
+          </button>
+          <Modal
+            aberto={imagemAberta}
+            titulo={assunto}
+            onFechar={() => setImagemAberta(false)}
+            largura="min(960px, calc(100vw - 64px))"
+          >
+            <img className={styles.imagemAmpliada} src={urlImagemPublicacao(publicacao.id)} alt={assunto} />
+          </Modal>
+        </>
       ) : (
         <div className={styles.capa}>
           <h3 className={styles.assuntoCapa}>{assunto}</h3>
