@@ -17,8 +17,9 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      // Em desenvolvimento, "/linkedin/..." vai para o backend, evitando CORS
+      // Em desenvolvimento, "/linkedin/..." e "/api/..." vão para o backend, evitando CORS
       '/linkedin': 'http://localhost:8080',
+      '/api': 'http://localhost:8080',
     },
   },
 })

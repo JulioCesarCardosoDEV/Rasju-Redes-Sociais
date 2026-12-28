@@ -10,7 +10,7 @@ Todas as rotas são declaradas em `frontend/src/app/router.tsx`, e os caminhos f
 |---|---|---|---|---|
 | Visão geral | `/visao-geral` | `paginas/visao-geral/` | Principal | Provisória |
 | Desempenho | `/desempenho` | `paginas/desempenho/` | Principal | Provisória |
-| Publicações | `/publicacoes` | `paginas/publicacoes/` | Principal | Provisória |
+| [Publicações](publicacoes.md) | `/publicacoes` | `paginas/publicacoes/` | Principal | Pronta (só leitura) |
 | [Calendário](calendario.md) | `/calendario` | `paginas/calendario/` | Principal | Provisória |
 | Contatos | `/contatos` | `paginas/contatos/` | Principal | Provisória |
 | Configurações | `/configuracoes` | `paginas/configuracoes/` | Rodapé | Provisória |
