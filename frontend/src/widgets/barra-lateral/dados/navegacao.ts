@@ -17,8 +17,6 @@ export interface ItemNavegacao {
   label: string
   to: string
   icon: ComponenteIcone
-  /** MOCK: contador fixo até existir backend. */
-  badge?: number
 }
 
 export interface ItemRede {
@@ -31,7 +29,7 @@ export interface ItemRede {
 export const navegacaoPrincipal: ItemNavegacao[] = [
   { label: 'Visão geral', to: ROTAS.visaoGeral, icon: House },
   { label: 'Desempenho', to: ROTAS.desempenho, icon: ChartLine },
-  { label: 'Publicações', to: ROTAS.publicacoes, icon: FileText, badge: 12 },
+  { label: 'Publicações', to: ROTAS.publicacoes, icon: FileText },
   { label: 'Calendário', to: ROTAS.calendario, icon: CalendarDays },
   { label: 'Contatos', to: ROTAS.contatos, icon: Users },
   { label: 'Documentação', to: ROTAS.documentacao, icon: BookOpen },

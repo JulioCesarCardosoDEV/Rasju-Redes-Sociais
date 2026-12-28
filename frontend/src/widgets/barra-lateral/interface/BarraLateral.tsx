@@ -5,6 +5,7 @@ import { useLocation } from 'react-router'
 import { URL_CENTRAL_AJUDA, ROTAS } from '@/compartilhado/configuracao'
 import { iniciaisDoNome } from '@/compartilhado/dados/iniciais'
 import { useContaLinkedin } from '@/compartilhado/dados/useContaLinkedin'
+import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
 import { Logo } from '@/compartilhado/interface'
 
 import { usuarioAtual } from '../dados/dadosSimulados'
@@ -16,6 +17,7 @@ import { MenuUsuario } from './MenuUsuario'
 export function BarraLateral() {
   const { pathname } = useLocation()
   const { conta } = useContaLinkedin(pathname)
+  const { publicacoes } = usePublicacoes()
   const [recolhida, setRecolhida] = useState(false)
 
   const usuario = conta
@@ -52,7 +54,11 @@ export function BarraLateral() {
           <ul className={styles.list}>
             {navegacaoPrincipal.map((item) => (
               <li key={item.to}>
-                <ItemBarraLateral {...item} recolhido={recolhida} />
+                <ItemBarraLateral
+                  {...item}
+                  badge={item.to === ROTAS.publicacoes ? publicacoes.length || undefined : undefined}
+                  recolhido={recolhida}
+                />
               </li>
             ))}
           </ul>
