@@ -23,16 +23,6 @@
   cursor: zoom-in;
 }
 
-.imagemAmpliada {
-  display: block;
-  align-self: center;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 70vh;
-  object-fit: contain;
-}
-
 .imagem {
   display: block;
   box-sizing: border-box;

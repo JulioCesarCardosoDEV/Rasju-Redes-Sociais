@@ -2,8 +2,9 @@ import { ChartNoAxesColumn, ExternalLink, MessageCircle, Repeat2, ThumbsUp, Tras
 import { useState } from 'react'
 
 import { urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
-import { IconeLinkedin, Modal } from '@/compartilhado/interface'
+import { IconeLinkedin } from '@/compartilhado/interface'
 
+import { ModalImagemPublicacao } from './modais/ModalImagemPublicacao'
 import styles from './CardPublicacao.module.css'
 
 interface CardPublicacaoProps {
@@ -33,14 +34,12 @@ export function CardPublicacao({ publicacao, onRemover }: CardPublicacaoProps) {
           >
             <img className={styles.imagem} src={urlImagemPublicacao(publicacao.id)} alt="" loading="lazy" />
           </button>
-          <Modal
+          <ModalImagemPublicacao
             aberto={imagemAberta}
             titulo={assunto}
+            src={urlImagemPublicacao(publicacao.id)}
             onFechar={() => setImagemAberta(false)}
-            largura="min(960px, calc(100vw - 64px))"
-          >
-            <img className={styles.imagemAmpliada} src={urlImagemPublicacao(publicacao.id)} alt={assunto} />
-          </Modal>
+          />
         </>
       ) : (
         <div className={styles.capa}>

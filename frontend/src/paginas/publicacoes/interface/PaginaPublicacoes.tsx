@@ -3,10 +3,11 @@ import { useState } from 'react'
 
 import { excluirPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
-import { Carregando, ModalConfirmacao } from '@/compartilhado/interface'
+import { Carregando } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
-import { NovaPublicacaoModal } from './NovaPublicacaoModal'
+import { ModalRemoverPublicacao } from './modais/ModalRemoverPublicacao'
+import { NovaPublicacaoModal } from './modais/NovaPublicacaoModal'
 import styles from './PaginaPublicacoes.module.css'
 
 interface SecaoPublicacoesProps {
@@ -84,10 +85,6 @@ export function PaginaPublicacoes() {
     )
   }
 
-  const mensagemRemocao = paraRemover?.urnRede
-    ? 'A publicação será removida daqui e também do LinkedIn. Essa ação não pode ser desfeita.'
-    : 'A publicação será removida só do sistema. Ela não tem vínculo com o LinkedIn.'
-
   return (
     <section className={styles.root}>
       <div className={styles.cabecalho}>
@@ -102,11 +99,9 @@ export function PaginaPublicacoes() {
       {cadastrando && (
         <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={recarregar} />
       )}
-      <ModalConfirmacao
-        aberto={paraRemover !== null}
-        titulo="Remover publicação"
-        mensagem={mensagemRemocao}
-        textoConfirmar={removendo ? 'Removendo…' : 'Remover'}
+      <ModalRemoverPublicacao
+        publicacao={paraRemover}
+        removendo={removendo}
         onCancelar={() => setParaRemover(null)}
         onConfirmar={confirmarRemocao}
       />
