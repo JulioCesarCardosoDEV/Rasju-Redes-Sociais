@@ -1,13 +1,21 @@
-import { ChartNoAxesColumn, MessageCircle, Repeat2, ThumbsUp } from 'lucide-react'
+import { ChartNoAxesColumn, ExternalLink, MessageCircle, Repeat2, ThumbsUp, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
-import { urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
-import { IconeLinkedin, Modal } from '@/compartilhado/interface'
+import { excluirPublicacao, urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
+import { IconeLinkedin, Modal, ModalConfirmacao } from '@/compartilhado/interface'
 
 import styles from './CardPublicacao.module.css'
 
-export function CardPublicacao({ publicacao }: { publicacao: Publicacao }) {
+interface CardPublicacaoProps {
+  publicacao: Publicacao
+  onRemovida: () => void
+}
+
+export function CardPublicacao({ publicacao, onRemovida }: CardPublicacaoProps) {
   const [imagemAberta, setImagemAberta] = useState(false)
+  const [confirmandoRemocao, setConfirmandoRemocao] = useState(false)
+  const [removendo, setRemovendo] = useState(false)
+  const [erroRemocao, setErroRemocao] = useState<string | null>(null)
   const assunto = publicacao.assunto ?? 'Sem assunto'
   const metricas = [
     { singular: 'curtida', plural: 'curtidas', valor: publicacao.curtidas, icone: ThumbsUp },
@@ -47,10 +55,17 @@ export function CardPublicacao({ publicacao }: { publicacao: Publicacao }) {
         {publicacao.temImagem && <h3 className={styles.assunto}>{assunto}</h3>}
 
         <span className={styles.origem}>
-          <IconeLinkedin size={14} />
-          LinkedIn
+          {publicacao.origem === 'LINKEDIN' && <IconeLinkedin size={14} />}
+          {publicacao.origem === 'LINKEDIN' ? 'LinkedIn' : 'Sistema'}
           {publicacao.publicadoEmRelativo && ` · ${publicacao.publicadoEmRelativo}`}
         </span>
+
+        {publicacao.url && (
+          <a className={styles.link} href={publicacao.url} target="_blank" rel="noopener noreferrer">
+            <ExternalLink size={14} aria-hidden="true" />
+            Abrir no LinkedIn
+          </a>
+        )}
 
         {metricas.length > 0 ? (
           <ul className={styles.metricas}>
@@ -68,7 +83,46 @@ export function CardPublicacao({ publicacao }: { publicacao: Publicacao }) {
         ) : (
           <span className={styles.semMetricas}>Sem métricas</span>
         )}
+
+        <button
+          type="button"
+          className={styles.botaoRemover}
+          onClick={() => {
+            setErroRemocao(null)
+            setConfirmandoRemocao(true)
+          }}
+        >
+          <Trash2 size={14} aria-hidden="true" />
+          Remover
+        </button>
+
+        {erroRemocao && <p className={styles.erroRemocao} role="alert">{erroRemocao}</p>}
       </div>
+
+      <ModalConfirmacao
+        aberto={confirmandoRemocao}
+        titulo="Remover publicação"
+        mensagem={
+          publicacao.urnRede
+            ? 'A publicação será removida daqui e também do LinkedIn. Essa ação não pode ser desfeita.'
+            : 'A publicação será removida só do sistema. Ela não tem vínculo com o LinkedIn.'
+        }
+        textoConfirmar={removendo ? 'Removendo…' : 'Remover'}
+        onCancelar={() => setConfirmandoRemocao(false)}
+        onConfirmar={async () => {
+          setRemovendo(true)
+          try {
+            await excluirPublicacao(publicacao.id)
+            setConfirmandoRemocao(false)
+            onRemovida()
+          } catch (falha) {
+            setConfirmandoRemocao(false)
+            setErroRemocao(falha instanceof Error ? falha.message : 'Não foi possível remover a publicação.')
+          } finally {
+            setRemovendo(false)
+          }
+        }}
+      />
     </article>
   )
 }

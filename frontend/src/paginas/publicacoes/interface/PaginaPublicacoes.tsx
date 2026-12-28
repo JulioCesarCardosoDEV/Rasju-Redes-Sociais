@@ -1,17 +1,22 @@
+import { Plus } from 'lucide-react'
+import { useState } from 'react'
+
 import type { Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
 import { Carregando } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
+import { NovaPublicacaoModal } from './NovaPublicacaoModal'
 import styles from './PaginaPublicacoes.module.css'
 
 interface SecaoPublicacoesProps {
   titulo: string
   descricao?: string
   publicacoes: Publicacao[]
+  onRemovida: () => void
 }
 
-function SecaoPublicacoes({ titulo, descricao, publicacoes }: SecaoPublicacoesProps) {
+function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemovida }: SecaoPublicacoesProps) {
   if (publicacoes.length === 0) return null
 
   return (
@@ -23,7 +28,7 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes }: SecaoPublicacoesPr
       <ul className={styles.lista}>
         {publicacoes.map((publicacao) => (
           <li key={publicacao.id}>
-            <CardPublicacao publicacao={publicacao} />
+            <CardPublicacao publicacao={publicacao} onRemovida={onRemovida} />
           </li>
         ))}
       </ul>
@@ -32,7 +37,8 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes }: SecaoPublicacoesPr
 }
 
 export function PaginaPublicacoes() {
-  const { carregando, erro, publicacoes } = usePublicacoes()
+  const { carregando, erro, publicacoes, recarregar } = usePublicacoes()
+  const [cadastrando, setCadastrando] = useState(false)
 
   let conteudo
   if (carregando) {
@@ -47,11 +53,13 @@ export function PaginaPublicacoes() {
         <SecaoPublicacoes
           titulo="Suas publicações"
           publicacoes={publicacoes.filter((p) => p.tipo === 'PROPRIA')}
+          onRemovida={recarregar}
         />
         <SecaoPublicacoes
           titulo="Compartilhadas por você"
           descricao="Os números são da publicação original."
           publicacoes={publicacoes.filter((p) => p.tipo === 'COMPARTILHADA')}
+          onRemovida={recarregar}
         />
       </>
     )
@@ -59,8 +67,17 @@ export function PaginaPublicacoes() {
 
   return (
     <section className={styles.root}>
-      <h1 className={styles.title}>Publicações</h1>
+      <div className={styles.cabecalho}>
+        <h1 className={styles.title}>Publicações</h1>
+        <button type="button" className={styles.botaoNova} onClick={() => setCadastrando(true)}>
+          <Plus size={16} aria-hidden="true" />
+          Nova publicação
+        </button>
+      </div>
       {conteudo}
+      {cadastrando && (
+        <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={recarregar} />
+      )}
     </section>
   )
 }

@@ -6,12 +6,12 @@
   border-radius: var(--radius-lg);
   background: var(--color-bg);
   overflow: hidden;
-  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .root:hover {
-  box-shadow: 0 6px 18px rgb(41 61 76 / 0.12);
-  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgb(41 61 76 / 0.3);
+  transform: translateY(-4px);
 }
 
 .botaoImagem {
@@ -70,6 +70,44 @@
   flex-direction: column;
   gap: var(--space-2);
   padding: var(--space-4);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.botaoRemover {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.botaoRemover:hover {
+  color: var(--color-danger, #b42318);
+}
+
+.erroRemocao {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-danger, #b42318);
 }
 
 .assunto {
