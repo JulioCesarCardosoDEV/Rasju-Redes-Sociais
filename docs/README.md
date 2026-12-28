@@ -13,6 +13,7 @@ Documentação do projeto, em Markdown. Fica na raiz, ao lado de `frontend/`, po
 | [widgets/app-layout.md](widgets/app-layout.md) | Estrutura comum a todas as telas |
 | [paginas/README.md](paginas/README.md) | Lista de telas, rotas e onde achar cada uma |
 | [guias/adicionar-pagina.md](guias/adicionar-pagina.md) | Passo a passo para criar uma nova tela |
+| [banco.md](banco.md) | Banco PostgreSQL no Docker, migrations com Flyway e as tabelas |
 
 ## Como rodar o projeto
 
@@ -44,7 +45,7 @@ Outros comandos (dentro de `frontend/`):
 - Pronto: estrutura de pastas, tokens de design, barra lateral, layout base, navegação entre as 6 telas.
 - Provisório: todas as telas mostram só um título ("Esta tela ainda será construída").
 - Dados fictícios (mock): workspace, usuário e contador de publicações da barra lateral.
-- Ainda não existe backend, login nem testes automatizados.
+- Backend (Spring Boot) com banco PostgreSQL e migrations, ver [banco.md](banco.md). Ainda não há login nem testes automatizados no frontend.
 
 ## Como manter esta documentação
 
