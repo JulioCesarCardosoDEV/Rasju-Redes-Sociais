@@ -20,9 +20,29 @@
   padding: 18px var(--space-6);
 }
 
+.cabecalho {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
 .titulo {
   margin: 0;
   font-size: 1.1875rem;
+  line-height: 1.2;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }

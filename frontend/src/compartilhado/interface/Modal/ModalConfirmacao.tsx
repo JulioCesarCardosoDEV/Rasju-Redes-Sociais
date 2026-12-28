@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 import { Modal } from './Modal'
 import styles from './ModalConfirmacao.module.css'
 
@@ -8,6 +10,7 @@ interface ModalConfirmacaoProps {
   textoConfirmar: string
   onConfirmar: () => void
   onCancelar: () => void
+  icone?: ReactNode
 }
 
 export function ModalConfirmacao({
@@ -17,9 +20,10 @@ export function ModalConfirmacao({
   textoConfirmar,
   onConfirmar,
   onCancelar,
+  icone,
 }: ModalConfirmacaoProps) {
   return (
-    <Modal aberto={aberto} titulo={titulo} onFechar={onCancelar}>
+    <Modal aberto={aberto} titulo={titulo} onFechar={onCancelar} icone={icone}>
       <p className={styles.mensagem}>{mensagem}</p>
 
       <div className={styles.acoes}>

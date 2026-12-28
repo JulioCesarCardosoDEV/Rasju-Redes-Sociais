@@ -1,3 +1,5 @@
+import { Trash2 } from 'lucide-react'
+
 import type { Publicacao } from '@/compartilhado/dados/publicacoes'
 import { ModalConfirmacao } from '@/compartilhado/interface'
 
@@ -19,6 +21,7 @@ export function ModalRemoverPublicacao({ publicacao, removendo, onCancelar, onCo
       titulo="Remover publicação"
       mensagem={mensagem}
       textoConfirmar={removendo ? 'Removendo…' : 'Remover'}
+      icone={<Trash2 size={20} style={{ color: 'var(--color-danger)' }} />}
       onCancelar={onCancelar}
       onConfirmar={onConfirmar}
     />

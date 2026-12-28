@@ -1,4 +1,5 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
+import { Plus } from 'lucide-react'
 
 import {
   buscarPublicarNoLinkedinDisponivel,
@@ -191,7 +192,13 @@ function FormularioNovaPublicacao({ onFechar, onCadastrada }: FormularioNovaPubl
 
 export function NovaPublicacaoModal({ aberto, onFechar, onCadastrada }: NovaPublicacaoModalProps) {
   return (
-    <Modal aberto={aberto} titulo="Nova publicação" onFechar={onFechar} largura="min(560px, calc(100vw - 64px))">
+    <Modal
+      aberto={aberto}
+      titulo="Nova publicação"
+      onFechar={onFechar}
+      largura="min(560px, calc(100vw - 64px))"
+      icone={<Plus size={20} />}
+    >
       {aberto && <FormularioNovaPublicacao onFechar={onFechar} onCadastrada={onCadastrada} />}
     </Modal>
   )

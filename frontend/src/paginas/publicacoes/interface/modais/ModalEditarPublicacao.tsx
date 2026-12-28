@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react'
+import { Pencil } from 'lucide-react'
 
 import { atualizarPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { Modal } from '@/compartilhado/interface'
@@ -94,6 +95,7 @@ export function ModalEditarPublicacao({ publicacao, onFechar, onSalva }: ModalEd
       titulo="Editar publicação"
       onFechar={onFechar}
       largura="min(560px, calc(100vw - 64px))"
+      icone={<Pencil size={20} />}
     >
       {publicacao && <FormularioEdicao publicacao={publicacao} onFechar={onFechar} onSalva={onSalva} />}
     </Modal>

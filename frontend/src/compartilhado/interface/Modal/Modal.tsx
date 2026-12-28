@@ -8,9 +8,10 @@ interface ModalProps {
   children: ReactNode
   onFechar: () => void
   largura?: string
+  icone?: ReactNode
 }
 
-export function Modal({ aberto, titulo, children, onFechar, largura }: ModalProps) {
+export function Modal({ aberto, titulo, children, onFechar, largura, icone }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const idTitulo = useId()
 
@@ -61,9 +62,16 @@ export function Modal({ aberto, titulo, children, onFechar, largura }: ModalProp
       }}
     >
       <div className={styles.conteudo}>
-        <h2 id={idTitulo} className={styles.titulo}>
-          {titulo}
-        </h2>
+        <div className={styles.cabecalho}>
+          {icone && (
+            <span className={styles.icone} aria-hidden="true">
+              {icone}
+            </span>
+          )}
+          <h2 id={idTitulo} className={styles.titulo}>
+            {titulo}
+          </h2>
+        </div>
         {children}
       </div>
     </dialog>
