@@ -63,6 +63,16 @@
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-full: 999px;
+  --radius-toast: 5px;
+
+  /* Toast */
+  --color-toast-removal: #c8382f;
+  --color-toast-highlight: rgb(255 255 255 / 0.35);
+  --color-toast-sheen: rgb(255 255 255 / 0.16);
+  --color-toast-sheen-forte: rgb(255 255 255 / 0.35);
+  --color-toast-depth: rgb(0 0 0 / 0.12);
+  --shadow-toast: 0 8px 20px -10px rgb(41 61 76 / 0.45);
+  --largura-toast: 360px;
 
   /* Layout */
   --largura-barra-lateral: 210px;

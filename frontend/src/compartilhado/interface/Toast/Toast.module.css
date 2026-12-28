@@ -1,0 +1,131 @@
+.regiao {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(var(--largura-toast), calc(100vw - var(--space-8)));
+  pointer-events: none;
+}
+
+.toast {
+  --cor-toast: var(--color-primary);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-radius: var(--radius-toast);
+  background: var(--cor-toast);
+  color: var(--color-text-on-dark);
+  box-shadow:
+    inset 0 1px 0 var(--color-toast-highlight),
+    inset 0 -1px 0 var(--color-toast-depth),
+    var(--shadow-toast);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: entrar 0.28s ease-out;
+}
+
+/* Brilho interno: mais claro no topo, escurece levemente embaixo, para não parecer chapado */
+.toast::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-toast-sheen), transparent 55%, var(--color-toast-depth));
+  pointer-events: none;
+}
+
+/* Faixa de luz que atravessa o aviso uma vez ao aparecer */
+.toast::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, var(--color-toast-sheen-forte), transparent);
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: brilho 1.2s ease-out 0.15s both;
+}
+
+.erro {
+  --cor-toast: var(--color-danger);
+}
+
+.remocao {
+  --cor-toast: var(--color-toast-removal);
+}
+
+.icone {
+  position: relative;
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+.mensagem,
+.mensagemDestaque {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  line-height: 1.4;
+}
+
+.mensagem {
+  font-weight: var(--font-weight-medium);
+}
+
+.mensagemDestaque {
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
+  color: var(--color-text-on-dark);
+}
+
+.fechar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: var(--radius-toast);
+  color: var(--color-text-on-dark);
+  opacity: 0.8;
+}
+
+.fechar:hover {
+  opacity: 1;
+  background: rgb(255 255 255 / 0.15);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes brilho {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast::after {
+    animation: none;
+  }
+}
