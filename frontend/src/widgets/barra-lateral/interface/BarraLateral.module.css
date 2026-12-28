@@ -1,6 +1,4 @@
-/* Fica fora do aside para o círculo de alternar poder sair da borda sem ser cortado pelo overflow */
 .wrapper {
-  /* Mesma cor para a linha da barra e para o círculo de alternar */
   --cor-borda-barra: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg));
   --cor-circulo-alternar: color-mix(in srgb, var(--color-text-badge) 50%, var(--color-border-strong));
 
@@ -16,7 +14,6 @@
 }
 
 .sidebar {
-  /* Usado também pela barra azul do item ativo (ItemBarraLateral.module.css) */
   --espacamento-horizontal-barra-lateral: 18px;
 
   display: flex;
@@ -26,18 +23,18 @@
   padding: 12px var(--espacamento-horizontal-barra-lateral) var(--space-2);
   border-right: 1px solid var(--cor-borda-barra);
   background: var(--color-bg);
-  /* Texto que ainda está encolhendo não pode criar barra de rolagem horizontal */
   overflow-x: hidden;
   overflow-y: auto;
+  transition: padding 200ms ease;
 }
 
-/* Botão reseta o visual padrão; continua clicável no logo inteiro */
 .logo {
   display: flex;
   align-items: center;
   width: 100%;
   padding: 0;
   border: 0;
+  transition: padding-left 200ms ease;
   border-radius: var(--radius-md);
   background: none;
   color: inherit;
@@ -71,17 +68,21 @@
   margin-bottom: 5px;
 }
 
+.sectionHeader + .list {
+  margin-top: -4px;
+}
+
 .sectionLabel {
   font-size: var(--font-size-xs);
   font-weight: 800;
   line-height: 16px;
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
+  white-space: nowrap;
   transition: opacity 150ms ease 120ms;
   color: var(--color-text-muted);
 }
 
-/* Fora do cabeçalho com botão, o título precisa da própria margem */
 .section > .sectionLabel {
   margin-bottom: 5px;
 }
@@ -91,6 +92,7 @@
   flex-direction: column;
   gap: 2px;
   margin-left: -14px;
+  transition: margin-left 200ms ease;
 }
 
 .addButton {
@@ -108,7 +110,6 @@
   background: var(--color-surface);
 }
 
-/* Círculo na borda direita da barra: seta para a esquerda ao recolher, para a direita ao expandir */
 .alternar {
   position: absolute;
   top: 17px;
@@ -151,21 +152,17 @@
   padding-top: var(--space-6);
 }
 
-/* Fica visível mesmo quando a barra rola */
 .usuario {
   position: sticky;
   bottom: calc(-1 * var(--space-2));
   margin-top: 10px;
-  /* Vai de borda a borda da barra (anula o espaçamento lateral do aside) */
   margin-left: calc(-1 * var(--espacamento-horizontal-barra-lateral));
   margin-right: calc(-1 * var(--espacamento-horizontal-barra-lateral));
+  transition: margin 200ms ease;
   border-top: 1px solid var(--color-border);
   background: var(--color-bg);
 }
 
-/* Barra recolhida: trilho só com ícones, sem rótulos */
-/* Espaço maior nas laterais deixa o círculo de alternar na borda, sem cobrir os ícones.
-   A barra azul do item ativo é recalculada para continuar encostada na borda da barra. */
 .sidebar.recolhida {
   --espacamento-horizontal-barra-lateral: 27px;
 
@@ -174,8 +171,7 @@
 }
 
 .sidebar.recolhida .logo {
-  justify-content: center;
-  padding: 0;
+  padding-left: 8px;
 }
 
 .sidebar.recolhida .list,
@@ -183,9 +179,7 @@
   margin-left: 0;
 }
 
-/* Títulos continuam para leitores de tela, mas não aparecem */
 .sidebar.recolhida .sectionLabel {
-  position: absolute;
   opacity: 0;
   pointer-events: none;
   transition: opacity 60ms ease;
@@ -196,14 +190,31 @@
   margin-right: -16px;
 }
 
-.sidebar.recolhida .sectionHeader {
-  display: block;
-  margin-bottom: 0;
+nav.section,
+section.section {
+  position: relative;
 }
 
-.sidebar.recolhida .section {
-  margin-top: 12px;
+nav.section::before,
+section.section::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 24px;
+  height: 1px;
+  margin-left: -12px;
+  background: var(--cor-borda-barra);
+  opacity: 0;
+  transition: opacity 60ms ease;
 }
+
+.sidebar.recolhida nav.section::before,
+.sidebar.recolhida section.section::before {
+  opacity: 1;
+  transition: opacity 150ms ease 120ms;
+}
+
 
 @media (prefers-reduced-motion: reduce) {
   .wrapper {

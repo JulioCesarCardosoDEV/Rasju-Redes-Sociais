@@ -4,7 +4,6 @@ import styles from './Logo.module.css'
 
 interface LogoProps {
   size?: number
-  /** Mostra só a marca, sem o nome ao lado (usado com a barra lateral recolhida). */
   apenasMarca?: boolean
 }
 

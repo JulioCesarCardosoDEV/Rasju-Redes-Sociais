@@ -3,8 +3,10 @@
   align-items: center;
   gap: 10px;
   width: 100%;
+  height: 64px;
   margin-left: 0;
-  padding: 12px var(--espacamento-horizontal-barra-lateral);
+  padding: 0 var(--espacamento-horizontal-barra-lateral);
+  transition: padding 200ms ease;
   border-radius: var(--radius-md);
   color: inherit;
   text-align: left;
@@ -28,7 +30,6 @@
   min-width: 0;
 }
 
-/* Nome e tipo numa linha só: se não cabem, cortam com reticências em vez de quebrar a linha */
 .name,
 .type {
   overflow: hidden;
@@ -54,15 +55,10 @@
   stroke-width: 1.6;
 }
 
-/* Barra recolhida: só o avatar, centralizado */
 .recolhido {
-  width: auto;
-  margin-left: 0;
-  justify-content: center;
-  padding: 11px 0;
+  padding-left: 30px;
 }
 
-/* Recolhida: texto e seta saem do fluxo e somem antes da barra encolher */
 .textoOculto {
   position: absolute;
   opacity: 0;
