@@ -1,9 +1,9 @@
 import { Plus } from 'lucide-react'
 import { useState } from 'react'
 
-import type { Publicacao } from '@/compartilhado/dados/publicacoes'
+import { excluirPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
-import { Carregando } from '@/compartilhado/interface'
+import { Carregando, ModalConfirmacao } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
 import { NovaPublicacaoModal } from './NovaPublicacaoModal'
@@ -13,10 +13,10 @@ interface SecaoPublicacoesProps {
   titulo: string
   descricao?: string
   publicacoes: Publicacao[]
-  onRemovida: () => void
+  onRemover: (publicacao: Publicacao) => void
 }
 
-function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemovida }: SecaoPublicacoesProps) {
+function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemover }: SecaoPublicacoesProps) {
   if (publicacoes.length === 0) return null
 
   return (
@@ -28,7 +28,7 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemovida }: SecaoP
       <ul className={styles.lista}>
         {publicacoes.map((publicacao) => (
           <li key={publicacao.id}>
-            <CardPublicacao publicacao={publicacao} onRemovida={onRemovida} />
+            <CardPublicacao publicacao={publicacao} onRemover={onRemover} />
           </li>
         ))}
       </ul>
@@ -39,6 +39,25 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemovida }: SecaoP
 export function PaginaPublicacoes() {
   const { carregando, erro, publicacoes, recarregar } = usePublicacoes()
   const [cadastrando, setCadastrando] = useState(false)
+  const [paraRemover, setParaRemover] = useState<Publicacao | null>(null)
+  const [removendo, setRemovendo] = useState(false)
+  const [erroRemocao, setErroRemocao] = useState<string | null>(null)
+
+  async function confirmarRemocao() {
+    if (!paraRemover) return
+    setRemovendo(true)
+    setErroRemocao(null)
+    try {
+      await excluirPublicacao(paraRemover.id)
+      setParaRemover(null)
+      recarregar()
+    } catch (falha) {
+      setParaRemover(null)
+      setErroRemocao(falha instanceof Error ? falha.message : 'Não foi possível remover a publicação.')
+    } finally {
+      setRemovendo(false)
+    }
+  }
 
   let conteudo
   if (carregando) {
@@ -53,17 +72,21 @@ export function PaginaPublicacoes() {
         <SecaoPublicacoes
           titulo="Suas publicações"
           publicacoes={publicacoes.filter((p) => p.tipo === 'PROPRIA')}
-          onRemovida={recarregar}
+          onRemover={setParaRemover}
         />
         <SecaoPublicacoes
           titulo="Compartilhadas por você"
           descricao="Os números são da publicação original."
           publicacoes={publicacoes.filter((p) => p.tipo === 'COMPARTILHADA')}
-          onRemovida={recarregar}
+          onRemover={setParaRemover}
         />
       </>
     )
   }
+
+  const mensagemRemocao = paraRemover?.urnRede
+    ? 'A publicação será removida daqui e também do LinkedIn. Essa ação não pode ser desfeita.'
+    : 'A publicação será removida só do sistema. Ela não tem vínculo com o LinkedIn.'
 
   return (
     <section className={styles.root}>
@@ -74,10 +97,19 @@ export function PaginaPublicacoes() {
           Nova publicação
         </button>
       </div>
+      {erroRemocao && <p className={styles.avisoErro} role="alert">{erroRemocao}</p>}
       {conteudo}
       {cadastrando && (
         <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={recarregar} />
       )}
+      <ModalConfirmacao
+        aberto={paraRemover !== null}
+        titulo="Remover publicação"
+        mensagem={mensagemRemocao}
+        textoConfirmar={removendo ? 'Removendo…' : 'Remover'}
+        onCancelar={() => setParaRemover(null)}
+        onConfirmar={confirmarRemocao}
+      />
     </section>
   )
 }
