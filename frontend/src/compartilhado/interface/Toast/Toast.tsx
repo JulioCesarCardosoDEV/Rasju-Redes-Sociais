@@ -19,14 +19,16 @@ const iconeToast: Record<TipoToast, typeof CircleCheck> = {
 interface ToastProps {
   mensagem: string
   tipo: TipoToast
+  saindo: boolean
   onFechar: () => void
 }
 
-export function Toast({ mensagem, tipo, onFechar }: ToastProps) {
+export function Toast({ mensagem, tipo, saindo, onFechar }: ToastProps) {
   const Icone = iconeToast[tipo]
+  const classe = saindo ? `${classeToast[tipo]} ${styles.saindo}` : classeToast[tipo]
 
   return (
-    <div className={classeToast[tipo]} role={tipo === 'erro' ? 'alert' : 'status'} onClick={onFechar}>
+    <div className={classe} role={tipo === 'erro' ? 'alert' : 'status'} onClick={onFechar}>
       <Icone className={styles.icone} size={20} aria-hidden="true" />
       <p className={tipo === 'remocao' ? styles.mensagemDestaque : styles.mensagem}>{mensagem}</p>
       <button type="button" className={styles.fechar} aria-label="Fechar aviso">

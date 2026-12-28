@@ -9,6 +9,7 @@ interface ToastEmExibicao {
   id: number
   mensagem: string
   tipo: TipoToast
+  saindo: boolean
 }
 
 const duracaoMs: Record<TipoToast, number> = {
@@ -17,19 +18,25 @@ const duracaoMs: Record<TipoToast, number> = {
   erro: 4500,
 }
 
+/** Mesmo tempo da animação de saída em Toast.module.css. */
+const duracaoSaidaMs = 340
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastEmExibicao[]>([])
   const proximoId = useRef(0)
 
   const remover = useCallback((id: number) => {
-    setToasts((atuais) => atuais.filter((toast) => toast.id !== id))
+    setToasts((atuais) => atuais.map((toast) => (toast.id === id ? { ...toast, saindo: true } : toast)))
+    window.setTimeout(() => {
+      setToasts((atuais) => atuais.filter((toast) => toast.id !== id))
+    }, duracaoSaidaMs)
   }, [])
 
   const mostrar = useCallback(
     (mensagem: string, tipo: TipoToast = 'sucesso') => {
       proximoId.current += 1
       const id = proximoId.current
-      setToasts((atuais) => [...atuais, { id, mensagem, tipo }])
+      setToasts((atuais) => [...atuais, { id, mensagem, tipo, saindo: false }])
       window.setTimeout(() => remover(id), duracaoMs[tipo])
     },
     [remover],
@@ -42,7 +49,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className={styles.regiao} aria-live="polite">
         {toasts.map((toast) => (
-          <Toast key={toast.id} mensagem={toast.mensagem} tipo={toast.tipo} onFechar={() => remover(toast.id)} />
+          <Toast
+            key={toast.id}
+            mensagem={toast.mensagem}
+            tipo={toast.tipo}
+            saindo={toast.saindo}
+            onFechar={() => remover(toast.id)}
+          />
         ))}
       </div>
     </ContextoToast.Provider>

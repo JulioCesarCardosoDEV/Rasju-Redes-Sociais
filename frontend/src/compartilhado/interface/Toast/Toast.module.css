@@ -29,7 +29,7 @@
     var(--shadow-toast);
   pointer-events: auto;
   cursor: pointer;
-  animation: entrar 0.28s ease-out;
+  animation: entrar 0.4s ease-out;
 }
 
 /* Brilho interno: mais claro no topo, escurece levemente embaixo, para não parecer chapado */
@@ -53,6 +53,11 @@
   transform: translateX(-120%);
   pointer-events: none;
   animation: brilho 1.2s ease-out 0.15s both;
+}
+
+.saindo {
+  animation: sair 0.34s ease-in forwards;
+  pointer-events: none;
 }
 
 .erro {
@@ -111,6 +116,17 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes sair {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(16px);
   }
 }
 
