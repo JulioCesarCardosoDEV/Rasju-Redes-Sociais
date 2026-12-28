@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { excluirPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
-import { Carregando } from '@/compartilhado/interface'
+import { Carregando, useToast } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
 import { ModalRemoverPublicacao } from './modais/ModalRemoverPublicacao'
@@ -42,19 +42,24 @@ export function PaginaPublicacoes() {
   const [cadastrando, setCadastrando] = useState(false)
   const [paraRemover, setParaRemover] = useState<Publicacao | null>(null)
   const [removendo, setRemovendo] = useState(false)
-  const [erroRemocao, setErroRemocao] = useState<string | null>(null)
+  const { mostrar } = useToast()
+
+  function publicacaoCadastrada() {
+    recarregar()
+    mostrar('Publicação cadastrada.')
+  }
 
   async function confirmarRemocao() {
     if (!paraRemover) return
     setRemovendo(true)
-    setErroRemocao(null)
     try {
       await excluirPublicacao(paraRemover.id)
       setParaRemover(null)
       recarregar()
+      mostrar('Publicação removida.', 'remocao')
     } catch (falha) {
       setParaRemover(null)
-      setErroRemocao(falha instanceof Error ? falha.message : 'Não foi possível remover a publicação.')
+      mostrar(falha instanceof Error ? falha.message : 'Não foi possível remover a publicação.', 'erro')
     } finally {
       setRemovendo(false)
     }
@@ -94,10 +99,9 @@ export function PaginaPublicacoes() {
           Nova publicação
         </button>
       </div>
-      {erroRemocao && <p className={styles.avisoErro} role="alert">{erroRemocao}</p>}
       {conteudo}
       {cadastrando && (
-        <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={recarregar} />
+        <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={publicacaoCadastrada} />
       )}
       <ModalRemoverPublicacao
         publicacao={paraRemover}
