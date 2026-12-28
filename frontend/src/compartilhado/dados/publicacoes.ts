@@ -70,6 +70,19 @@ export async function cadastrarPublicacao(dados: NovaPublicacaoDados): Promise<v
   throw new Error(erro?.erro ?? `Não foi possível cadastrar a publicação (${resposta.status}).`)
 }
 
+/** Altera o texto e o link salvos no sistema. Não altera o post no LinkedIn. Lança erro com a mensagem do servidor. */
+export async function atualizarPublicacao(id: number, dados: { assunto: string; url: string }): Promise<void> {
+  const resposta = await fetch(`/api/publicacoes/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ assunto: dados.assunto, url: dados.url || null }),
+  })
+  if (resposta.ok) return
+
+  const erro = await resposta.json().catch(() => null)
+  throw new Error(erro?.erro ?? `Não foi possível salvar a publicação (${resposta.status}).`)
+}
+
 /** Remove a publicação do sistema e, se ela estiver vinculada, do LinkedIn. Lança erro com a mensagem do servidor. */
 export async function excluirPublicacao(id: number): Promise<void> {
   const resposta = await fetch(`/api/publicacoes/${id}`, { method: 'DELETE' })

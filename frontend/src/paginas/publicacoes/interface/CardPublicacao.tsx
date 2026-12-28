@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn, ExternalLink, MessageCircle, Repeat2, ThumbsUp, Trash2 } from 'lucide-react'
+import { ChartNoAxesColumn, ExternalLink, MessageCircle, Pencil, Repeat2, ThumbsUp, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
@@ -9,10 +9,11 @@ import styles from './CardPublicacao.module.css'
 
 interface CardPublicacaoProps {
   publicacao: Publicacao
+  onEditar: (publicacao: Publicacao) => void
   onRemover: (publicacao: Publicacao) => void
 }
 
-export function CardPublicacao({ publicacao, onRemover }: CardPublicacaoProps) {
+export function CardPublicacao({ publicacao, onEditar, onRemover }: CardPublicacaoProps) {
   const [imagemAberta, setImagemAberta] = useState(false)
   const assunto = publicacao.assunto ?? 'Sem assunto'
   const metricas = [
@@ -80,10 +81,16 @@ export function CardPublicacao({ publicacao, onRemover }: CardPublicacaoProps) {
           <span className={styles.semMetricas}>Sem métricas</span>
         )}
 
-        <button type="button" className={styles.botaoRemover} onClick={() => onRemover(publicacao)}>
-          <Trash2 size={14} aria-hidden="true" />
-          Remover
-        </button>
+        <div className={styles.acoes}>
+          <button type="button" className={styles.botaoAcao} onClick={() => onEditar(publicacao)}>
+            <Pencil size={14} aria-hidden="true" />
+            Editar
+          </button>
+          <button type="button" className={`${styles.botaoAcao} ${styles.botaoPerigo}`} onClick={() => onRemover(publicacao)}>
+            <Trash2 size={14} aria-hidden="true" />
+            Remover
+          </button>
+        </div>
       </div>
     </article>
   )

@@ -6,6 +6,7 @@ import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
 import { Carregando, useToast } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
+import { ModalEditarPublicacao } from './modais/ModalEditarPublicacao'
 import { ModalRemoverPublicacao } from './modais/ModalRemoverPublicacao'
 import { NovaPublicacaoModal } from './modais/NovaPublicacaoModal'
 import styles from './PaginaPublicacoes.module.css'
@@ -14,10 +15,11 @@ interface SecaoPublicacoesProps {
   titulo: string
   descricao?: string
   publicacoes: Publicacao[]
+  onEditar: (publicacao: Publicacao) => void
   onRemover: (publicacao: Publicacao) => void
 }
 
-function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemover }: SecaoPublicacoesProps) {
+function SecaoPublicacoes({ titulo, descricao, publicacoes, onEditar, onRemover }: SecaoPublicacoesProps) {
   if (publicacoes.length === 0) return null
 
   return (
@@ -29,7 +31,7 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemover }: SecaoPu
       <ul className={styles.lista}>
         {publicacoes.map((publicacao) => (
           <li key={publicacao.id}>
-            <CardPublicacao publicacao={publicacao} onRemover={onRemover} />
+            <CardPublicacao publicacao={publicacao} onEditar={onEditar} onRemover={onRemover} />
           </li>
         ))}
       </ul>
@@ -40,6 +42,7 @@ function SecaoPublicacoes({ titulo, descricao, publicacoes, onRemover }: SecaoPu
 export function PaginaPublicacoes() {
   const { carregando, erro, publicacoes, recarregar } = usePublicacoes()
   const [cadastrando, setCadastrando] = useState(false)
+  const [paraEditar, setParaEditar] = useState<Publicacao | null>(null)
   const [paraRemover, setParaRemover] = useState<Publicacao | null>(null)
   const [removendo, setRemovendo] = useState(false)
   const { mostrar } = useToast()
@@ -78,12 +81,14 @@ export function PaginaPublicacoes() {
         <SecaoPublicacoes
           titulo="Suas publicações"
           publicacoes={publicacoes.filter((p) => p.tipo === 'PROPRIA')}
+          onEditar={setParaEditar}
           onRemover={setParaRemover}
         />
         <SecaoPublicacoes
           titulo="Compartilhadas por você"
           descricao="Os números são da publicação original."
           publicacoes={publicacoes.filter((p) => p.tipo === 'COMPARTILHADA')}
+          onEditar={setParaEditar}
           onRemover={setParaRemover}
         />
       </>
@@ -100,9 +105,19 @@ export function PaginaPublicacoes() {
         </button>
       </div>
       {conteudo}
-      {cadastrando && (
-        <NovaPublicacaoModal onFechar={() => setCadastrando(false)} onCadastrada={publicacaoCadastrada} />
-      )}
+      <ModalEditarPublicacao
+        publicacao={paraEditar}
+        onFechar={() => setParaEditar(null)}
+        onSalva={() => {
+          recarregar()
+          mostrar('Publicação atualizada.')
+        }}
+      />
+      <NovaPublicacaoModal
+        aberto={cadastrando}
+        onFechar={() => setCadastrando(false)}
+        onCadastrada={publicacaoCadastrada}
+      />
       <ModalRemoverPublicacao
         publicacao={paraRemover}
         removendo={removendo}

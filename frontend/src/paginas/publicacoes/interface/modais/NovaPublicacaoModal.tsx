@@ -29,11 +29,17 @@ const opcoesDestino: { valor: DestinoPublicacao; titulo: string; descricao: stri
 ]
 
 interface NovaPublicacaoModalProps {
+  aberto: boolean
   onFechar: () => void
   onCadastrada: () => void
 }
 
-export function NovaPublicacaoModal({ onFechar, onCadastrada }: NovaPublicacaoModalProps) {
+interface FormularioNovaPublicacaoProps {
+  onFechar: () => void
+  onCadastrada: () => void
+}
+
+function FormularioNovaPublicacao({ onFechar, onCadastrada }: FormularioNovaPublicacaoProps) {
   const [dados, setDados] = useState<NovaPublicacaoDados>({
     tipo: 'PROPRIA',
     assunto: '',
@@ -91,96 +97,102 @@ export function NovaPublicacaoModal({ onFechar, onCadastrada }: NovaPublicacaoMo
   }
 
   return (
-    <Modal aberto titulo="Nova publicação" onFechar={onFechar} largura="min(560px, calc(100vw - 64px))">
-      <form className={styles.form} onSubmit={enviar}>
-        <fieldset className={styles.grupo}>
-          <legend className={styles.legenda}>Onde essa publicação está?</legend>
-          {opcoesDestino.map((opcao) => {
-            const desabilitada = opcao.valor === 'PUBLICAR_NO_LINKEDIN' && !publicarDisponivel
-            return (
-              <label key={opcao.valor} className={styles.opcao} data-desabilitada={desabilitada || undefined}>
-                <input
-                  type="radio"
-                  name="destino"
-                  value={opcao.valor}
-                  checked={dados.destino === opcao.valor}
-                  disabled={desabilitada}
-                  onChange={() => setDados({ ...dados, destino: opcao.valor })}
-                />
-                <span>
-                  <strong>{opcao.titulo}</strong>
-                  <span className={styles.descricao}>
-                    {desabilitada
-                      ? 'Indisponível: falta a permissão de publicação do LinkedIn.'
-                      : opcao.descricao}
-                  </span>
+    <form className={styles.form} onSubmit={enviar}>
+      <fieldset className={styles.grupo}>
+        <legend className={styles.legenda}>Onde essa publicação está?</legend>
+        {opcoesDestino.map((opcao) => {
+          const desabilitada = opcao.valor === 'PUBLICAR_NO_LINKEDIN' && !publicarDisponivel
+          return (
+            <label key={opcao.valor} className={styles.opcao} data-desabilitada={desabilitada || undefined}>
+              <input
+                type="radio"
+                name="destino"
+                value={opcao.valor}
+                checked={dados.destino === opcao.valor}
+                disabled={desabilitada}
+                onChange={() => setDados({ ...dados, destino: opcao.valor })}
+              />
+              <span>
+                <strong>{opcao.titulo}</strong>
+                <span className={styles.descricao}>
+                  {desabilitada
+                    ? 'Indisponível: falta a permissão de publicação do LinkedIn.'
+                    : opcao.descricao}
                 </span>
-              </label>
-            )
-          })}
-        </fieldset>
+              </span>
+            </label>
+          )
+        })}
+      </fieldset>
+  
+      <div className={styles.campo}>
+        <label htmlFor={idTipo}>Tipo</label>
+        <select
+          id={idTipo}
+          value={dados.tipo}
+          onChange={(evento) => setDados({ ...dados, tipo: evento.target.value as NovaPublicacaoDados['tipo'] })}
+        >
+          <option value="PROPRIA">Publicação sua</option>
+          <option value="COMPARTILHADA">Compartilhada por você</option>
+        </select>
+      </div>
+  
+      <div className={styles.campo}>
+        <label htmlFor={idAssunto}>Texto</label>
+        <textarea
+          id={idAssunto}
+          rows={4}
+          value={dados.assunto}
+          onChange={(evento) => setDados({ ...dados, assunto: evento.target.value })}
+          required
+        />
+      </div>
+  
+      <div className={styles.campo}>
+        <label htmlFor={idUrl}>
+          {dados.destino === 'JA_NO_LINKEDIN' ? 'Link da publicação' : 'Link da publicação (opcional)'}
+        </label>
+        <input
+          id={idUrl}
+          type="url"
+          placeholder="https://www.linkedin.com/feed/update/..."
+          value={dados.url}
+          onChange={(evento) => setDados({ ...dados, url: evento.target.value })}
+          required={dados.destino === 'JA_NO_LINKEDIN'}
+        />
+      </div>
+  
+      <div className={styles.campo}>
+        <label htmlFor={idImagem}>Imagem (opcional)</label>
+        <input
+          id={idImagem}
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          onChange={(evento) => escolherImagem(evento.target.files?.[0] ?? null)}
+        />
+        {dados.imagem && previa && (
+          <img className={styles.previa} src={previa} alt="Pré-visualização da imagem" />
+        )}
+      </div>
+  
+      {erro && <p className={styles.erro} role="alert">{erro}</p>}
+  
+      <div className={styles.acoes}>
+        <button type="button" className={styles.cancelar} onClick={onFechar}>
+          Cancelar
+        </button>
+        <button type="submit" className={styles.salvar} disabled={enviando}>
+          {enviando ? 'Salvando…' : 'Salvar'}
+        </button>
+      </div>
+    </form>
+  )
+}
 
-        <div className={styles.campo}>
-          <label htmlFor={idTipo}>Tipo</label>
-          <select
-            id={idTipo}
-            value={dados.tipo}
-            onChange={(evento) => setDados({ ...dados, tipo: evento.target.value as NovaPublicacaoDados['tipo'] })}
-          >
-            <option value="PROPRIA">Publicação sua</option>
-            <option value="COMPARTILHADA">Compartilhada por você</option>
-          </select>
-        </div>
-
-        <div className={styles.campo}>
-          <label htmlFor={idAssunto}>Texto</label>
-          <textarea
-            id={idAssunto}
-            rows={4}
-            value={dados.assunto}
-            onChange={(evento) => setDados({ ...dados, assunto: evento.target.value })}
-            required
-          />
-        </div>
-
-        <div className={styles.campo}>
-          <label htmlFor={idUrl}>
-            {dados.destino === 'JA_NO_LINKEDIN' ? 'Link da publicação' : 'Link da publicação (opcional)'}
-          </label>
-          <input
-            id={idUrl}
-            type="url"
-            placeholder="https://www.linkedin.com/feed/update/..."
-            value={dados.url}
-            onChange={(evento) => setDados({ ...dados, url: evento.target.value })}
-            required={dados.destino === 'JA_NO_LINKEDIN'}
-          />
-        </div>
-
-        <div className={styles.campo}>
-          <label htmlFor={idImagem}>Imagem (opcional)</label>
-          <input
-            id={idImagem}
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            onChange={(evento) => escolherImagem(evento.target.files?.[0] ?? null)}
-          />
-          {dados.imagem && previa && (
-            <img className={styles.previa} src={previa} alt="Pré-visualização da imagem" />
-          )}
-        </div>
-
-        {erro && <p className={styles.erro} role="alert">{erro}</p>}
-
-        <div className={styles.acoes}>
-          <button type="button" className={styles.cancelar} onClick={onFechar}>
-            Cancelar
-          </button>
-          <button type="submit" className={styles.salvar} disabled={enviando}>
-            {enviando ? 'Salvando…' : 'Salvar'}
-          </button>
-        </div>
-      </form>
+export function NovaPublicacaoModal({ aberto, onFechar, onCadastrada }: NovaPublicacaoModalProps) {
+  return (
+    <Modal aberto={aberto} titulo="Nova publicação" onFechar={onFechar} largura="min(560px, calc(100vw - 64px))">
+      {aberto && <FormularioNovaPublicacao onFechar={onFechar} onCadastrada={onCadastrada} />}
     </Modal>
   )
 }

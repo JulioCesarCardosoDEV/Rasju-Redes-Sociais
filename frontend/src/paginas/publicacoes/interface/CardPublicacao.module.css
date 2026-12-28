@@ -76,11 +76,16 @@
   text-decoration: underline;
 }
 
-.botaoRemover {
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.botaoAcao {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  align-self: flex-start;
   padding: 0;
   border: 0;
   background: none;
@@ -90,7 +95,11 @@
   cursor: pointer;
 }
 
-.botaoRemover:hover {
+.botaoAcao:hover {
+  color: var(--color-primary);
+}
+
+.botaoPerigo:hover {
   color: var(--color-danger, #b42318);
 }
 
