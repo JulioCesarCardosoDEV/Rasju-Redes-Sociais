@@ -7,7 +7,7 @@ import {
   desconectarLinkedin,
   type ContaLinkedin,
 } from '@/compartilhado/dados/conexoes'
-import { IconeLinkedin, ModalConfirmacao } from '@/compartilhado/interface'
+import { Carregando, IconeLinkedin, ModalConfirmacao } from '@/compartilhado/interface'
 
 import { CardConexao } from './CardConexao'
 import styles from './PaginaConfiguracoes.module.css'
@@ -84,7 +84,7 @@ export function PaginaConfiguracoes() {
           <p className={styles.avisoErro}>Não foi possível conectar com o LinkedIn. Tente de novo.</p>
         )}
 
-        {estado.tipo === 'carregando' && <p className={styles.aviso}>Verificando conexões…</p>}
+        {estado.tipo === 'carregando' && <Carregando texto="Verificando conexões…" />}
         {estado.tipo === 'erro' && (
           <p className={styles.avisoErro}>Não foi possível verificar a conexão com o LinkedIn.</p>
         )}

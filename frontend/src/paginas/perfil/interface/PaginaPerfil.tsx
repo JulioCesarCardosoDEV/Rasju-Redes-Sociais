@@ -6,7 +6,7 @@ import { iniciaisDoNome } from '@/compartilhado/dados/iniciais'
 import type { ContaLinkedin, PerfilLinkedin } from '@/compartilhado/dados/conexoes'
 import { useContaLinkedin } from '@/compartilhado/dados/useContaLinkedin'
 import { usePerfilLinkedin } from '@/compartilhado/dados/usePerfilLinkedin'
-import { Avatar } from '@/compartilhado/interface'
+import { Avatar, Carregando } from '@/compartilhado/interface'
 
 import styles from './PaginaPerfil.module.css'
 
@@ -187,7 +187,7 @@ export function PaginaPerfil() {
 
   let conteudo
   if (carregando) {
-    conteudo = <p className={styles.aviso}>Carregando perfil…</p>
+    conteudo = <Carregando texto="Carregando perfil…" />
   } else if (erro) {
     conteudo = <p className={styles.avisoErro}>Não foi possível carregar o perfil. Tente de novo.</p>
   } else if (!contaEstado.conta || !perfilEstado.perfil) {

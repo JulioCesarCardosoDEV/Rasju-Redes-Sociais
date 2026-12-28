@@ -1,5 +1,6 @@
 import type { Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
+import { Carregando } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
 import styles from './PaginaPublicacoes.module.css'
@@ -35,7 +36,7 @@ export function PaginaPublicacoes() {
 
   let conteudo
   if (carregando) {
-    conteudo = <p className={styles.aviso}>Carregando publicações…</p>
+    conteudo = <Carregando texto="Carregando publicações…" />
   } else if (erro) {
     conteudo = <p className={styles.avisoErro}>Não foi possível carregar as publicações. Tente de novo.</p>
   } else if (publicacoes.length === 0) {
