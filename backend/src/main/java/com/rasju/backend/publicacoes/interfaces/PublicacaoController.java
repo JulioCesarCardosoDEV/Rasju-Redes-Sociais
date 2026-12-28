@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -79,6 +81,17 @@ public class PublicacaoController {
     @ExceptionHandler(PublicacaoNaRedeIndisponivelException.class)
     public ResponseEntity<Map<String, String>> naRedeIndisponivel(PublicacaoNaRedeIndisponivelException erro) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", erro.getMessage()));
+    }
+
+    /** Corpo da edição: só o texto e o link podem mudar. */
+    public record EdicaoPublicacao(String assunto, String url) {}
+
+    /** Altera o texto e o link da publicação. 204 se alterou, 400 se os dados forem inválidos, 404 se não existir. */
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizar(@PathVariable long id, @RequestBody EdicaoPublicacao edicao) {
+        return publicacoes.atualizar(usuarioDeTeste, id, edicao.assunto(), edicao.url())
+                ? ResponseEntity.noContent().build()
+                : ResponseEntity.notFound().build();
     }
 
     /** Remove a publicação daqui e, se houver vínculo, do LinkedIn. 204 se removeu, 404 se não existir. */

@@ -10,4 +10,7 @@ public interface PublicacaoEscrita {
 
     /** Apaga a publicação do usuário, com a imagem. Falso se ela não existir para esse usuário. */
     boolean remover(String usuarioId, long publicacaoId);
+
+    /** Altera só o texto e o link salvos aqui. Falso se a publicação não existir para esse usuário. */
+    boolean atualizar(String usuarioId, long publicacaoId, String assunto, String url);
 }

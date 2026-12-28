@@ -101,6 +101,22 @@ public class PublicacaoService {
         return escrita.remover(usuarioId, publicacaoId);
     }
 
+    /**
+     * Altera o texto e o link salvos aqui. Métricas, origem e vínculo com o LinkedIn não mudam, e o post
+     * na rede não é alterado. Falso se a publicação não existir para o usuário.
+     */
+    @Transactional
+    public boolean atualizar(String usuarioId, long publicacaoId, String assunto, String url) {
+        if (assunto == null || assunto.isBlank()) {
+            throw new IllegalArgumentException("Informe o texto da publicação.");
+        }
+        String link = limpar(url);
+        if (link != null && !link.startsWith("https://")) {
+            throw new IllegalArgumentException("O link precisa começar com https://.");
+        }
+        return escrita.atualizar(usuarioId, publicacaoId, assunto.strip(), link);
+    }
+
     private static PublicacaoImagem validarImagem(PublicacaoImagem imagem) {
         if (imagem == null || imagem.conteudo() == null || imagem.conteudo().length == 0) {
             return null;

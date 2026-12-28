@@ -49,4 +49,14 @@ public class PublicacaoEscritaJdbc implements PublicacaoEscrita {
                 WHERE c.id = p.conta_id AND c.usuario_id = ? AND p.id = ?""",
                 usuarioId, publicacaoId) > 0;
     }
+
+    @Override
+    public boolean atualizar(String usuarioId, long publicacaoId, String assunto, String url) {
+        return jdbc.update("""
+                UPDATE linkedin_publicacao p
+                SET assunto = ?, url = ?
+                FROM linkedin_conta c
+                WHERE c.id = p.conta_id AND c.usuario_id = ? AND p.id = ?""",
+                assunto, url, usuarioId, publicacaoId) > 0;
+    }
 }
