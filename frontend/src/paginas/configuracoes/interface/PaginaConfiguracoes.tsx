@@ -7,9 +7,10 @@ import {
   desconectarLinkedin,
   type ContaLinkedin,
 } from '@/compartilhado/dados/conexoes'
-import { Carregando, IconeLinkedin, ModalConfirmacao } from '@/compartilhado/interface'
+import { Carregando, IconeLinkedin } from '@/compartilhado/interface'
 
 import { CardConexao } from './CardConexao'
+import { ModalDesconectarLinkedin } from './modais/ModalDesconectarLinkedin'
 import styles from './PaginaConfiguracoes.module.css'
 
 type EstadoConexao =
@@ -105,11 +106,8 @@ export function PaginaConfiguracoes() {
           </ul>
         )}
 
-        <ModalConfirmacao
+        <ModalDesconectarLinkedin
           aberto={confirmandoDesconexao}
-          titulo="Desconectar o LinkedIn?"
-          mensagem="Sua conta do LinkedIn deixa de ser conectada ao Rasju. Seus dados pessoais continuam salvos, e você pode conectar de novo quando quiser."
-          textoConfirmar="Desconectar"
           onConfirmar={() => {
             setConfirmandoDesconexao(false)
             handleDesconectar()
