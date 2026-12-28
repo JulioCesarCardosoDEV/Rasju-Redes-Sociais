@@ -4,7 +4,6 @@ interface PagePlaceholderProps {
   title: string
 }
 
-/** Conteúdo provisório das telas que ainda não foram construídas. */
 export function PlaceholderPagina({ title }: PagePlaceholderProps) {
   return (
     <section className={styles.root}>

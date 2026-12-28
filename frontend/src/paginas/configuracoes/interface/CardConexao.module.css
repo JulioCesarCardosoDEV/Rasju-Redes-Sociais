@@ -13,7 +13,6 @@
   color: inherit;
 }
 
-/* Não conectado: o cartão inteiro responde ao clique, e a borda escurece no hover */
 .rootClicavel {
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
@@ -124,7 +123,6 @@
   color: var(--color-text-body);
 }
 
-/* Botão Desconectar no cartão conectado */
 .botaoDesconectar {
   display: inline-flex;
   flex-shrink: 0;
@@ -147,7 +145,6 @@
   background: var(--color-danger-hover);
 }
 
-/* Rótulo "Conectar" à direita, na cor de ação do sistema */
 .acao {
   display: inline-flex;
   flex-shrink: 0;

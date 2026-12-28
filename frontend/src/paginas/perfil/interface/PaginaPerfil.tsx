@@ -10,7 +10,6 @@ import { Avatar } from '@/compartilhado/interface'
 
 import styles from './PaginaPerfil.module.css'
 
-/** "2024-08-01" -> "ago. de 2024" */
 function formatarMes(data: string | null): string | null {
   if (!data) return null
   return new Date(`${data}T00:00:00`).toLocaleDateString('pt-BR', { month: 'short', year: 'numeric' })
@@ -25,7 +24,6 @@ function formatarPeriodo(inicio: string | null, fim: string | null, atual = fals
   return `${ini} – ${fimTexto}`
 }
 
-/** Junta os textos preenchidos com " · " */
 function juntar(...partes: (string | null | undefined)[]): string {
   return partes.filter((p): p is string => Boolean(p && p.trim())).join(' · ')
 }
@@ -35,7 +33,6 @@ interface CardSecaoProps {
   children: ReactNode
 }
 
-/** Cartão de uma seção do perfil */
 function CardSecao({ titulo, children }: CardSecaoProps) {
   return (
     <section className={styles.cardSecao} aria-label={titulo}>
@@ -52,7 +49,6 @@ interface ItemProps {
   link?: string | null
 }
 
-/** Um item dentro de um cartão */
 function Item({ titulo, subtitulo, detalhe, link }: ItemProps) {
   return (
     <li className={styles.item}>

@@ -4,9 +4,7 @@ import styles from './Avatar.module.css'
 
 interface AvatarProps {
   initials: string
-  /** "workspace": quadrado arredondado. "user": círculo. */
   variant?: 'workspace' | 'user'
-  /** Sem foto, ou se ela falhar, mostra as iniciais. */
   imagemUrl?: string | null
   tamanho?: 'padrao' | 'grande'
 }

@@ -12,10 +12,6 @@ interface CardConexaoProps {
   onDesconectar?: () => void
 }
 
-/**
- * Uma rede social na tela de conexões.
- * Conectada: mostra os dados da conta. Não conectada: o cartão inteiro é um botão para conectar.
- */
 export function CardConexao({
   icon: Icone,
   nome,

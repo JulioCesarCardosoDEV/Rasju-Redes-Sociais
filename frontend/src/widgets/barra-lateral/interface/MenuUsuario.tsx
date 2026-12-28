@@ -14,7 +14,6 @@ interface UserMenuProps {
   recolhido?: boolean
 }
 
-/** Leva para o perfil. Recolhido, mostra só o avatar. */
 export function MenuUsuario({ name, accountType, initials, imagemUrl, recolhido = false }: UserMenuProps) {
   return (
     <NavLink

@@ -10,7 +10,6 @@ interface BaseProps {
   label: string
   badge?: number
   trailing?: React.ReactNode
-  /** Barra recolhida: mostra só o ícone (o nome vira dica ao passar o mouse). */
   recolhido?: boolean
 }
 
