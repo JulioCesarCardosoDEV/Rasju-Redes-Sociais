@@ -5,6 +5,11 @@
   color: var(--color-text-body);
 }
 
+/* Mesmo recuo do título: largura do quadrado do ícone (32px) + espaço (8px). */
+.mensagemComIcone {
+  padding-left: 40px;
+}
+
 .acoes {
   display: flex;
   justify-content: flex-end;

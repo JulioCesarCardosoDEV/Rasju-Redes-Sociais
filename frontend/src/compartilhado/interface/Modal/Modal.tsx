@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { X } from 'lucide-react'
 
 import styles from './Modal.module.css'
 
@@ -9,9 +10,10 @@ interface ModalProps {
   onFechar: () => void
   largura?: string
   icone?: ReactNode
+  comBotaoFechar?: boolean
 }
 
-export function Modal({ aberto, titulo, children, onFechar, largura, icone }: ModalProps) {
+export function Modal({ aberto, titulo, children, onFechar, largura, icone, comBotaoFechar }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const idTitulo = useId()
 
@@ -71,6 +73,11 @@ export function Modal({ aberto, titulo, children, onFechar, largura, icone }: Mo
           <h2 id={idTitulo} className={styles.titulo}>
             {titulo}
           </h2>
+          {comBotaoFechar && (
+            <button type="button" className={styles.fechar} onClick={onFechar} aria-label="Fechar">
+              <X size={18} />
+            </button>
+          )}
         </div>
         {children}
       </div>

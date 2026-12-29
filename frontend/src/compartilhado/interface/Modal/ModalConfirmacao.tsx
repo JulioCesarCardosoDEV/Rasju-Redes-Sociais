@@ -24,7 +24,7 @@ export function ModalConfirmacao({
 }: ModalConfirmacaoProps) {
   return (
     <Modal aberto={aberto} titulo={titulo} onFechar={onCancelar} icone={icone}>
-      <p className={styles.mensagem}>{mensagem}</p>
+      <p className={icone ? styles.mensagemComIcone : styles.mensagem}>{mensagem}</p>
 
       <div className={styles.acoes}>
         <button type="button" className={styles.botaoCancelar} onClick={onCancelar} autoFocus>

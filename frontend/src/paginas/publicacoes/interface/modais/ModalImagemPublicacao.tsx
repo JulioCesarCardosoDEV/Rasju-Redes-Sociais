@@ -11,7 +11,13 @@ interface ModalImagemPublicacaoProps {
 
 export function ModalImagemPublicacao({ aberto, titulo, src, onFechar }: ModalImagemPublicacaoProps) {
   return (
-    <Modal aberto={aberto} titulo={titulo} onFechar={onFechar} largura="min(960px, calc(100vw - 64px))">
+    <Modal
+      aberto={aberto}
+      titulo={titulo}
+      onFechar={onFechar}
+      largura="min(960px, calc(100vw - 64px))"
+      comBotaoFechar
+    >
       <img className={styles.imagem} src={src} alt={titulo} />
     </Modal>
   )
