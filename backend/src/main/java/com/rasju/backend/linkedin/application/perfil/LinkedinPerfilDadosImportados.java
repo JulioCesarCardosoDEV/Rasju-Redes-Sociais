@@ -1,10 +1,10 @@
-package com.rasju.backend.linkedin.application;
+package com.rasju.backend.linkedin.application.perfil;
 
 import java.time.LocalDate;
 import java.util.List;
 
 /** Resumo do perfil do LinkedIn para a tela de perfil: os dados importados, já organizados por tipo. */
-public record LinkedinResumoPerfil(
+public record LinkedinPerfilDadosImportados(
         String titulo,
         String local,
         List<Experiencia> experiencias,

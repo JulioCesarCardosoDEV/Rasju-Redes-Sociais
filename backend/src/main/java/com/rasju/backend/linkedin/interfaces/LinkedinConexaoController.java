@@ -1,8 +1,8 @@
 package com.rasju.backend.linkedin.interfaces;
 
 import com.rasju.backend.linkedin.application.conexao.LinkedinConexaoService;
-import com.rasju.backend.linkedin.application.LinkedinPerfilService;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosService;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import java.net.URI;
 import org.slf4j.Logger;
@@ -28,12 +28,12 @@ public class LinkedinConexaoController {
     private static final Logger log = LoggerFactory.getLogger(LinkedinConexaoController.class);
 
     private final LinkedinConexaoService conexao;
-    private final LinkedinPerfilService perfil;
+    private final LinkedinPerfilDadosService perfil;
     private final String usuarioDeTeste;
     private final String urlRetornoFrontend;
 
     public LinkedinConexaoController(LinkedinConexaoService conexao,
-                                     LinkedinPerfilService perfil,
+                                     LinkedinPerfilDadosService perfil,
                                      @Value("${linkedin.usuario-de-teste}") String usuarioDeTeste,
                                      @Value("${linkedin.url-retorno-frontend}") String urlRetornoFrontend) {
         this.conexao = conexao;
@@ -69,7 +69,7 @@ public class LinkedinConexaoController {
 
     /** Resumo do perfil importado do LinkedIn. */
     @GetMapping("/perfil")
-    public ResponseEntity<LinkedinResumoPerfil> perfil() {
+    public ResponseEntity<LinkedinPerfilDadosImportados> perfil() {
         return perfil.buscar(usuarioDeTeste)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());

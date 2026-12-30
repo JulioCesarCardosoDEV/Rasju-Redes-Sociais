@@ -1,13 +1,12 @@
-package com.rasju.backend.linkedin.infrastructure;
+package com.rasju.backend.linkedin.infrastructure.perfil;
 
-import com.rasju.backend.linkedin.application.LinkedinFoto;
-import com.rasju.backend.linkedin.application.LinkedinPerfilLeitura;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil.Certificacao;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil.Experiencia;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil.Formacao;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil.Idioma;
-import com.rasju.backend.linkedin.application.LinkedinResumoPerfil.Projeto;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosConsulta;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados.Certificacao;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados.Experiencia;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados.Formacao;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados.Idioma;
+import com.rasju.backend.linkedin.application.perfil.LinkedinPerfilDadosImportados.Projeto;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -22,16 +21,16 @@ import org.springframework.stereotype.Repository;
  * Cada lista tem a ordem que faz sentido para a tela: o mais recente primeiro.
  */
 @Repository
-public class LinkedinPerfilLeituraJdbc implements LinkedinPerfilLeitura {
+public class LinkedinPerfilDadosConsultaJdbc implements LinkedinPerfilDadosConsulta {
 
     private final JdbcTemplate jdbc;
 
-    public LinkedinPerfilLeituraJdbc(JdbcTemplate jdbc) {
+    public LinkedinPerfilDadosConsultaJdbc(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
     }
 
     @Override
-    public Optional<LinkedinResumoPerfil> ler(UUID contaId) {
+    public Optional<LinkedinPerfilDadosImportados> ler(UUID contaId) {
         // LEFT JOIN de título e local: a tabela de perfil pode não ter linha para a conta
         List<String[]> perfil = jdbc.query(
                 "SELECT titulo, local FROM linkedin_perfil WHERE conta_id = ?",
@@ -40,7 +39,7 @@ public class LinkedinPerfilLeituraJdbc implements LinkedinPerfilLeitura {
         String titulo = perfil.isEmpty() ? null : perfil.get(0)[0];
         String local = perfil.isEmpty() ? null : perfil.get(0)[1];
 
-        return Optional.of(new LinkedinResumoPerfil(
+        return Optional.of(new LinkedinPerfilDadosImportados(
                 titulo,
                 local,
                 jdbc.query("""
@@ -78,10 +77,10 @@ public class LinkedinPerfilLeituraJdbc implements LinkedinPerfilLeitura {
     }
 
     @Override
-    public Optional<LinkedinFoto> lerFoto(UUID contaId) {
+    public Optional<LinkedinFotoPerfil> lerFoto(UUID contaId) {
         return jdbc.query(
                 "SELECT tipo, conteudo FROM linkedin_foto WHERE conta_id = ?",
-                (rs, n) -> new LinkedinFoto(rs.getString("tipo"), rs.getBytes("conteudo")),
+                (rs, n) -> new LinkedinFotoPerfil(rs.getString("tipo"), rs.getBytes("conteudo")),
                 contaId).stream().findFirst();
     }
 
