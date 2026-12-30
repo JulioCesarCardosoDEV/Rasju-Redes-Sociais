@@ -13,13 +13,13 @@ export function useDetalheVaga(jobId: string): EstadoDetalheVaga {
   const [estado, setEstado] = useState<EstadoDetalheVaga>({ carregando: true, erro: null, vaga: null })
 
   useEffect(() => {
-    let cancelado = false
-    buscarDetalheVaga(jobId)
+    const controle = new AbortController()
+    buscarDetalheVaga(jobId, controle.signal)
       .then((vaga) => {
-        if (!cancelado) setEstado({ carregando: false, erro: null, vaga })
+        if (!controle.signal.aborted) setEstado({ carregando: false, erro: null, vaga })
       })
       .catch((falha: unknown) => {
-        if (!cancelado) {
+        if (!controle.signal.aborted) {
           setEstado({
             carregando: false,
             erro: falha instanceof Error ? falha.message : 'Não foi possível carregar a vaga.',
@@ -28,7 +28,7 @@ export function useDetalheVaga(jobId: string): EstadoDetalheVaga {
         }
       })
     return () => {
-      cancelado = true
+      controle.abort()
     }
   }, [jobId])
 

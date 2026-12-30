@@ -46,8 +46,8 @@ export interface VagaDetalhada {
   detalhe: DetalheVaga | null
 }
 
-export async function buscarDetalheVaga(jobId: string): Promise<VagaDetalhada> {
-  const resposta = await fetch(`/api/vagas/${encodeURIComponent(jobId)}`)
+export async function buscarDetalheVaga(jobId: string, sinal?: AbortSignal): Promise<VagaDetalhada> {
+  const resposta = await fetch(`/api/vagas/${encodeURIComponent(jobId)}`, { signal: sinal })
   if (resposta.ok) return resposta.json()
 
   const erro = await resposta.json().catch(() => null)
