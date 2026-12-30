@@ -13,6 +13,11 @@ import com.rasju.backend.vagas.domain.VagaComDetalhe;
 import com.rasju.backend.vagas.domain.VagasRepositorio;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -67,6 +72,43 @@ class VagasServiceTests {
 
         assertThat(servico.detalhar("usuario", "1")).isEqualTo(new VagaComDetalhe(VAGA, DETALHE));
         verify(repositorio).salvarDetalhe("usuario", "1", DETALHE);
+    }
+
+    @Test
+    void pedidosSimultaneosDaMesmaVagaConsultamAFonteUmaVez() throws Exception {
+        CountDownLatch consultando = new CountDownLatch(1);
+        CountDownLatch liberar = new CountDownLatch(1);
+        when(repositorio.buscar("usuario", "1")).thenReturn(Optional.of(new VagaComDetalhe(VAGA, null)));
+        when(fonte.buscarDetalhe("1")).thenAnswer(chamada -> {
+            consultando.countDown();
+            liberar.await(5, TimeUnit.SECONDS);
+            return DETALHE;
+        });
+
+        try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
+            Future<VagaComDetalhe> primeiro = executor.submit(() -> servico.detalhar("usuario", "1"));
+            consultando.await(5, TimeUnit.SECONDS);
+            Future<VagaComDetalhe> segundo = executor.submit(() -> servico.detalhar("usuario", "1"));
+            Thread.sleep(200);
+            liberar.countDown();
+
+            assertThat(primeiro.get().detalhe()).isEqualTo(DETALHE);
+            assertThat(segundo.get().detalhe()).isEqualTo(DETALHE);
+        }
+        verify(fonte).buscarDetalhe("1");
+        verify(repositorio).salvarDetalhe("usuario", "1", DETALHE);
+    }
+
+    @Test
+    void falhaNaFonteNaoImpedeUmaNovaTentativa() {
+        when(repositorio.buscar("usuario", "1")).thenReturn(Optional.of(new VagaComDetalhe(VAGA, null)));
+        when(fonte.buscarDetalhe("1"))
+                .thenThrow(new VagaBuscaIndisponivelException("fora do ar"))
+                .thenReturn(DETALHE);
+
+        assertThatThrownBy(() -> servico.detalhar("usuario", "1"))
+                .isInstanceOf(VagaBuscaIndisponivelException.class);
+        assertThat(servico.detalhar("usuario", "1").detalhe()).isEqualTo(DETALHE);
     }
 
     @Test

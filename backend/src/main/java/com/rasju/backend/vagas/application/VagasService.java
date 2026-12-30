@@ -6,6 +6,10 @@ import com.rasju.backend.vagas.domain.Vaga;
 import com.rasju.backend.vagas.domain.VagaComDetalhe;
 import com.rasju.backend.vagas.domain.VagasRepositorio;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -13,6 +17,7 @@ public class VagasService {
 
     private final FonteDeVagas fonte;
     private final VagasRepositorio repositorio;
+    private final Map<String, CompletableFuture<DetalheVaga>> consultasEmAndamento = new ConcurrentHashMap<>();
 
     public VagasService(FonteDeVagas fonte, VagasRepositorio repositorio) {
         this.fonte = fonte;
@@ -38,8 +43,38 @@ public class VagasService {
         if (guardada.temDetalhe()) {
             return guardada;
         }
-        DetalheVaga detalhe = fonte.buscarDetalhe(jobId);
-        repositorio.salvarDetalhe(usuarioId, jobId, detalhe);
-        return new VagaComDetalhe(guardada.vaga(), detalhe);
+        return new VagaComDetalhe(guardada.vaga(), consultarUmaVez(usuarioId, jobId));
+    }
+
+    /** Pedidos da mesma vaga feitos durante uma consulta esperam o resultado dela, sem pagar outra. */
+    private DetalheVaga consultarUmaVez(String usuarioId, String jobId) {
+        String chave = usuarioId + "/" + jobId;
+        CompletableFuture<DetalheVaga> consulta = new CompletableFuture<>();
+        CompletableFuture<DetalheVaga> emAndamento = consultasEmAndamento.putIfAbsent(chave, consulta);
+        if (emAndamento != null) {
+            return aguardar(emAndamento);
+        }
+        try {
+            DetalheVaga detalhe = fonte.buscarDetalhe(jobId);
+            repositorio.salvarDetalhe(usuarioId, jobId, detalhe);
+            consulta.complete(detalhe);
+            return detalhe;
+        } catch (RuntimeException | Error falha) {
+            consulta.completeExceptionally(falha);
+            throw falha;
+        } finally {
+            consultasEmAndamento.remove(chave, consulta);
+        }
+    }
+
+    private static DetalheVaga aguardar(CompletableFuture<DetalheVaga> consulta) {
+        try {
+            return consulta.join();
+        } catch (CompletionException falha) {
+            if (falha.getCause() instanceof RuntimeException causa) {
+                throw causa;
+            }
+            throw falha;
+        }
     }
 }
