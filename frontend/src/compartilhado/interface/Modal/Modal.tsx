@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 
 import styles from './Modal.module.css'
@@ -10,10 +10,11 @@ interface ModalProps {
   onFechar: () => void
   largura?: string
   icone?: ReactNode
+  corIcone?: string
   comBotaoFechar?: boolean
 }
 
-export function Modal({ aberto, titulo, children, onFechar, largura, icone, comBotaoFechar }: ModalProps) {
+export function Modal({ aberto, titulo, children, onFechar, largura, icone, corIcone, comBotaoFechar }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const idTitulo = useId()
 
@@ -66,7 +67,11 @@ export function Modal({ aberto, titulo, children, onFechar, largura, icone, comB
       <div className={styles.conteudo}>
         <div className={styles.cabecalho}>
           {icone && (
-            <span className={styles.icone} aria-hidden="true">
+            <span
+              className={styles.icone}
+              style={corIcone ? ({ '--cor-icone': corIcone } as CSSProperties) : undefined}
+              aria-hidden="true"
+            >
               {icone}
             </span>
           )}

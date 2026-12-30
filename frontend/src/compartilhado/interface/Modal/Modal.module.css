@@ -31,12 +31,17 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--color-border-strong);
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--cor-icone, var(--color-primary));
   border-radius: var(--radius-md);
   background: var(--color-bg);
-  color: var(--color-primary);
+  color: var(--cor-icone, var(--color-primary));
+}
+
+.icone svg {
+  width: 16px;
+  height: 16px;
 }
 
 .fechar {
@@ -66,6 +71,7 @@
 
 .titulo {
   margin: 0;
+  padding-top: 4px;
   font-size: 1.1875rem;
   line-height: 1.2;
   font-weight: var(--font-weight-semibold);

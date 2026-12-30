@@ -1,15 +1,3 @@
-.mensagem {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  line-height: 1.5;
-  color: var(--color-text-body);
-}
-
-/* Mesmo recuo do título: largura do quadrado do ícone (32px) + espaço (8px). */
-.mensagemComIcone {
-  padding-left: 40px;
-}
-
 .acoes {
   display: flex;
   justify-content: flex-end;

@@ -21,7 +21,8 @@ export function ModalRemoverPublicacao({ publicacao, removendo, onCancelar, onCo
       titulo="Remover publicação"
       mensagem={mensagem}
       textoConfirmar={removendo ? 'Removendo…' : 'Remover'}
-      icone={<Trash2 size={20} style={{ color: 'var(--color-danger)' }} />}
+      icone={<Trash2 size={20} />}
+      corIcone="var(--color-danger)"
       onCancelar={onCancelar}
       onConfirmar={onConfirmar}
     />

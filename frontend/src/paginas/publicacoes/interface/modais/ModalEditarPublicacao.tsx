@@ -2,7 +2,7 @@ import { useId, useState, type FormEvent } from 'react'
 import { Pencil } from 'lucide-react'
 
 import { atualizarPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
-import { Modal } from '@/compartilhado/interface'
+import { Modal, TextoModal } from '@/compartilhado/interface'
 
 import styles from './ModalEditarPublicacao.module.css'
 
@@ -48,9 +48,9 @@ function FormularioEdicao({ publicacao, onFechar, onSalva }: FormularioEdicaoPro
 
   return (
     <form className={styles.form} onSubmit={enviar}>
-      <p className={styles.aviso}>
+      <TextoModal>
         A alteração vale só para o que está salvo no Rasju. O post no LinkedIn não muda, e as métricas continuam as da rede.
-      </p>
+      </TextoModal>
 
       <div className={styles.campo}>
         <label htmlFor={idAssunto}>Texto</label>

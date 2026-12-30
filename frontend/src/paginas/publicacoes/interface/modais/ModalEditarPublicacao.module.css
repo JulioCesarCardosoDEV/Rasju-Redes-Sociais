@@ -38,12 +38,6 @@
   outline-offset: 1px;
 }
 
-.aviso {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
 .erro {
   margin: 0;
   font-size: var(--font-size-sm);
