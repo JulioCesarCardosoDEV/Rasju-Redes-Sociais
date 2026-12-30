@@ -15,6 +15,7 @@ import { Avatar, Badge, Logo } from '@/compartilhado/ui'
 | `Logo` | `size` (padrão 40) | Quadrado azul com o "H" vazado |
 | `IconeLinkedin` | `size`, `className` | Ícone de marca do LinkedIn (o Lucide não tem ícones de marca) |
 | `CabecalhoPagina` | `titulo`, `subtitulo?`, `acao?` | Título da tela, linha de apoio abaixo dele e botão à direita |
+| `DicaAtalho` | `teclas` | Etiqueta com o atalho dentro de um botão. O atalho em si vem do hook `useAtalhoAlt(letra, acao)`, ignorado quando há uma janela aberta |
 | `PlaceholderPagina` | `title` | Conteúdo provisório das telas ainda não construídas |
 
 ## Como ler as props

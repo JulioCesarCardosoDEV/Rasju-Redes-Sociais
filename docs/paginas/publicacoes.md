@@ -27,7 +27,7 @@ Lista as publicações do usuário nas redes sociais, com as métricas de cada u
 
 ## Ações do usuário
 
-- **Nova publicação** (botão ao lado do título): abre um formulário com tipo (sua ou compartilhada), texto, link, imagem (PNG, JPEG ou WebP, até 5 MB) e a escolha "Onde essa publicação está?":
+- **Nova publicação** (botão ao lado do título, ou o atalho Alt + N): abre um formulário com tipo (sua ou compartilhada), texto, link, imagem (PNG, JPEG ou WebP, até 5 MB) e a escolha "Onde essa publicação está?":
   - **Só no sistema** (`SOMENTE_SISTEMA`): grava com origem `sistema`.
   - **Já está no LinkedIn** (`JA_NO_LINKEDIN`): exige o link; grava com origem `linkedin`, sem publicar de novo.
   - **Publicar no LinkedIn agora** (`PUBLICAR_NO_LINKEDIN`): publica na conta conectada e grava com origem `linkedin` e o link devolvido pela rede. Fica desativada enquanto `GET /api/publicacoes/destinos` disser que não há permissão.

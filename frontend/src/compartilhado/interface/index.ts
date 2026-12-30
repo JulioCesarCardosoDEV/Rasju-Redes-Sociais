@@ -1,3 +1,5 @@
+export { DicaAtalho } from './Atalho/DicaAtalho'
+export { useAtalhoAlt } from './Atalho/useAtalhoAlt'
 export { Avatar } from './Avatar/Avatar'
 export { Badge } from './Badge/Badge'
 export { CabecalhoPagina } from './CabecalhoPagina/CabecalhoPagina'
