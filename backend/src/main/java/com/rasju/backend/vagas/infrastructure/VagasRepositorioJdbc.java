@@ -1,0 +1,108 @@
+package com.rasju.backend.vagas.infrastructure;
+
+import com.rasju.backend.vagas.domain.DetalheVaga;
+import com.rasju.backend.vagas.domain.Vaga;
+import com.rasju.backend.vagas.domain.VagaComDetalhe;
+import com.rasju.backend.vagas.domain.VagasRepositorio;
+import java.sql.Date;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class VagasRepositorioJdbc implements VagasRepositorio {
+
+    private static final String COLUNAS_VAGA =
+            "v.job_id, v.titulo, v.empresa, v.localizacao, v.publicada_em, v.link, v.termo_busca";
+
+    private static final String COLUNAS_DETALHE =
+            "d.descricao, d.senioridade, d.tipo_contrato, d.setores, d.candidaturas, d.salario, "
+                    + "d.url_logo, d.url_empresa, d.buscado_em";
+
+    private final JdbcTemplate jdbc;
+
+    public VagasRepositorioJdbc(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public void salvar(String usuarioId, List<Vaga> vagas) {
+        for (Vaga vaga : vagas) {
+            jdbc.update("""
+                    INSERT INTO linkedin_vaga (usuario_id, job_id, titulo, empresa, localizacao, publicada_em, link, termo_busca)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT (usuario_id, job_id) DO NOTHING""",
+                    usuarioId, vaga.jobId(), vaga.titulo(), vaga.empresa(), vaga.localizacao(),
+                    vaga.publicadaEm() == null ? null : Date.valueOf(vaga.publicadaEm()),
+                    vaga.link(), vaga.termoBusca());
+        }
+    }
+
+    @Override
+    public List<Vaga> listar(String usuarioId) {
+        return jdbc.query(
+                "SELECT " + COLUNAS_VAGA + " FROM linkedin_vaga v WHERE v.usuario_id = ? "
+                        + "ORDER BY v.publicada_em DESC NULLS LAST, v.id",
+                (rs, n) -> vaga(rs), usuarioId);
+    }
+
+    @Override
+    public Optional<VagaComDetalhe> buscar(String usuarioId, String jobId) {
+        return jdbc.query(
+                "SELECT " + COLUNAS_VAGA + ", " + COLUNAS_DETALHE + " FROM linkedin_vaga v "
+                        + "LEFT JOIN linkedin_vaga_detalhe d ON d.vaga_id = v.id "
+                        + "WHERE v.usuario_id = ? AND v.job_id = ?",
+                (rs, n) -> new VagaComDetalhe(vaga(rs), detalheSePreenchido(rs)),
+                usuarioId, jobId).stream().findFirst();
+    }
+
+    @Override
+    public void salvarDetalhe(String usuarioId, String jobId, DetalheVaga detalhe) {
+        jdbc.update("""
+                INSERT INTO linkedin_vaga_detalhe (vaga_id, descricao, senioridade, tipo_contrato, setores,
+                                                   candidaturas, salario, url_logo, url_empresa, buscado_em)
+                SELECT v.id, ?, ?, ?, ?, ?, ?, ?, ?, now()
+                FROM linkedin_vaga v
+                WHERE v.usuario_id = ? AND v.job_id = ?
+                ON CONFLICT (vaga_id) DO UPDATE SET
+                    descricao = EXCLUDED.descricao, senioridade = EXCLUDED.senioridade,
+                    tipo_contrato = EXCLUDED.tipo_contrato, setores = EXCLUDED.setores,
+                    candidaturas = EXCLUDED.candidaturas, salario = EXCLUDED.salario,
+                    url_logo = EXCLUDED.url_logo, url_empresa = EXCLUDED.url_empresa,
+                    buscado_em = EXCLUDED.buscado_em""",
+                detalhe.descricao(), detalhe.senioridade(), detalhe.tipoContrato(), detalhe.setores(),
+                detalhe.candidaturas(), detalhe.salario(), detalhe.urlLogo(), detalhe.urlEmpresa(),
+                usuarioId, jobId);
+    }
+
+    private static Vaga vaga(ResultSet rs) throws SQLException {
+        Date publicada = rs.getDate("publicada_em");
+        return new Vaga(
+                rs.getString("job_id"),
+                rs.getString("titulo"),
+                rs.getString("empresa"),
+                rs.getString("localizacao"),
+                publicada == null ? null : publicada.toLocalDate(),
+                rs.getString("link"),
+                rs.getString("termo_busca"));
+    }
+
+    /** Nulo enquanto os detalhes não foram buscados na fonte. */
+    private static DetalheVaga detalheSePreenchido(ResultSet rs) throws SQLException {
+        if (rs.getTimestamp("buscado_em") == null) {
+            return null;
+        }
+        return new DetalheVaga(
+                rs.getString("descricao"),
+                rs.getString("senioridade"),
+                rs.getString("tipo_contrato"),
+                rs.getString("setores"),
+                rs.getString("candidaturas"),
+                rs.getString("salario"),
+                rs.getString("url_logo"),
+                rs.getString("url_empresa"));
+    }
+}
