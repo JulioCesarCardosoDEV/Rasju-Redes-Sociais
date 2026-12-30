@@ -6,7 +6,7 @@ import { PaginaContatos } from '@/paginas/contatos'
 import { PaginaDesempenho } from '@/paginas/desempenho'
 import { PaginaPerfil } from '@/paginas/perfil'
 import { PaginaPublicacoes } from '@/paginas/publicacoes'
-import { PaginaVagas } from '@/paginas/vagas'
+import { PaginaDetalheVaga, PaginaVagas } from '@/paginas/vagas'
 import { PaginaVisaoGeral } from '@/paginas/visao-geral'
 import { ROTAS } from '@/compartilhado/configuracao'
 import { LayoutAplicativo } from '@/widgets/layout-aplicativo'
@@ -21,6 +21,7 @@ export const roteador = createBrowserRouter([
       { path: ROTAS.desempenho, element: <PaginaDesempenho /> },
       { path: ROTAS.publicacoes, element: <PaginaPublicacoes /> },
       { path: ROTAS.vagas, element: <PaginaVagas /> },
+      { path: ROTAS.vagaDetalhe, element: <PaginaDetalheVaga /> },
       { path: ROTAS.calendario, element: <PaginaCalendario /> },
       { path: ROTAS.contatos, element: <PaginaContatos /> },
       { path: ROTAS.configuracoes, element: <PaginaConfiguracoes /> },
