@@ -1,5 +1,6 @@
 package com.rasju.backend.linkedin.application;
 
+import com.rasju.backend.linkedin.application.conexao.LinkedinConexaoService;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.stereotype.Service;

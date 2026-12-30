@@ -1,8 +1,8 @@
-package com.rasju.backend.linkedin.infrastructure;
+package com.rasju.backend.linkedin.infrastructure.conexao;
 
 import com.rasju.backend.linkedin.infrastructure.configuracao.LinkedinConfiguracao;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.rasju.backend.linkedin.application.LinkedinIntegracao;
+import com.rasju.backend.linkedin.application.conexao.LinkedinAutenticacao;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -17,7 +17,7 @@ import org.springframework.web.client.RestClient;
  * Monta a URL de autorização e faz as chamadas servidor a servidor (troca do código e perfil).
  */
 @Component
-public class LinkedinOAuthClient implements LinkedinIntegracao {
+public class LinkedinAutenticacaoHttp implements LinkedinAutenticacao {
 
     private static final String URL_AUTORIZACAO = "https://www.linkedin.com/oauth/v2/authorization";
     private static final String URL_TOKEN = "https://www.linkedin.com/oauth/v2/accessToken";
@@ -26,7 +26,7 @@ public class LinkedinOAuthClient implements LinkedinIntegracao {
     private final LinkedinConfiguracao props;
     private final RestClient restClient;
 
-    public LinkedinOAuthClient(LinkedinConfiguracao props) {
+    public LinkedinAutenticacaoHttp(LinkedinConfiguracao props) {
         this.props = props;
         this.restClient = RestClient.create();
     }

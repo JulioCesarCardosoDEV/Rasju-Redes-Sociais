@@ -1,6 +1,6 @@
 package com.rasju.backend.linkedin.interfaces;
 
-import com.rasju.backend.linkedin.application.LinkedinConexaoService;
+import com.rasju.backend.linkedin.application.conexao.LinkedinConexaoService;
 import com.rasju.backend.linkedin.application.LinkedinPerfilService;
 import com.rasju.backend.linkedin.application.LinkedinResumoPerfil;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
@@ -45,7 +45,7 @@ public class LinkedinConexaoController {
     /** Redireciona o navegador para a tela de autorização do LinkedIn (HTTP 302). */
     @GetMapping("/conectar")
     public ResponseEntity<Void> conectar() {
-        String urlAutorizacao = conexao.iniciar(usuarioDeTeste);
+        String urlAutorizacao = conexao.gerarLinkDeAutorizacao(usuarioDeTeste);
         return redirecionar(urlAutorizacao);
     }
 
@@ -90,10 +90,10 @@ public class LinkedinConexaoController {
     public ResponseEntity<Void> callback(@RequestParam(required = false) String code,
                                          @RequestParam(required = false) String state) {
         try {
-            conexao.finalizarConexao(code, state);
+            conexao.conectarContaAutorizada(code, state);
             return redirecionar(urlRetornoFrontend + "?linkedin=conectado");
         } catch (RuntimeException e) {
-            log.warn("Falha ao finalizar a conexão com o LinkedIn: {}", e.getMessage());
+            log.warn("Falha ao conectar a conta com o LinkedIn: {}", e.getMessage());
             return redirecionar(urlRetornoFrontend + "?linkedin=erro");
         }
     }

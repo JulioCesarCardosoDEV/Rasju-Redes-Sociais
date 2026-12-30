@@ -1,5 +1,7 @@
-package com.rasju.backend.linkedin.application;
+package com.rasju.backend.linkedin.application.conexao;
 
+import com.rasju.backend.linkedin.application.conexao.LinkedinAutenticacao.PerfilMembro;
+import com.rasju.backend.linkedin.application.conexao.LinkedinAutenticacao.TokenLinkedin;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
 import java.time.Instant;
@@ -14,25 +16,25 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class LinkedinConexaoService {
 
-    private final LinkedinEstadosConexao estados;
-    private final LinkedinIntegracao linkedin;
+    private final LinkedinCodigosDeLogin codigosDeLogin;
+    private final LinkedinAutenticacao autenticacao;
     private final LinkedinContaRepositorio contas;
 
-    public LinkedinConexaoService(LinkedinEstadosConexao estados,
-                                  LinkedinIntegracao linkedin,
+    public LinkedinConexaoService(LinkedinCodigosDeLogin codigosDeLogin,
+                                  LinkedinAutenticacao autenticacao,
                                   LinkedinContaRepositorio contas) {
-        this.estados = estados;
-        this.linkedin = linkedin;
+        this.codigosDeLogin = codigosDeLogin;
+        this.autenticacao = autenticacao;
         this.contas = contas;
     }
 
-    /** Inicia a conexão e devolve a URL para onde o usuário deve ser enviado. */
-    public String iniciar(String usuarioId) {
+    /** Devolve o endereço do LinkedIn para onde o usuário deve ir para autorizar o app. */
+    public String gerarLinkDeAutorizacao(String usuarioId) {
         if (usuarioId == null || usuarioId.isBlank()) {
             throw new IllegalArgumentException("usuarioId é obrigatório");
         }
-        String state = estados.gerar(usuarioId);
-        return linkedin.urlDeAutorizacao(state);
+        String state = codigosDeLogin.gerar(usuarioId);
+        return autenticacao.urlDeAutorizacao(state);
     }
 
     /** Devolve a conta do LinkedIn do usuário, se ela estiver conectada. Conta desconectada conta como ausente. */
@@ -53,19 +55,32 @@ public class LinkedinConexaoService {
     }
 
     /**
-     * Finaliza a conexão quando o LinkedIn devolve o usuário.
-     * Confere o state, troca o código por token, busca o perfil e cria ou atualiza a conta.
+     * Conecta a conta quando o LinkedIn devolve o usuário, depois de ele autorizar o app.
+     * Cria a conta na primeira vez, ou atualiza o token e o perfil da que já existe.
      */
     @Transactional
-    public void finalizarConexao(String codigo, String state) {
+    public void conectarContaAutorizada(String codigo, String state) {
+        exigirCodigo(codigo);
+        String usuarioId = identificarUsuario(state);
+        TokenLinkedin token = autenticacao.trocarCodigoPorToken(codigo);
+        PerfilMembro perfil = autenticacao.buscarPerfil(token.valor());
+        salvarConta(usuarioId, token, perfil);
+    }
+
+    /** O LinkedIn não manda o código quando o usuário recusa a autorização. */
+    private void exigirCodigo(String codigo) {
         if (codigo == null || codigo.isBlank()) {
             throw new IllegalArgumentException("código ausente: o usuário pode ter recusado a autorização");
         }
-        String usuarioId = estados.consumir(state)
-                .orElseThrow(() -> new IllegalStateException("state inválido ou expirado"));
+    }
 
-        LinkedinIntegracao.TokenLinkedin token = linkedin.trocarCodigoPorToken(codigo);
-        LinkedinIntegracao.PerfilMembro perfil = linkedin.buscarPerfil(token.valor());
+    /** Descobre quem começou o login a partir do state devolvido. */
+    private String identificarUsuario(String state) {
+        return codigosDeLogin.consumir(state)
+                .orElseThrow(() -> new IllegalStateException("state inválido ou expirado"));
+    }
+
+    private void salvarConta(String usuarioId, TokenLinkedin token, PerfilMembro perfil) {
         Instant agora = Instant.now();
 
         LinkedinConta conta = contas.buscarPorUsuario(usuarioId)

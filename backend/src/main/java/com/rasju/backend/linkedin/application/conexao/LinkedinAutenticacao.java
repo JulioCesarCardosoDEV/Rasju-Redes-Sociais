@@ -1,13 +1,13 @@
-package com.rasju.backend.linkedin.application;
+package com.rasju.backend.linkedin.application.conexao;
 
 import java.time.Instant;
 
 /**
  * Porta da aplicação para falar com o LinkedIn. A aplicação depende desta interface,
- * e a implementação com HTTP fica na infraestrutura (LinkedinOAuthClient).
+ * e a implementação com HTTP fica na infraestrutura (LinkedinAutenticacaoHttp).
  * Os tipos devolvidos são do nosso sistema, e não os formatos do LinkedIn.
  */
-public interface LinkedinIntegracao {
+public interface LinkedinAutenticacao {
 
     /** Monta a URL para a qual o usuário é enviado para autorizar o app. */
     String urlDeAutorizacao(String state);
