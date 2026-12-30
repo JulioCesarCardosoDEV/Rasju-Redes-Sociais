@@ -115,3 +115,21 @@ Teste para decidir entre `shared` e as demais camadas: *"esse arquivo funcionari
 2. Caminhos de tela vêm de `ROTAS`, nunca strings soltas (`'/contatos'`).
 3. Cada componente tem seu `.module.css` ao lado.
 4. Não crie pastas vazias "para o futuro".
+
+## Leitura de dados
+
+Toda tela que lê dados do backend usa o hook `useConsulta` (`compartilhado/dados/useConsulta.ts`). Ele mostra na hora o que já foi carregado, atualiza por trás e entrega os mesmos dados a todos que usam a mesma chave. O "Carregando" só aparece na primeira visita.
+
+Para um dado novo, crie a função que busca e um hook pequeno por cima:
+
+```ts
+export function useContatos() {
+  const { dados, carregando, erro, recarregar } = useConsulta('contatos', buscarContatos)
+  return { carregando, erro, contatos: dados ?? [], recarregar }
+}
+```
+
+- A função de busca é declarada fora do componente.
+- Cada dado tem uma chave própria.
+- Depois de cadastrar, editar ou remover, chame `recarregar`.
+- A memória dura até a página ser recarregada com F5.
