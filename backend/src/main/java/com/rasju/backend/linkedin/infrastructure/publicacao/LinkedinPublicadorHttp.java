@@ -1,5 +1,6 @@
-package com.rasju.backend.linkedin.infrastructure;
+package com.rasju.backend.linkedin.infrastructure.publicacao;
 
+import com.rasju.backend.linkedin.infrastructure.configuracao.LinkedinConfiguracao;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
@@ -26,17 +27,17 @@ import org.springframework.web.client.RestClientResponseException;
  * (produto "Share on LinkedIn" aprovado no portal e incluído em linkedin.escopos).
  */
 @Component
-public class LinkedinPublicadorPosts implements PublicadorLinkedin {
+public class LinkedinPublicadorHttp implements PublicadorLinkedin {
 
     private static final String URL_POSTS = "https://api.linkedin.com/rest/posts";
     private static final String URL_INICIAR_IMAGEM = "https://api.linkedin.com/rest/images?action=initializeUpload";
     private static final String URL_PUBLICACAO = "https://www.linkedin.com/feed/update/";
 
     private final LinkedinContaRepositorio contas;
-    private final LinkedinProperties props;
+    private final LinkedinConfiguracao props;
     private final RestClient restClient;
 
-    public LinkedinPublicadorPosts(LinkedinContaRepositorio contas, LinkedinProperties props) {
+    public LinkedinPublicadorHttp(LinkedinContaRepositorio contas, LinkedinConfiguracao props) {
         this.contas = contas;
         this.props = props;
         this.restClient = RestClient.create();

@@ -1,5 +1,6 @@
 package com.rasju.backend.linkedin.infrastructure;
 
+import com.rasju.backend.linkedin.infrastructure.configuracao.LinkedinConfiguracao;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.rasju.backend.linkedin.application.LinkedinIntegracao;
 import java.net.URLEncoder;
@@ -22,10 +23,10 @@ public class LinkedinOAuthClient implements LinkedinIntegracao {
     private static final String URL_TOKEN = "https://www.linkedin.com/oauth/v2/accessToken";
     private static final String URL_PERFIL = "https://api.linkedin.com/v2/userinfo";
 
-    private final LinkedinProperties props;
+    private final LinkedinConfiguracao props;
     private final RestClient restClient;
 
-    public LinkedinOAuthClient(LinkedinProperties props) {
+    public LinkedinOAuthClient(LinkedinConfiguracao props) {
         this.props = props;
         this.restClient = RestClient.create();
     }

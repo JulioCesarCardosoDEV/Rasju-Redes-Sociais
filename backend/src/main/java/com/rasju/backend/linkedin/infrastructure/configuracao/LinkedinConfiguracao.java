@@ -1,4 +1,4 @@
-package com.rasju.backend.linkedin.infrastructure;
+package com.rasju.backend.linkedin.infrastructure.configuracao;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
@@ -9,7 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * de o produto "Share on LinkedIn" estar aprovado no portal, senão o LinkedIn recusa a conexão.
  */
 @ConfigurationProperties(prefix = "linkedin")
-public record LinkedinProperties(String clientId, String clientSecret, String redirectUri, String escopos, String versaoApi) {
+public record LinkedinConfiguracao(String clientId, String clientSecret, String redirectUri, String escopos, String versaoApi) {
 
     /** Diz se a conexão pede a permissão de publicar em nome do membro. */
     public boolean permitePublicar() {
