@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Briefcase,
   CalendarDays,
   ChartLine,
   FileText,
@@ -30,6 +31,7 @@ export const navegacaoPrincipal: ItemNavegacao[] = [
   { label: 'Visão geral', to: ROTAS.visaoGeral, icon: House },
   { label: 'Desempenho', to: ROTAS.desempenho, icon: ChartLine },
   { label: 'Publicações', to: ROTAS.publicacoes, icon: FileText },
+  { label: 'Vagas', to: ROTAS.vagas, icon: Briefcase },
   { label: 'Calendário', to: ROTAS.calendario, icon: CalendarDays },
   { label: 'Contatos', to: ROTAS.contatos, icon: Users },
   { label: 'Documentação', to: ROTAS.documentacao, icon: BookOpen },

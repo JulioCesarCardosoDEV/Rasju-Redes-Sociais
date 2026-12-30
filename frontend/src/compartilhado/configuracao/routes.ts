@@ -3,6 +3,7 @@ export const ROTAS = {
   visaoGeral: '/visao-geral',
   desempenho: '/desempenho',
   publicacoes: '/publicacoes',
+  vagas: '/vagas',
   calendario: '/calendario',
   contatos: '/contatos',
   configuracoes: '/configuracoes',
