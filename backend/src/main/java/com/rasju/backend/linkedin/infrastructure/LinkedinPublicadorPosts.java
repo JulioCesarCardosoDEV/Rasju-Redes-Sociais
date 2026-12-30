@@ -3,10 +3,9 @@ package com.rasju.backend.linkedin.infrastructure;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
-import com.rasju.backend.publicacoes.application.PublicacaoCriadaNaRede;
-import com.rasju.backend.publicacoes.application.PublicacaoImagem;
-import com.rasju.backend.publicacoes.application.PublicacaoNaRede;
-import com.rasju.backend.publicacoes.application.PublicacaoNaRedeIndisponivelException;
+import com.rasju.backend.publicacoes.application.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.PublicadorLinkedin;
+import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -27,7 +26,7 @@ import org.springframework.web.client.RestClientResponseException;
  * (produto "Share on LinkedIn" aprovado no portal e incluído em linkedin.escopos).
  */
 @Component
-public class LinkedinPublicadorPosts implements PublicacaoNaRede {
+public class LinkedinPublicadorPosts implements PublicadorLinkedin {
 
     private static final String URL_POSTS = "https://api.linkedin.com/rest/posts";
     private static final String URL_INICIAR_IMAGEM = "https://api.linkedin.com/rest/images?action=initializeUpload";
@@ -49,9 +48,9 @@ public class LinkedinPublicadorPosts implements PublicacaoNaRede {
     }
 
     @Override
-    public PublicacaoCriadaNaRede publicar(String usuarioId, String texto, PublicacaoImagem imagem) {
+    public PublicacaoCriadaNoLinkedin publicar(String usuarioId, String texto, PublicacaoImagem imagem) {
         LinkedinConta conta = contaComToken(usuarioId)
-                .orElseThrow(() -> new PublicacaoNaRedeIndisponivelException(
+                .orElseThrow(() -> new PublicacaoNoLinkedinIndisponivelException(
                         "Conecte sua conta do LinkedIn antes de publicar."));
         String token = conta.tokenAcesso();
         String autor = "urn:li:person:" + conta.linkedinId();
@@ -84,10 +83,10 @@ public class LinkedinPublicadorPosts implements PublicacaoNaRede {
                     .getFirst("x-restli-id");
 
             if (idDaPublicacao == null || idDaPublicacao.isBlank()) {
-                throw new PublicacaoNaRedeIndisponivelException(
+                throw new PublicacaoNoLinkedinIndisponivelException(
                         "O LinkedIn publicou, mas não devolveu o identificador do post. Cadastre o link manualmente.");
             }
-            return new PublicacaoCriadaNaRede(idDaPublicacao,
+            return new PublicacaoCriadaNoLinkedin(idDaPublicacao,
                     URL_PUBLICACAO + URLEncoder.encode(idDaPublicacao, StandardCharsets.UTF_8));
         } catch (RestClientResponseException erro) {
             throw traduzirErro(erro);
@@ -98,7 +97,7 @@ public class LinkedinPublicadorPosts implements PublicacaoNaRede {
     @Override
     public void remover(String usuarioId, String urn) {
         LinkedinConta conta = contaComToken(usuarioId)
-                .orElseThrow(() -> new PublicacaoNaRedeIndisponivelException(
+                .orElseThrow(() -> new PublicacaoNoLinkedinIndisponivelException(
                         "Conecte sua conta do LinkedIn para remover a publicação da rede."));
         try {
             restClient.delete()
@@ -142,22 +141,21 @@ public class LinkedinPublicadorPosts implements PublicacaoNaRede {
         };
     }
 
-    private static PublicacaoNaRedeIndisponivelException traduzirErro(RestClientResponseException erro) {
+    private static PublicacaoNoLinkedinIndisponivelException traduzirErro(RestClientResponseException erro) {
         int status = erro.getStatusCode().value();
         if (status == 401 || status == 403) {
-            return new PublicacaoNaRedeIndisponivelException(
+            return new PublicacaoNoLinkedinIndisponivelException(
                     "O LinkedIn recusou a publicação. Reconecte a conta com a permissão de publicação.");
         }
         String detalhe = erro.getResponseBodyAsString();
-        return new PublicacaoNaRedeIndisponivelException(
+        return new PublicacaoNoLinkedinIndisponivelException(
                 "O LinkedIn não aceitou a publicação agora (código " + status + ")."
                         + (detalhe == null || detalhe.isBlank() ? "" : " Resposta: " + detalhe));
     }
 
     private Optional<LinkedinConta> contaComToken(String usuarioId) {
         return contas.buscarPorUsuario(usuarioId)
-                .filter(LinkedinConta::conectada)
-                .filter(conta -> !conta.tokenExpirado(Instant.now()));
+                .filter(conta -> conta.tokenValido(Instant.now()));
     }
 
     /** Resposta da API de imagens. Formato do LinkedIn, fica só aqui. */

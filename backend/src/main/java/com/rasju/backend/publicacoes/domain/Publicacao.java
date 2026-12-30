@@ -1,4 +1,4 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.domain;
 
 /**
  * Uma publicação do usuário em uma rede social.
@@ -12,7 +12,6 @@ public record Publicacao(
         Rede rede,
         Tipo tipo,
         String assunto,
-        String publicadoEmRelativo,
         Integer curtidas,
         Integer comentarios,
         Integer compartilhamentos,
@@ -21,6 +20,11 @@ public record Publicacao(
         String url,
         Origem origem,
         String urnRede) {
+
+    /** Diz se a publicação tem um post correspondente no LinkedIn. */
+    public boolean vinculadaAoLinkedin() {
+        return urnRede != null;
+    }
 
     public enum Rede { LINKEDIN }
 

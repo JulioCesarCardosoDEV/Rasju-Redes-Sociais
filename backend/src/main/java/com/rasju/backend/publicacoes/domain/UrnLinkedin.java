@@ -1,4 +1,4 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.domain;
 
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;

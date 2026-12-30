@@ -1,12 +1,11 @@
 package com.rasju.backend.publicacoes.interfaces;
 
-import com.rasju.backend.publicacoes.application.NovaPublicacao;
-import com.rasju.backend.publicacoes.application.NovaPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.Publicacao;
-import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
-import com.rasju.backend.publicacoes.application.PublicacaoImagem;
-import com.rasju.backend.publicacoes.application.PublicacaoNaRedeIndisponivelException;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.PublicacaoNoLinkedinIndisponivelException;
 import com.rasju.backend.publicacoes.application.PublicacaoService;
+import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
+import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 import java.io.IOException;
 import java.net.URI;
 import java.util.List;
@@ -19,9 +18,9 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -43,14 +42,14 @@ public class PublicacaoController {
 
     /** Lista as publicações do usuário. Responde 200 com lista vazia se não houver nenhuma. */
     @GetMapping
-    public List<Publicacao> listar() {
-        return publicacoes.listar(usuarioDeTeste);
+    public List<PublicacaoResposta> listar() {
+        return publicacoes.listar(usuarioDeTeste).stream().map(PublicacaoResposta::de).toList();
     }
 
     /** Diz se é possível publicar direto no LinkedIn agora. */
     @GetMapping("/destinos")
     public Map<String, Boolean> destinos() {
-        return Map.of("publicarNoLinkedin", publicacoes.publicarNaRedeDisponivel(usuarioDeTeste));
+        return Map.of("publicarNoLinkedin", publicacoes.publicarNoLinkedinDisponivel(usuarioDeTeste));
     }
 
     /**
@@ -66,9 +65,9 @@ public class PublicacaoController {
             throws IOException {
         PublicacaoImagem arquivo = imagem == null || imagem.isEmpty() ? null
                 : new PublicacaoImagem(imagem.getContentType(), imagem.getBytes());
-        NovaPublicacao nova = new NovaPublicacao(tipo, assunto, url, arquivo, destino);
+        PedidoCadastroPublicacao cadastro = new PedidoCadastroPublicacao(tipo, assunto, url, arquivo, destino);
 
-        return publicacoes.cadastrar(usuarioDeTeste, nova)
+        return publicacoes.cadastrar(usuarioDeTeste, cadastro)
                 .map(id -> ResponseEntity.created(URI.create("/api/publicacoes/" + id)).body(Map.of("id", id)))
                 .orElseGet(() -> ResponseEntity.status(HttpStatus.CONFLICT).build());
     }
@@ -78,8 +77,8 @@ public class PublicacaoController {
         return ResponseEntity.badRequest().body(Map.of("erro", erro.getMessage()));
     }
 
-    @ExceptionHandler(PublicacaoNaRedeIndisponivelException.class)
-    public ResponseEntity<Map<String, String>> naRedeIndisponivel(PublicacaoNaRedeIndisponivelException erro) {
+    @ExceptionHandler(PublicacaoNoLinkedinIndisponivelException.class)
+    public ResponseEntity<Map<String, String>> noLinkedinIndisponivel(PublicacaoNoLinkedinIndisponivelException erro) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", erro.getMessage()));
     }
 

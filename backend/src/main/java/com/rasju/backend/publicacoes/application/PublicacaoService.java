@@ -1,10 +1,16 @@
 package com.rasju.backend.publicacoes.application;
 
-import com.rasju.backend.publicacoes.application.NovaPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.Publicacao.Origem;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
+import com.rasju.backend.publicacoes.application.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
+import com.rasju.backend.publicacoes.domain.ConteudoPublicacao;
+import com.rasju.backend.publicacoes.domain.Publicacao;
+import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
+import com.rasju.backend.publicacoes.domain.PublicacaoParaSalvarNoSistema;
+import com.rasju.backend.publicacoes.domain.PublicacaoRepositorio;
+import com.rasju.backend.publicacoes.domain.TextoPublicacao;
 import java.util.List;
 import java.util.Optional;
-import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,33 +18,31 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PublicacaoService {
 
-    private static final Set<String> TIPOS_DE_IMAGEM = Set.of("image/png", "image/jpeg", "image/webp");
-    private static final int TAMANHO_MAXIMO_IMAGEM = 5 * 1024 * 1024;
+    private final PublicacaoRepositorio repositorio;
+    private final PublicacaoConsulta consulta;
+    private final PublicadorLinkedin publicador;
 
-    private final PublicacaoLeitura leitura;
-    private final PublicacaoEscrita escrita;
-    private final PublicacaoNaRede naRede;
-
-    public PublicacaoService(PublicacaoLeitura leitura, PublicacaoEscrita escrita, PublicacaoNaRede naRede) {
-        this.leitura = leitura;
-        this.escrita = escrita;
-        this.naRede = naRede;
+    public PublicacaoService(PublicacaoRepositorio repositorio, PublicacaoConsulta consulta,
+                             PublicadorLinkedin publicador) {
+        this.repositorio = repositorio;
+        this.consulta = consulta;
+        this.publicador = publicador;
     }
 
     @Transactional(readOnly = true)
-    public List<Publicacao> listar(String usuarioId) {
-        return leitura.listarPorUsuario(usuarioId);
+    public List<PublicacaoListada> listar(String usuarioId) {
+        return consulta.listarPorUsuario(usuarioId);
     }
 
     @Transactional(readOnly = true)
     public Optional<PublicacaoImagem> buscarImagem(String usuarioId, long publicacaoId) {
-        return leitura.lerImagem(usuarioId, publicacaoId);
+        return repositorio.lerImagem(usuarioId, publicacaoId);
     }
 
     /** Diz se o usuário pode publicar direto no LinkedIn agora. */
     @Transactional(readOnly = true)
-    public boolean publicarNaRedeDisponivel(String usuarioId) {
-        return naRede.disponivel(usuarioId);
+    public boolean publicarNoLinkedinDisponivel(String usuarioId) {
+        return publicador.disponivel(usuarioId);
     }
 
     /**
@@ -46,39 +50,26 @@ public class PublicacaoService {
      * e só então grava, usando o link e o URN que a rede devolver.
      */
     @Transactional
-    public Optional<Long> cadastrar(String usuarioId, NovaPublicacao nova) {
-        if (nova.tipo() == null) {
-            throw new IllegalArgumentException("Informe se a publicação é sua ou compartilhada.");
-        }
-        if (nova.assunto() == null || nova.assunto().isBlank()) {
-            throw new IllegalArgumentException("Informe o texto da publicação.");
-        }
-        String url = limpar(nova.url());
-        if (url != null && !url.startsWith("https://")) {
-            throw new IllegalArgumentException("O link precisa começar com https://.");
-        }
-        PublicacaoImagem imagem = validarImagem(nova.imagem());
-        String assunto = nova.assunto().strip();
-        Destino destino = nova.destino() == null ? Destino.SOMENTE_SISTEMA : nova.destino();
+    public Optional<Long> cadastrar(String usuarioId, PedidoCadastroPublicacao cadastro) {
+        ConteudoPublicacao conteudo = ConteudoPublicacao.de(
+                cadastro.tipo(), cadastro.assunto(), cadastro.url(), cadastro.imagem());
+        Destino destino = cadastro.destino() == null ? Destino.SOMENTE_SISTEMA : cadastro.destino();
 
         return switch (destino) {
-            case SOMENTE_SISTEMA -> escrita.criar(usuarioId,
-                    new Gravacao(nova.tipo(), assunto, url, imagem, Origem.SISTEMA, null));
-            case JA_NO_LINKEDIN -> {
-                if (url == null) {
-                    throw new IllegalArgumentException("Informe o link da publicação que já está no LinkedIn.");
-                }
-                String urn = UrnLinkedin.extrairDoLink(url).orElse(null);
-                yield escrita.criar(usuarioId, new Gravacao(nova.tipo(), assunto, url, imagem, Origem.LINKEDIN, urn));
-            }
+            case SOMENTE_SISTEMA -> repositorio.criar(usuarioId,
+                    PublicacaoParaSalvarNoSistema.somenteNoSistema(conteudo));
+            case JA_NO_LINKEDIN -> repositorio.criar(usuarioId,
+                    PublicacaoParaSalvarNoSistema.jaExistenteNoLinkedin(conteudo));
             case PUBLICAR_NO_LINKEDIN -> {
-                if (!naRede.disponivel(usuarioId)) {
-                    throw new PublicacaoNaRedeIndisponivelException(
-                            "Não é possível publicar no LinkedIn agora. Confira se a conta está conectada e com a permissão de publicação.");
+                if (!publicador.disponivel(usuarioId)) {
+                    throw new PublicacaoNoLinkedinIndisponivelException(
+                            "Não é possível publicar no LinkedIn agora. "
+                                    + "Confira se a conta está conectada e com a permissão de publicação.");
                 }
-                PublicacaoCriadaNaRede criada = naRede.publicar(usuarioId, assunto, imagem);
-                yield escrita.criar(usuarioId, new Gravacao(nova.tipo(), assunto, criada.link(), imagem,
-                        Origem.LINKEDIN, criada.urn()));
+                PublicacaoCriadaNoLinkedin criado =
+                        publicador.publicar(usuarioId, conteudo.texto().assunto(), conteudo.imagem());
+                yield repositorio.criar(usuarioId, PublicacaoParaSalvarNoSistema.publicadaNoLinkedin(
+                        conteudo, criado.link(), criado.urn()));
             }
         };
     }
@@ -89,16 +80,14 @@ public class PublicacaoService {
      */
     @Transactional
     public boolean remover(String usuarioId, long publicacaoId) {
-        Optional<Publicacao> publicacao = leitura.listarPorUsuario(usuarioId).stream()
-                .filter(p -> p.id() == publicacaoId)
-                .findFirst();
+        Optional<Publicacao> publicacao = repositorio.buscar(usuarioId, publicacaoId);
         if (publicacao.isEmpty()) {
             return false;
         }
-        if (publicacao.get().urnRede() != null) {
-            naRede.remover(usuarioId, publicacao.get().urnRede());
+        if (publicacao.get().vinculadaAoLinkedin()) {
+            publicador.remover(usuarioId, publicacao.get().urnRede());
         }
-        return escrita.remover(usuarioId, publicacaoId);
+        return repositorio.remover(usuarioId, publicacaoId);
     }
 
     /**
@@ -107,30 +96,7 @@ public class PublicacaoService {
      */
     @Transactional
     public boolean atualizar(String usuarioId, long publicacaoId, String assunto, String url) {
-        if (assunto == null || assunto.isBlank()) {
-            throw new IllegalArgumentException("Informe o texto da publicação.");
-        }
-        String link = limpar(url);
-        if (link != null && !link.startsWith("https://")) {
-            throw new IllegalArgumentException("O link precisa começar com https://.");
-        }
-        return escrita.atualizar(usuarioId, publicacaoId, assunto.strip(), link);
-    }
-
-    private static PublicacaoImagem validarImagem(PublicacaoImagem imagem) {
-        if (imagem == null || imagem.conteudo() == null || imagem.conteudo().length == 0) {
-            return null;
-        }
-        if (!TIPOS_DE_IMAGEM.contains(imagem.tipo())) {
-            throw new IllegalArgumentException("A imagem precisa ser PNG, JPEG ou WebP.");
-        }
-        if (imagem.conteudo().length > TAMANHO_MAXIMO_IMAGEM) {
-            throw new IllegalArgumentException("A imagem passa de 5 MB.");
-        }
-        return imagem;
-    }
-
-    private static String limpar(String url) {
-        return url == null || url.isBlank() ? null : url.strip();
+        TextoPublicacao texto = new TextoPublicacao(assunto, url);
+        return repositorio.atualizar(usuarioId, publicacaoId, texto.assunto(), texto.url());
     }
 }

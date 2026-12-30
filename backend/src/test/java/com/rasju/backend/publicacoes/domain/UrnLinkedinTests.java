@@ -1,8 +1,7 @@
-package com.rasju.backend.publicacoes;
+package com.rasju.backend.publicacoes.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.rasju.backend.publicacoes.application.UrnLinkedin;
 import org.junit.jupiter.api.Test;
 
 class UrnLinkedinTests {

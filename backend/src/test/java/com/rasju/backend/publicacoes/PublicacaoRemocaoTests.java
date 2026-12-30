@@ -2,10 +2,10 @@ package com.rasju.backend.publicacoes;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.rasju.backend.publicacoes.application.NovaPublicacao;
-import com.rasju.backend.publicacoes.application.NovaPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
 import com.rasju.backend.publicacoes.application.PublicacaoService;
+import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +28,7 @@ class PublicacaoRemocaoTests {
     void removeSoDoSistemaQuandoNaoHaVinculoComARede() {
         String usuario = criarConta();
         long id = publicacoes.cadastrar(usuario,
-                new NovaPublicacao(Tipo.PROPRIA, "Só aqui", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Só aqui", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThat(publicacoes.remover(usuario, id)).isTrue();
         assertThat(publicacoes.listar(usuario)).isEmpty();
@@ -39,7 +39,7 @@ class PublicacaoRemocaoTests {
         String dono = criarConta();
         String outro = criarConta();
         long id = publicacoes.cadastrar(dono,
-                new NovaPublicacao(Tipo.PROPRIA, "Do dono", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Do dono", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThat(publicacoes.remover(outro, id)).isFalse();
         assertThat(publicacoes.listar(dono)).hasSize(1);

@@ -2,9 +2,11 @@ package com.rasju.backend.publicacoes;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.rasju.backend.publicacoes.application.Publicacao;
-import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
-import com.rasju.backend.publicacoes.application.PublicacaoLeitura;
+import com.rasju.backend.publicacoes.application.PublicacaoConsulta;
+import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
+import com.rasju.backend.publicacoes.domain.Publicacao;
+import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
+import com.rasju.backend.publicacoes.domain.PublicacaoRepositorio;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,10 +17,13 @@ import org.springframework.transaction.annotation.Transactional;
 /** Usa o PostgreSQL do docker-compose. O @Transactional desfaz tudo no fim de cada teste. */
 @SpringBootTest
 @Transactional
-class PublicacaoLeituraJdbcTests {
+class PublicacaoRepositorioJdbcTests {
 
     @Autowired
-    PublicacaoLeitura leitura;
+    PublicacaoRepositorio repositorio;
+
+    @Autowired
+    PublicacaoConsulta consulta;
 
     @Autowired
     JdbcTemplate jdbc;
@@ -30,7 +35,7 @@ class PublicacaoLeituraJdbcTests {
         inserirPublicacao(conta, "compartilhada", "Segunda", null);
         criarContaComPublicacao("propria", "De outro usuário", 1);
 
-        var publicacoes = leitura.listarPorUsuario(usuario);
+        var publicacoes = consulta.listarPorUsuario(usuario).stream().map(PublicacaoListada::publicacao).toList();
 
         assertThat(publicacoes).extracting(Publicacao::assunto).containsExactly("Primeira", "Segunda");
         assertThat(publicacoes).extracting(Publicacao::tipo).containsExactly(Tipo.PROPRIA, Tipo.COMPARTILHADA);
@@ -40,22 +45,22 @@ class PublicacaoLeituraJdbcTests {
 
     @Test
     void devolveListaVaziaQuandoUsuarioNaoTemPublicacoes() {
-        assertThat(leitura.listarPorUsuario("sem-publicacoes-" + UUID.randomUUID())).isEmpty();
+        assertThat(consulta.listarPorUsuario("sem-publicacoes-" + UUID.randomUUID())).isEmpty();
     }
 
     @Test
     void entregaAImagemSoParaODonoDaPublicacao() {
         String dono = criarContaComPublicacao("propria", "Com imagem", 1);
         String outro = criarContaComPublicacao("propria", "Sem imagem", 1);
-        long id = leitura.listarPorUsuario(dono).getFirst().id();
+        long id = consulta.listarPorUsuario(dono).getFirst().publicacao().id();
         jdbc.update("INSERT INTO linkedin_publicacao_imagem (publicacao_id, tipo, conteudo) VALUES (?, 'image/png', ?)",
                 id, new byte[] {1, 2, 3});
 
-        assertThat(leitura.listarPorUsuario(dono).getFirst().temImagem()).isTrue();
-        assertThat(leitura.listarPorUsuario(outro).getFirst().temImagem()).isFalse();
-        assertThat(leitura.lerImagem(dono, id)).get()
+        assertThat(consulta.listarPorUsuario(dono).getFirst().publicacao().temImagem()).isTrue();
+        assertThat(consulta.listarPorUsuario(outro).getFirst().publicacao().temImagem()).isFalse();
+        assertThat(repositorio.lerImagem(dono, id)).get()
                 .satisfies(imagem -> assertThat(imagem.conteudo()).containsExactly(1, 2, 3));
-        assertThat(leitura.lerImagem(outro, id)).isEmpty();
+        assertThat(repositorio.lerImagem(outro, id)).isEmpty();
     }
 
     private String criarContaComPublicacao(String tipo, String assunto, Integer curtidas) {

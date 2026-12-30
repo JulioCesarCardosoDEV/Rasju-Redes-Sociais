@@ -3,12 +3,13 @@ package com.rasju.backend.publicacoes;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.rasju.backend.publicacoes.application.NovaPublicacao;
-import com.rasju.backend.publicacoes.application.NovaPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.Publicacao;
-import com.rasju.backend.publicacoes.application.Publicacao.Origem;
-import com.rasju.backend.publicacoes.application.Publicacao.Tipo;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao;
+import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
 import com.rasju.backend.publicacoes.application.PublicacaoService;
+import com.rasju.backend.publicacoes.domain.Publicacao;
+import com.rasju.backend.publicacoes.domain.Publicacao.Origem;
+import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,7 +32,7 @@ class PublicacaoEdicaoTests {
     void alteraTextoELinkSemMexerNaOrigemNemNoVinculo() {
         String usuario = criarConta();
         long id = publicacoes.cadastrar(usuario,
-                new NovaPublicacao(Tipo.PROPRIA, "Texto antigo", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Texto antigo", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThat(publicacoes.atualizar(usuario, id, "  Texto novo  ", "https://www.linkedin.com/feed/update/x")).isTrue();
 
@@ -46,7 +47,7 @@ class PublicacaoEdicaoTests {
     void linkEmBrancoViraNulo() {
         String usuario = criarConta();
         long id = publicacoes.cadastrar(usuario,
-                new NovaPublicacao(Tipo.PROPRIA, "Com link", "https://www.linkedin.com/feed/update/y", null,
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Com link", "https://www.linkedin.com/feed/update/y", null,
                         Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         publicacoes.atualizar(usuario, id, "Com link", "   ");
@@ -58,7 +59,7 @@ class PublicacaoEdicaoTests {
     void recusaTextoVazio() {
         String usuario = criarConta();
         long id = publicacoes.cadastrar(usuario,
-                new NovaPublicacao(Tipo.PROPRIA, "Original", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Original", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThatThrownBy(() -> publicacoes.atualizar(usuario, id, "   ", null))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -70,7 +71,7 @@ class PublicacaoEdicaoTests {
     void recusaLinkSemHttps() {
         String usuario = criarConta();
         long id = publicacoes.cadastrar(usuario,
-                new NovaPublicacao(Tipo.PROPRIA, "Original", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Original", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThatThrownBy(() -> publicacoes.atualizar(usuario, id, "Original", "http://exemplo.com"))
                 .isInstanceOf(IllegalArgumentException.class)
@@ -82,14 +83,14 @@ class PublicacaoEdicaoTests {
         String dono = criarConta();
         String outro = criarConta();
         long id = publicacoes.cadastrar(dono,
-                new NovaPublicacao(Tipo.PROPRIA, "Do dono", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
+                new PedidoCadastroPublicacao(Tipo.PROPRIA, "Do dono", null, null, Destino.SOMENTE_SISTEMA)).orElseThrow();
 
         assertThat(publicacoes.atualizar(outro, id, "Invadido", null)).isFalse();
         assertThat(buscar(dono, id).assunto()).isEqualTo("Do dono");
     }
 
     private Publicacao buscar(String usuario, long id) {
-        return publicacoes.listar(usuario).stream().filter(p -> p.id() == id).findFirst().orElseThrow();
+        return publicacoes.listar(usuario).stream().map(PublicacaoListada::publicacao).filter(p -> p.id() == id).findFirst().orElseThrow();
     }
 
     private String criarConta() {
