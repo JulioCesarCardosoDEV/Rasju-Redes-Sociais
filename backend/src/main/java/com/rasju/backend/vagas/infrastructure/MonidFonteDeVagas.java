@@ -26,13 +26,15 @@ import tools.jackson.databind.JsonNode;
 public class MonidFonteDeVagas implements FonteDeVagas {
 
     private static final String URL_BASE = "https://api.monid.ai";
-    private static final double CUSTO_MAXIMO_USD = 0.001;
 
     private final RestClient restClient;
     private final String chave;
+    private final double custoMaximoUsd;
 
-    public MonidFonteDeVagas(@Value("${monid.api-key:}") String chave) {
+    public MonidFonteDeVagas(@Value("${monid.api-key:}") String chave,
+                             @Value("${monid.custo-maximo-usd}") double custoMaximoUsd) {
         this.chave = chave;
+        this.custoMaximoUsd = custoMaximoUsd;
         this.restClient = RestClient.builder().baseUrl(URL_BASE).build();
     }
 
@@ -66,7 +68,7 @@ public class MonidFonteDeVagas implements FonteDeVagas {
                 "provider", "litescrape",
                 "endpoint", endpoint,
                 "input", Map.of("queryParams", parametros),
-                "maxCost", CUSTO_MAXIMO_USD,
+                "maxCost", custoMaximoUsd,
                 "tag", marcador);
 
         try {

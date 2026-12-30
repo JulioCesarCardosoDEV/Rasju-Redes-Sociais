@@ -65,14 +65,14 @@ class MonidFonteDeVagasTests {
 
     @Test
     void semChaveNaoChamaAMonid() {
-        assertThatThrownBy(() -> new MonidFonteDeVagas("").buscar("java", null))
+        assertThatThrownBy(() -> new MonidFonteDeVagas("", 0.001).buscar("java", null))
                 .isInstanceOf(VagaBuscaIndisponivelException.class)
                 .hasMessageContaining("chave");
     }
 
     @Test
     void chamaAMonidComAChaveEOsParametros() {
-        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave");
+        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave", 0.001);
         MockRestServiceServer monid = simularAMonid(cliente);
         monid.expect(requestTo("https://api.monid.ai/v1/run"))
                 .andExpect(header("Authorization", "Bearer chave"))
@@ -86,7 +86,7 @@ class MonidFonteDeVagasTests {
 
     @Test
     void erroHttpViraBuscaIndisponivel() {
-        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave");
+        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave", 0.001);
         simularAMonid(cliente).expect(requestTo("https://api.monid.ai/v1/run"))
                 .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
 
@@ -113,14 +113,14 @@ class MonidFonteDeVagasTests {
 
     @Test
     void semChaveNaoBuscaODetalhe() {
-        assertThatThrownBy(() -> new MonidFonteDeVagas("").buscarDetalhe("1"))
+        assertThatThrownBy(() -> new MonidFonteDeVagas("", 0.001).buscarDetalhe("1"))
                 .isInstanceOf(VagaBuscaIndisponivelException.class)
                 .hasMessageContaining("chave");
     }
 
     @Test
     void buscaODetalheComAChaveEOId() {
-        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave");
+        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave", 0.001);
         MockRestServiceServer monid = simularAMonid(cliente);
         monid.expect(requestTo("https://api.monid.ai/v1/run"))
                 .andExpect(header("Authorization", "Bearer chave"))
@@ -134,7 +134,7 @@ class MonidFonteDeVagasTests {
 
     @Test
     void erroHttpNoDetalheViraBuscaIndisponivel() {
-        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave");
+        MonidFonteDeVagas cliente = new MonidFonteDeVagas("chave", 0.001);
         simularAMonid(cliente).expect(requestTo("https://api.monid.ai/v1/run"))
                 .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
 
