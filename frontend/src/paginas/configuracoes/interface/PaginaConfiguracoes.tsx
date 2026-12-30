@@ -7,7 +7,7 @@ import {
   desconectarLinkedin,
   type ContaLinkedin,
 } from '@/compartilhado/dados/conexoes'
-import { Carregando, IconeLinkedin } from '@/compartilhado/interface'
+import { CabecalhoPagina, Carregando, IconeLinkedin } from '@/compartilhado/interface'
 
 import { CardConexao } from './CardConexao'
 import { ModalDesconectarLinkedin } from './modais/ModalDesconectarLinkedin'
@@ -71,7 +71,7 @@ export function PaginaConfiguracoes() {
 
   return (
     <section className={styles.root}>
-      <h1 className={styles.title}>Configurações</h1>
+      <CabecalhoPagina titulo="Configurações" />
 
       <section className={styles.secao} aria-labelledby="configuracoes-conexoes">
         <h2 id="configuracoes-conexoes" className={styles.rotuloSecao}>

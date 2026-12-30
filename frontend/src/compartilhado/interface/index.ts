@@ -1,5 +1,6 @@
 export { Avatar } from './Avatar/Avatar'
 export { Badge } from './Badge/Badge'
+export { CabecalhoPagina } from './CabecalhoPagina/CabecalhoPagina'
 export { Carregando } from './Carregando/Carregando'
 export { IconeLinkedin } from './IconeLinkedin/IconeLinkedin'
 export { Logo } from './Logo/Logo'

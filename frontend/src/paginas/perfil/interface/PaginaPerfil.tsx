@@ -6,7 +6,7 @@ import { iniciaisDoNome } from '@/compartilhado/dados/iniciais'
 import type { ContaLinkedin, PerfilLinkedin } from '@/compartilhado/dados/conexoes'
 import { useContaLinkedin } from '@/compartilhado/dados/useContaLinkedin'
 import { usePerfilLinkedin } from '@/compartilhado/dados/usePerfilLinkedin'
-import { Avatar, Carregando } from '@/compartilhado/interface'
+import { Avatar, CabecalhoPagina, Carregando } from '@/compartilhado/interface'
 
 import styles from './PaginaPerfil.module.css'
 
@@ -205,7 +205,7 @@ export function PaginaPerfil() {
 
   return (
     <section className={styles.root}>
-      <h1 className={styles.title}>Perfil</h1>
+      <CabecalhoPagina titulo="Perfil" />
       {conteudo}
     </section>
   )

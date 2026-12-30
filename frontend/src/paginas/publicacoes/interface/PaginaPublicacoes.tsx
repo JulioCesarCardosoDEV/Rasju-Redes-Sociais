@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { excluirPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
-import { Carregando, useToast } from '@/compartilhado/interface'
+import { CabecalhoPagina, Carregando, useToast } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
 import { ModalEditarPublicacao } from './modais/ModalEditarPublicacao'
@@ -14,19 +14,22 @@ import styles from './PaginaPublicacoes.module.css'
 interface SecaoPublicacoesProps {
   titulo: string
   descricao?: string
+  ocultarTitulo?: boolean
   publicacoes: Publicacao[]
   onEditar: (publicacao: Publicacao) => void
   onRemover: (publicacao: Publicacao) => void
 }
 
-function SecaoPublicacoes({ titulo, descricao, publicacoes, onEditar, onRemover }: SecaoPublicacoesProps) {
+function SecaoPublicacoes({ titulo, descricao, ocultarTitulo, publicacoes, onEditar, onRemover }: SecaoPublicacoesProps) {
   if (publicacoes.length === 0) return null
 
   return (
     <section className={styles.secao} aria-label={titulo}>
-      <h2 className={styles.rotuloSecao}>
-        {titulo} · {publicacoes.length}
-      </h2>
+      {!ocultarTitulo && (
+        <h2 className={styles.rotuloSecao}>
+          {titulo} · {publicacoes.length}
+        </h2>
+      )}
       {descricao && <p className={styles.aviso}>{descricao}</p>}
       <ul className={styles.lista}>
         {publicacoes.map((publicacao) => (
@@ -68,6 +71,8 @@ export function PaginaPublicacoes() {
     }
   }
 
+  const proprias = publicacoes.filter((p) => p.tipo === 'PROPRIA')
+
   let conteudo
   if (carregando) {
     conteudo = <Carregando texto="Carregando publicações…" />
@@ -80,7 +85,8 @@ export function PaginaPublicacoes() {
       <>
         <SecaoPublicacoes
           titulo="Suas publicações"
-          publicacoes={publicacoes.filter((p) => p.tipo === 'PROPRIA')}
+          ocultarTitulo
+          publicacoes={proprias}
           onEditar={setParaEditar}
           onRemover={setParaRemover}
         />
@@ -97,13 +103,20 @@ export function PaginaPublicacoes() {
 
   return (
     <section className={styles.root}>
-      <div className={styles.cabecalho}>
-        <h1 className={styles.title}>Publicações</h1>
-        <button type="button" className={styles.botaoNova} onClick={() => setCadastrando(true)}>
-          <Plus size={16} aria-hidden="true" />
-          Nova publicação
-        </button>
-      </div>
+      <CabecalhoPagina
+        titulo="Publicações"
+        subtitulo={
+          !carregando &&
+          !erro &&
+          `${proprias.length} ${proprias.length === 1 ? 'publicação salva' : 'publicações salvas'}`
+        }
+        acao={
+          <button type="button" className={styles.botaoNova} onClick={() => setCadastrando(true)}>
+            <Plus size={16} aria-hidden="true" />
+            Nova publicação
+          </button>
+        }
+      />
       {conteudo}
       <ModalEditarPublicacao
         publicacao={paraEditar}

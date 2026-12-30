@@ -14,6 +14,7 @@ import { Avatar, Badge, Logo } from '@/compartilhado/ui'
 | `Badge` | `children` | Etiqueta pequena com um valor, como o "12" ao lado de Publicações |
 | `Logo` | `size` (padrão 40) | Quadrado azul com o "H" vazado |
 | `IconeLinkedin` | `size`, `className` | Ícone de marca do LinkedIn (o Lucide não tem ícones de marca) |
+| `CabecalhoPagina` | `titulo`, `subtitulo?`, `acao?` | Título da tela, linha de apoio abaixo dele e botão à direita |
 | `PlaceholderPagina` | `title` | Conteúdo provisório das telas ainda não construídas |
 
 ## Como ler as props
@@ -78,6 +79,7 @@ className={`${styles.avatar} ${styles[variant]}`}
 | `Badge` | `<Badge>12</Badge>` | `children` |
 | `Logo` | `<Logo />` ou `<Logo size={60} />` | não (`size` = 40) |
 | `IconeLinkedin` | `<IconeLinkedin size={20} />` | não (`size` = 17) |
+| `CabecalhoPagina` | `<CabecalhoPagina titulo="Vagas" subtitulo="37 vagas salvas" />` | `titulo` |
 | `PlaceholderPagina` | `<PlaceholderPagina title="Contatos" />` | `title` |
 
 Regra prática: **se a prop não tem `?`, ela é obrigatória.**

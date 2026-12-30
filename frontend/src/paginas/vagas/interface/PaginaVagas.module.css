@@ -4,19 +4,6 @@
   gap: var(--space-4);
 }
 
-.cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
-.textos {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
 .botaoBuscar {
   display: inline-flex;
   align-items: center;
@@ -30,12 +17,6 @@
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   cursor: pointer;
-}
-
-.title {
-  font-size: 1.5rem;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
 }
 
 .lista {
