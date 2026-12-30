@@ -9,6 +9,7 @@ import {
 } from '@/compartilhado/dados/conexoes'
 import { CabecalhoPagina, Carregando, IconeLinkedin } from '@/compartilhado/interface'
 
+import { CardAtalhos } from './CardAtalhos'
 import { CardConexao } from './CardConexao'
 import { ModalDesconectarLinkedin } from './modais/ModalDesconectarLinkedin'
 import styles from './PaginaConfiguracoes.module.css'
@@ -114,6 +115,13 @@ export function PaginaConfiguracoes() {
           }}
           onCancelar={handleCancelarDesconexao}
         />
+      </section>
+
+      <section className={styles.secao} aria-labelledby="configuracoes-preferencias">
+        <h2 id="configuracoes-preferencias" className={styles.rotuloSecao}>
+          Preferências
+        </h2>
+        <CardAtalhos />
       </section>
     </section>
   )

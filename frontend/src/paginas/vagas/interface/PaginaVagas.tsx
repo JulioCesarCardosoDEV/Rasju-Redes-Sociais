@@ -2,7 +2,7 @@ import { Search } from 'lucide-react'
 import { useState } from 'react'
 
 import { useVagas } from '@/compartilhado/dados/useVagas'
-import { CabecalhoPagina, Carregando, DicaAtalho, useAtalhoAlt } from '@/compartilhado/interface'
+import { ATALHOS, CabecalhoPagina, Carregando, DicaAtalho, useAtalho } from '@/compartilhado/interface'
 
 import { CardVaga } from './CardVaga'
 import { ModalBuscarVagas } from './modais/ModalBuscarVagas'
@@ -12,7 +12,7 @@ export function PaginaVagas() {
   const { carregando, erro, vagas, recarregar } = useVagas()
   const [buscando, setBuscando] = useState(false)
 
-  useAtalhoAlt('n', () => setBuscando(true))
+  const teclasAtalho = useAtalho(ATALHOS.acaoPrincipal, () => setBuscando(true))
 
   let conteudo
   if (carregando) {
@@ -39,10 +39,10 @@ export function PaginaVagas() {
         titulo="Vagas"
         subtitulo={!carregando && !erro && `${vagas.length} vagas salvas`}
         acao={
-          <button type="button" className={styles.botaoBuscar} onClick={() => setBuscando(true)} aria-keyshortcuts="Alt+N">
+          <button type="button" className={styles.botaoBuscar} onClick={() => setBuscando(true)} aria-keyshortcuts={teclasAtalho}>
             <Search size={16} aria-hidden="true" />
             Buscar vagas
-            <DicaAtalho teclas="Alt + N" />
+            <DicaAtalho atalho={ATALHOS.acaoPrincipal} />
           </button>
         }
       />

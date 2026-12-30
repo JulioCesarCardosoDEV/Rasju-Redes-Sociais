@@ -1,5 +1,7 @@
 export { DicaAtalho } from './Atalho/DicaAtalho'
-export { useAtalhoAlt } from './Atalho/useAtalhoAlt'
+export { useAtalho } from './Atalho/useAtalho'
+export { ATALHOS } from './Atalho/atalhos'
+export { definirAtalhosAtivos, useAtalhosAtivos } from './Atalho/preferenciaAtalhos'
 export { Avatar } from './Avatar/Avatar'
 export { Badge } from './Badge/Badge'
 export { CabecalhoPagina } from './CabecalhoPagina/CabecalhoPagina'

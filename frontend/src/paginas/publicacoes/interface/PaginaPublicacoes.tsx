@@ -3,7 +3,7 @@ import { useState } from 'react'
 
 import { excluirPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
 import { usePublicacoes } from '@/compartilhado/dados/usePublicacoes'
-import { CabecalhoPagina, Carregando, DicaAtalho, useAtalhoAlt, useToast } from '@/compartilhado/interface'
+import { ATALHOS, CabecalhoPagina, Carregando, DicaAtalho, useAtalho, useToast } from '@/compartilhado/interface'
 
 import { CardPublicacao } from './CardPublicacao'
 import { ModalEditarPublicacao } from './modais/ModalEditarPublicacao'
@@ -50,7 +50,7 @@ export function PaginaPublicacoes() {
   const [removendo, setRemovendo] = useState(false)
   const { mostrar } = useToast()
 
-  useAtalhoAlt('n', () => setCadastrando(true))
+  const teclasAtalho = useAtalho(ATALHOS.acaoPrincipal, () => setCadastrando(true))
 
   function publicacaoCadastrada() {
     recarregar()
@@ -113,10 +113,10 @@ export function PaginaPublicacoes() {
           `${proprias.length} ${proprias.length === 1 ? 'publicação salva' : 'publicações salvas'}`
         }
         acao={
-          <button type="button" className={styles.botaoNova} onClick={() => setCadastrando(true)} aria-keyshortcuts="Alt+N">
+          <button type="button" className={styles.botaoNova} onClick={() => setCadastrando(true)} aria-keyshortcuts={teclasAtalho}>
             <Plus size={16} aria-hidden="true" />
             Nova publicação
-            <DicaAtalho teclas="Alt + N" />
+            <DicaAtalho atalho={ATALHOS.acaoPrincipal} />
           </button>
         }
       />
