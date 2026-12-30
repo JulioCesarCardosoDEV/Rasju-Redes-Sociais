@@ -101,6 +101,11 @@ public class LinkedinConta {
         return tokenExpiraEm == null || !agora.isBefore(tokenExpiraEm);
     }
 
+    /** Conectada e com o token ainda na validade: só assim dá para agir em nome do membro. */
+    public boolean tokenValido(Instant agora) {
+        return conectada() && !tokenExpirado(agora);
+    }
+
     private static void exigirTexto(String valor, String campo) {
         if (valor == null || valor.isBlank()) {
             throw new IllegalArgumentException(campo + " é obrigatório");

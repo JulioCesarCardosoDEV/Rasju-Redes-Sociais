@@ -2,7 +2,7 @@ package com.rasju.backend.linkedin.infrastructure;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
-import com.rasju.backend.linkedin.domain.LinkedinContaRepository;
+import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
 import com.rasju.backend.publicacoes.application.PublicacaoCriadaNaRede;
 import com.rasju.backend.publicacoes.application.PublicacaoImagem;
 import com.rasju.backend.publicacoes.application.PublicacaoNaRede;
@@ -33,11 +33,11 @@ public class LinkedinPublicadorPosts implements PublicacaoNaRede {
     private static final String URL_INICIAR_IMAGEM = "https://api.linkedin.com/rest/images?action=initializeUpload";
     private static final String URL_PUBLICACAO = "https://www.linkedin.com/feed/update/";
 
-    private final LinkedinContaRepository contas;
+    private final LinkedinContaRepositorio contas;
     private final LinkedinProperties props;
     private final RestClient restClient;
 
-    public LinkedinPublicadorPosts(LinkedinContaRepository contas, LinkedinProperties props) {
+    public LinkedinPublicadorPosts(LinkedinContaRepositorio contas, LinkedinProperties props) {
         this.contas = contas;
         this.props = props;
         this.restClient = RestClient.create();

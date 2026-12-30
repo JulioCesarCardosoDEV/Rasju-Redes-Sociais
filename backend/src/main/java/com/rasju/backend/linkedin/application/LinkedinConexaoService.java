@@ -1,7 +1,7 @@
 package com.rasju.backend.linkedin.application;
 
 import com.rasju.backend.linkedin.domain.LinkedinConta;
-import com.rasju.backend.linkedin.domain.LinkedinContaRepository;
+import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
 import java.time.Instant;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -16,11 +16,11 @@ public class LinkedinConexaoService {
 
     private final LinkedinEstadosConexao estados;
     private final LinkedinIntegracao linkedin;
-    private final LinkedinContaRepository contas;
+    private final LinkedinContaRepositorio contas;
 
     public LinkedinConexaoService(LinkedinEstadosConexao estados,
                                   LinkedinIntegracao linkedin,
-                                  LinkedinContaRepository contas) {
+                                  LinkedinContaRepositorio contas) {
         this.estados = estados;
         this.linkedin = linkedin;
         this.contas = contas;
