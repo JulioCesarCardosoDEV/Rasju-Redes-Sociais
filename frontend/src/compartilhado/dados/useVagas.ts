@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
-
+import { useConsulta } from './useConsulta'
 import { buscarVagas, type Vaga } from './vagas'
 
 export interface EstadoVagas {
@@ -9,29 +8,8 @@ export interface EstadoVagas {
   recarregar: () => void
 }
 
-/** Carrega as vagas guardadas do usuário. `recarregar` busca de novo, por exemplo depois de uma nova busca. */
+/** Vagas guardadas do usuário. `recarregar` atualiza a lista, por exemplo depois de uma nova busca. */
 export function useVagas(): EstadoVagas {
-  const [estado, setEstado] = useState({ carregando: true, erro: false, vagas: [] as Vaga[] })
-  const [versao, setVersao] = useState(0)
-
-  useEffect(() => {
-    let cancelado = false
-    buscarVagas()
-      .then((vagas) => {
-        if (!cancelado) setEstado({ carregando: false, erro: false, vagas })
-      })
-      .catch(() => {
-        if (!cancelado) setEstado({ carregando: false, erro: true, vagas: [] })
-      })
-    return () => {
-      cancelado = true
-    }
-  }, [versao])
-
-  const recarregar = useCallback(() => {
-    setEstado((atual) => ({ ...atual, carregando: true }))
-    setVersao((v) => v + 1)
-  }, [])
-
-  return { ...estado, recarregar }
+  const { dados, carregando, erro, recarregar } = useConsulta('vagas', buscarVagas)
+  return { carregando, erro, vagas: dados ?? [], recarregar }
 }

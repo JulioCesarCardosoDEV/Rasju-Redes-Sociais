@@ -8,14 +8,20 @@ export interface EstadoDetalheVaga {
   vaga: VagaDetalhada | null
 }
 
+const jaCarregadas = new Map<string, VagaDetalhada>()
+
 /** Carrega a vaga com os detalhes. A primeira abertura consulta a fonte externa. */
 export function useDetalheVaga(jobId: string): EstadoDetalheVaga {
   const [estado, setEstado] = useState<EstadoDetalheVaga>({ carregando: true, erro: null, vaga: null })
 
+  const guardada = jaCarregadas.get(jobId)
+
   useEffect(() => {
+    if (jaCarregadas.has(jobId)) return
     const controle = new AbortController()
     buscarDetalheVaga(jobId, controle.signal)
       .then((vaga) => {
+        if (vaga.detalhe) jaCarregadas.set(jobId, vaga)
         if (!controle.signal.aborted) setEstado({ carregando: false, erro: null, vaga })
       })
       .catch((falha: unknown) => {
@@ -32,5 +38,5 @@ export function useDetalheVaga(jobId: string): EstadoDetalheVaga {
     }
   }, [jobId])
 
-  return estado
+  return guardada ? { carregando: false, erro: null, vaga: guardada } : estado
 }
