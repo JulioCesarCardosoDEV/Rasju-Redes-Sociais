@@ -21,6 +21,19 @@
   /* Superfícies e bordas */
   --color-bg: #ffffff;
   --color-surface: #f7f9fb;
+  --color-fundo-pagina: #ffffff;
+  --color-linha-fundo: rgb(39 104 155 / 0.09);
+  --color-painel: #5688bb;
+  --color-titulo-pagina: #1b4f78;
+  --color-barra-lateral: #3978ab;
+  --color-barra-destaque: rgb(255 255 255 / 0.14);
+  --color-barra-borda: rgb(255 255 255 / 0.22);
+  --color-texto-na-barra: #f5faff;
+  --color-sucesso-na-barra: #8ee0c2;
+  --color-borda-card: #b3c1d1;
+  --color-borda-campo: #9fb2c6;
+  --sombra-card: 0 4px 8px rgb(41 61 76 / 0.18), 0 12px 24px rgb(41 61 76 / 0.2);
+  --color-texto-card: #1f2933;
   --color-surface-strong: #ecf2f6;
   --color-surface-badge: #f0f3f6;
   --color-border: #e6ecf1;
@@ -32,6 +45,7 @@
   --color-success-strong: #2b8a6a;
   --color-danger: #b4443c;
   --color-danger-hover: #9c3a33;
+  --color-danger-soft: #fbeceb;
 
   /* Avatar de usuário */
   --color-avatar-bg: #e9e1d7;
@@ -39,14 +53,18 @@
   --color-avatar-workspace-text: #5c7e94;
 
   /* Tipografia */
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-titulo: 'Gabarito Variable', var(--font-sans);
   --font-size-xs: 0.6875rem; /* 11px */
   --font-size-sm: 0.75rem; /* 12px */
   --font-size-md: 0.8125rem; /* 13px */
   --font-size-lg: 0.875rem; /* 14px */
+  --font-size-xl: 1rem; /* 16px */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
   --letter-spacing-caps: 0.12em;
 
   /* Espaçamento (escala de 4px) */
@@ -62,6 +80,9 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  --radius-imagem: 3px;
+  --radius-card: 4px;
+  --radius-painel: 6px;
   --radius-full: 999px;
   --radius-toast: 5px;
 
@@ -77,4 +98,13 @@
   /* Layout */
   --largura-barra-lateral: 210px;
   --largura-barra-lateral-recolhida: 88px;
+}
+
+/* Paleta reservada para o modo escuro, que só vale quando a página tiver data-tema="escuro". */
+:root[data-tema='escuro'] {
+  --color-fundo-pagina: #14293d;
+  --color-barra: #14293d;
+  --color-barra-destaque: rgb(255 255 255 / 0.1);
+  --color-barra-borda: rgb(255 255 255 / 0.18);
+  --color-linha-fundo: rgb(255 255 255 / 0.3);
 }
