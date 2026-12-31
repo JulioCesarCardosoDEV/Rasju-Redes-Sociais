@@ -6,9 +6,11 @@ interface CabecalhoPaginaProps {
   titulo: string
   subtitulo?: ReactNode
   acao?: ReactNode
+  /** Linha extra dentro do painel, como a busca e os filtros */
+  children?: ReactNode
 }
 
-export function CabecalhoPagina({ titulo, subtitulo, acao }: CabecalhoPaginaProps) {
+export function CabecalhoPagina({ titulo, subtitulo, acao, children }: CabecalhoPaginaProps) {
   return (
     <div className={styles.root}>
       <div className={styles.textos}>
@@ -16,6 +18,7 @@ export function CabecalhoPagina({ titulo, subtitulo, acao }: CabecalhoPaginaProp
         {subtitulo && <p className={styles.subtitulo}>{subtitulo}</p>}
       </div>
       {acao}
+      {children && <div className={styles.extra}>{children}</div>}
     </div>
   )
 }

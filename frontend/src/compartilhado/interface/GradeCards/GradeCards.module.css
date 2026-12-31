@@ -1,0 +1,146 @@
+/*
+  Cada linha da grade ganha um painel, desenhado pelo primeiro card da linha.
+  A largura do painel depende da quantidade de colunas de cada faixa de tela.
+*/
+.root {
+  --folga-painel: var(--space-3);
+  --vao-colunas: var(--space-4);
+
+  display: grid;
+  gap: var(--space-8) var(--vao-colunas);
+  margin: 0;
+  padding: var(--folga-painel);
+  list-style: none;
+}
+
+.root > li {
+  position: relative;
+}
+
+.root > li::before {
+  position: absolute;
+  top: calc(-1 * var(--folga-painel));
+  bottom: calc(-1 * var(--folga-painel));
+  left: calc(-1 * var(--folga-painel));
+  z-index: -2;
+  box-sizing: border-box;
+  width: calc(var(--colunas) * 100% + (var(--colunas) - 1) * var(--vao-colunas) + 2 * var(--folga-painel));
+  border-radius: var(--radius-painel);
+  background: var(--color-painel);
+}
+
+.unida {
+  margin-top: calc(-1 * var(--vao-acima, 0px));
+  padding-top: var(--space-1);
+}
+
+.unida > li:first-child::before {
+  top: calc(-1 * var(--space-1));
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+@media (width > 1400px) {
+  .root {
+    --colunas: 5;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .root > li:nth-child(5n + 1)::before {
+    content: '';
+  }
+}
+
+@media (1100px < width <= 1400px) {
+  .root {
+    --colunas: 4;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .root > li:nth-child(4n + 1)::before {
+    content: '';
+  }
+}
+
+@media (860px < width <= 1100px) {
+  .root {
+    --colunas: 3;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .root > li:nth-child(3n + 1)::before {
+    content: '';
+  }
+}
+
+@media (width <= 860px) {
+  .root {
+    --colunas: 2;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .root > li:nth-child(2n + 1)::before {
+    content: '';
+  }
+}
+
+.root > li > * {
+  animation: entrar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.root > li:nth-child(2) > * {
+  animation-delay: 55ms;
+}
+
+.root > li:nth-child(3) > * {
+  animation-delay: 110ms;
+}
+
+.root > li:nth-child(4) > * {
+  animation-delay: 165ms;
+}
+
+.root > li:nth-child(5) > * {
+  animation-delay: 220ms;
+}
+
+.root > li:nth-child(6) > * {
+  animation-delay: 275ms;
+}
+
+.root > li:nth-child(7) > * {
+  animation-delay: 330ms;
+}
+
+.root > li:nth-child(8) > * {
+  animation-delay: 385ms;
+}
+
+.root > li:nth-child(9) > * {
+  animation-delay: 440ms;
+}
+
+.root > li:nth-child(10) > * {
+  animation-delay: 495ms;
+}
+
+.root > li:nth-child(n + 11) > * {
+  animation-delay: 550ms;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root > li > * {
+    animation: none;
+  }
+}
