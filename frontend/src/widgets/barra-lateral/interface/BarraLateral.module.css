@@ -1,7 +1,20 @@
 .wrapper {
-  --cor-borda-barra: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg));
-  --cor-circulo-alternar: color-mix(in srgb, var(--color-text-badge) 50%, var(--color-border-strong));
+  --color-bg: var(--color-barra-lateral);
+  --color-surface: var(--color-barra-destaque);
+  --color-surface-strong: var(--color-barra-destaque);
+  --color-text: var(--color-text-on-dark);
+  --color-text-muted: var(--color-texto-na-barra);
+  --color-text-subtle: var(--color-texto-na-barra);
+  --color-border: var(--color-barra-borda);
+  --color-brand: var(--color-text-on-dark);
+  --color-success: var(--color-sucesso-na-barra);
+  --cor-borda-barra: var(--color-barra-borda);
+  --cor-circulo-alternar: var(--color-primary);
+  --cor-item-ativo-fundo: var(--color-text-on-dark);
+  --cor-badge-fundo: var(--color-text-on-dark);
+  --cor-badge-texto: var(--color-primary);
 
+  color: var(--color-text);
   position: relative;
   flex-shrink: 0;
   width: var(--largura-barra-lateral);
@@ -46,6 +59,11 @@
 .alternar:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.logo:focus-visible,
+.sidebar a:focus-visible {
+  outline: 2px solid var(--color-text-on-dark);
 }
 
 .logo + .section {
@@ -122,7 +140,7 @@
   height: 30px;
   border: 1px solid var(--cor-circulo-alternar);
   border-radius: var(--radius-full);
-  background: var(--color-bg);
+  background: var(--color-text-on-dark);
   color: var(--cor-circulo-alternar);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
   cursor: pointer;
@@ -134,7 +152,7 @@
 }
 
 .alternar:hover {
-  background: var(--color-surface);
+  background: var(--color-primary-soft);
 }
 
 .statusDot {

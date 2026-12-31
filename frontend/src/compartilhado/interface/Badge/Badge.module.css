@@ -6,8 +6,8 @@
   height: 18px;
   padding: 0 7px 2px;
   border-radius: var(--radius-full);
-  background: var(--color-primary);
-  color: #fff;
+  background: var(--cor-badge-fundo, var(--color-primary));
+  color: var(--cor-badge-texto, var(--color-text-on-dark));
   font-size: var(--font-size-xs);
   font-weight: 600;
   line-height: 1;
