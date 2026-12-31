@@ -21,7 +21,11 @@ import org.springframework.stereotype.Repository;
 public class VagasRepositorioJdbc implements VagasRepositorio {
 
     private static final String COLUNAS_VAGA =
-            "v.job_id, v.titulo, v.empresa, v.localizacao, v.publicada_em, v.link, v.termo_busca";
+            "v.job_id, v.titulo, v.empresa, v.localizacao, v.publicada_em, v.link, v.termo_busca, "
+                    // O logo de uma vaga aberta vale para as outras vagas da mesma empresa
+                    + "(SELECT dl.url_logo FROM linkedin_vaga o JOIN linkedin_vaga_detalhe dl ON dl.vaga_id = o.id "
+                    + "WHERE o.usuario_id = v.usuario_id AND o.empresa = v.empresa AND dl.url_logo IS NOT NULL "
+                    + "ORDER BY dl.buscado_em DESC LIMIT 1) AS logo_empresa";
 
     private static final String COLUNAS_DETALHE =
             "d.descricao, d.senioridade, d.tipo_contrato, d.setores, d.candidaturas, d.salario, "
@@ -121,7 +125,8 @@ public class VagasRepositorioJdbc implements VagasRepositorio {
                 rs.getString("localizacao"),
                 publicada == null ? null : publicada.toLocalDate(),
                 rs.getString("link"),
-                rs.getString("termo_busca"));
+                rs.getString("termo_busca"),
+                rs.getString("logo_empresa"));
     }
 
     /** Nulo enquanto os detalhes não foram buscados na fonte. */

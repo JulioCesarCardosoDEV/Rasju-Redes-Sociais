@@ -57,6 +57,17 @@ class VagasBuscaTests {
         assertThat(ids(new FiltroVagas(null, null, null, null, Ordem.ANTIGAS))).containsExactly("1", "2");
     }
 
+    @Test
+    void logoDeUmaVagaAbertaValeParaAsOutrasDaEmpresa() {
+        repositorio.salvar(usuario, List.of(new Vaga("3", "Analista", "Inter", null, null, null, "java")));
+        repositorio.salvarDetalhe(usuario, "1",
+                new DetalheVaga(null, null, null, null, null, null, "https://exemplo.com/logo.png", null));
+
+        assertThat(repositorio.listar(usuario, new FiltroVagas(null, "Inter", null, null, null)))
+                .extracting(Vaga::urlLogo)
+                .containsExactly("https://exemplo.com/logo.png", "https://exemplo.com/logo.png");
+    }
+
     private List<String> ids(FiltroVagas filtro) {
         return repositorio.listar(usuario, filtro).stream().map(Vaga::jobId).toList();
     }
