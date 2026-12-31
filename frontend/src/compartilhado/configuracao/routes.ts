@@ -5,6 +5,8 @@ export const ROTAS = {
   publicacoes: '/publicacoes',
   vagas: '/vagas',
   vagaDetalhe: '/vagas/:jobId',
+  empresas: '/empresas',
+  empresaDetalhe: '/empresas/:nome',
   calendario: '/calendario',
   contatos: '/contatos',
   configuracoes: '/configuracoes',

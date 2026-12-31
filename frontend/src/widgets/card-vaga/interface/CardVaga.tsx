@@ -28,7 +28,9 @@ export function CardVaga({ vaga }: CardVagaProps) {
         <div className={styles.empresaLinha}>
           <Avatar initials={iniciaisDaEmpresa(vaga.empresa)} variant="workspace" imagemUrl={vaga.urlLogo} />
           <p className={styles.empresa}>
-            {vaga.empresa}
+            <Link to={`${ROTAS.empresas}/${encodeURIComponent(vaga.empresa)}`} className={styles.linkEmpresa}>
+              {vaga.empresa}
+            </Link>
           </p>
         </div>
 
