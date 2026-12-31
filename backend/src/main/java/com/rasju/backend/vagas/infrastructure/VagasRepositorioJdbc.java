@@ -1,12 +1,17 @@
 package com.rasju.backend.vagas.infrastructure;
 
+import com.rasju.backend.compartilhado.infrastructure.TermosDeBusca;
 import com.rasju.backend.vagas.domain.DetalheVaga;
+import com.rasju.backend.vagas.domain.FiltroVagas;
+import com.rasju.backend.vagas.domain.FiltroVagas.Ordem;
 import com.rasju.backend.vagas.domain.Vaga;
 import com.rasju.backend.vagas.domain.VagaComDetalhe;
 import com.rasju.backend.vagas.domain.VagasRepositorio;
 import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -42,11 +47,40 @@ public class VagasRepositorioJdbc implements VagasRepositorio {
     }
 
     @Override
-    public List<Vaga> listar(String usuarioId) {
-        return jdbc.query(
-                "SELECT " + COLUNAS_VAGA + " FROM linkedin_vaga v WHERE v.usuario_id = ? "
-                        + "ORDER BY v.publicada_em DESC NULLS LAST, v.id",
-                (rs, n) -> vaga(rs), usuarioId);
+    public List<Vaga> listar(String usuarioId, FiltroVagas filtro) {
+        StringBuilder sql = new StringBuilder("SELECT ").append(COLUNAS_VAGA)
+                .append(" FROM linkedin_vaga v WHERE v.usuario_id = ?");
+        List<Object> parametros = new ArrayList<>();
+        parametros.add(usuarioId);
+
+        // Cada palavra pode estar na vaga ou nos detalhes; o UNION deixa cada tabela usar o seu índice
+        for (String termo : TermosDeBusca.de(filtro.busca())) {
+            sql.append(' ').append("""
+                     AND v.id IN (
+                        SELECT id FROM linkedin_vaga
+                        WHERE busca @@ (to_tsquery('rasju_pt', ?) || to_tsquery('rasju_simples', ?))
+                        UNION
+                        SELECT vaga_id FROM linkedin_vaga_detalhe
+                        WHERE busca @@ (to_tsquery('rasju_pt', ?) || to_tsquery('rasju_simples', ?)))""");
+            parametros.addAll(Collections.nCopies(4, termo));
+        }
+        if (filtro.empresa() != null) {
+            sql.append(" AND v.empresa = ?");
+            parametros.add(filtro.empresa());
+        }
+        if (filtro.localizacao() != null) {
+            sql.append(" AND v.localizacao = ?");
+            parametros.add(filtro.localizacao());
+        }
+        if (filtro.termoBusca() != null) {
+            sql.append(" AND v.termo_busca = ?");
+            parametros.add(filtro.termoBusca());
+        }
+        sql.append(filtro.ordem() == Ordem.ANTIGAS
+                ? " ORDER BY v.publicada_em ASC NULLS LAST, v.id"
+                : " ORDER BY v.publicada_em DESC NULLS LAST, v.id");
+
+        return jdbc.query(sql.toString(), (rs, n) -> vaga(rs), parametros.toArray());
     }
 
     @Override

@@ -3,6 +3,8 @@ package com.rasju.backend.vagas.interfaces;
 import com.rasju.backend.vagas.application.VagaBuscaIndisponivelException;
 import com.rasju.backend.vagas.application.VagaNaoEncontradaException;
 import com.rasju.backend.vagas.application.VagasService;
+import com.rasju.backend.vagas.domain.FiltroVagas;
+import com.rasju.backend.vagas.domain.FiltroVagas.Ordem;
 import com.rasju.backend.vagas.domain.Vaga;
 import com.rasju.backend.vagas.domain.VagaComDetalhe;
 import java.util.List;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -30,10 +33,15 @@ public class VagaController {
         this.usuarioDeTeste = usuarioDeTeste;
     }
 
-    /** Lista as vagas guardadas do usuário. */
+    /** Lista as vagas guardadas do usuário, com busca, filtros e ordem opcionais. */
     @GetMapping
-    public List<Vaga> listar() {
-        return vagas.listar(usuarioDeTeste);
+    public List<Vaga> listar(@RequestParam(required = false) String busca,
+                             @RequestParam(required = false) String empresa,
+                             @RequestParam(required = false) String localizacao,
+                             @RequestParam(required = false) String termoBusca,
+                             @RequestParam(required = false) Ordem ordem) {
+        FiltroVagas filtro = new FiltroVagas(busca, empresa, localizacao, termoBusca, ordem);
+        return vagas.listar(usuarioDeTeste, filtro);
     }
 
     /** Devolve uma vaga com os detalhes. Na primeira vez, consulta a fonte e guarda o resultado. */

@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.rasju.backend.vagas.application.VagaBuscaIndisponivelException;
 import com.rasju.backend.vagas.application.VagaNaoEncontradaException;
 import com.rasju.backend.vagas.application.VagasService;
+import com.rasju.backend.vagas.domain.FiltroVagas;
 import com.rasju.backend.vagas.domain.Vaga;
 import com.rasju.backend.vagas.domain.VagaComDetalhe;
 import java.util.List;
@@ -39,7 +40,7 @@ class VagaControllerTests {
 
     @Test
     void listaEDetalhaAsVagas() throws Exception {
-        when(vagas.listar("usuario")).thenReturn(List.of(VAGA));
+        when(vagas.listar("usuario", FiltroVagas.vazio())).thenReturn(List.of(VAGA));
         when(vagas.detalhar("usuario", "1")).thenReturn(new VagaComDetalhe(VAGA, null));
 
         mvc.perform(get("/api/vagas")).andExpect(jsonPath("$[0].jobId").value("1"));

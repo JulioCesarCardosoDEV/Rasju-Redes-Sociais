@@ -8,7 +8,12 @@ public interface VagasRepositorio {
 
     void salvar(String usuarioId, List<Vaga> vagas);
 
-    List<Vaga> listar(String usuarioId);
+    default List<Vaga> listar(String usuarioId) {
+        return listar(usuarioId, FiltroVagas.vazio());
+    }
+
+    /** Vagas guardadas do usuário que passam no filtro. */
+    List<Vaga> listar(String usuarioId, FiltroVagas filtro);
 
     /** Vaga com os detalhes já guardados, ou vazio se a vaga não existe para este usuário. */
     Optional<VagaComDetalhe> buscar(String usuarioId, String jobId);
