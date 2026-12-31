@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useVagas } from '@/compartilhado/dados/useVagas'
 import { ATALHOS, CabecalhoPagina, Carregando, DicaAtalho, useAtalho } from '@/compartilhado/interface'
 
-import { CardVaga } from './CardVaga'
+import { CardVaga } from '@/widgets/card-vaga'
 import { ModalBuscarVagas } from './modais/ModalBuscarVagas'
 import styles from './PaginaVagas.module.css'
 
