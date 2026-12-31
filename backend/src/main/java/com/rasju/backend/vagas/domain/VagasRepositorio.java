@@ -19,4 +19,7 @@ public interface VagasRepositorio {
     Optional<VagaComDetalhe> buscar(String usuarioId, String jobId);
 
     void salvarDetalhe(String usuarioId, String jobId, DetalheVaga detalhe);
+
+    /** Empresas das vagas guardadas, da que tem mais vagas para a que tem menos. */
+    List<Empresa> listarEmpresas(String usuarioId);
 }

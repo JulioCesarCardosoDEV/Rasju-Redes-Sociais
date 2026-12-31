@@ -2,6 +2,7 @@ package com.rasju.backend.vagas.infrastructure;
 
 import com.rasju.backend.compartilhado.infrastructure.TermosDeBusca;
 import com.rasju.backend.vagas.domain.DetalheVaga;
+import com.rasju.backend.vagas.domain.Empresa;
 import com.rasju.backend.vagas.domain.FiltroVagas;
 import com.rasju.backend.vagas.domain.FiltroVagas.Ordem;
 import com.rasju.backend.vagas.domain.Vaga;
@@ -114,6 +115,23 @@ public class VagasRepositorioJdbc implements VagasRepositorio {
                 detalhe.descricao(), detalhe.senioridade(), detalhe.tipoContrato(), detalhe.setores(),
                 detalhe.candidaturas(), detalhe.salario(), detalhe.urlLogo(), detalhe.urlEmpresa(),
                 usuarioId, jobId);
+    }
+
+    @Override
+    public List<Empresa> listarEmpresas(String usuarioId) {
+        return jdbc.query("""
+                SELECT v.empresa, count(*) AS vagas,
+                       (array_agg(d.url_logo ORDER BY d.buscado_em DESC) FILTER (WHERE d.url_logo IS NOT NULL))[1] AS url_logo,
+                       (array_agg(d.url_empresa ORDER BY d.buscado_em DESC) FILTER (WHERE d.url_empresa IS NOT NULL))[1] AS url_empresa,
+                       (array_agg(d.setores ORDER BY d.buscado_em DESC) FILTER (WHERE d.setores IS NOT NULL))[1] AS setores
+                FROM linkedin_vaga v
+                LEFT JOIN linkedin_vaga_detalhe d ON d.vaga_id = v.id
+                WHERE v.usuario_id = ?
+                GROUP BY v.empresa
+                ORDER BY count(*) DESC, v.empresa""",
+                (rs, n) -> new Empresa(rs.getString("empresa"), rs.getInt("vagas"), rs.getString("url_logo"),
+                        rs.getString("url_empresa"), rs.getString("setores")),
+                usuarioId);
     }
 
     private static Vaga vaga(ResultSet rs) throws SQLException {

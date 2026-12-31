@@ -1,8 +1,10 @@
 package com.rasju.backend.vagas;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.rasju.backend.vagas.domain.DetalheVaga;
+import com.rasju.backend.vagas.domain.Empresa;
 import com.rasju.backend.vagas.domain.FiltroVagas;
 import com.rasju.backend.vagas.domain.FiltroVagas.Ordem;
 import com.rasju.backend.vagas.domain.Vaga;
@@ -66,6 +68,15 @@ class VagasBuscaTests {
         assertThat(repositorio.listar(usuario, new FiltroVagas(null, "Inter", null, null, null)))
                 .extracting(Vaga::urlLogo)
                 .containsExactly("https://exemplo.com/logo.png", "https://exemplo.com/logo.png");
+    }
+
+    @Test
+    void agrupaAsVagasPorEmpresa() {
+        repositorio.salvar(usuario, List.of(new Vaga("3", "Analista", "Inter", null, null, null, "java")));
+
+        assertThat(repositorio.listarEmpresas(usuario))
+                .extracting(Empresa::nome, Empresa::vagas)
+                .containsExactly(tuple("Inter", 2), tuple("Stone", 1));
     }
 
     private List<String> ids(FiltroVagas filtro) {

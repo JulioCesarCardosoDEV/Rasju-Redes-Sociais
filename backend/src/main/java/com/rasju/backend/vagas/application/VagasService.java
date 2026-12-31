@@ -2,6 +2,7 @@ package com.rasju.backend.vagas.application;
 
 import com.rasju.backend.vagas.domain.CriterioBusca;
 import com.rasju.backend.vagas.domain.DetalheVaga;
+import com.rasju.backend.vagas.domain.Empresa;
 import com.rasju.backend.vagas.domain.FiltroVagas;
 import com.rasju.backend.vagas.domain.Vaga;
 import com.rasju.backend.vagas.domain.VagaComDetalhe;
@@ -39,6 +40,10 @@ public class VagasService {
 
     public List<Vaga> listar(String usuarioId, FiltroVagas filtro) {
         return repositorio.listar(usuarioId, filtro);
+    }
+
+    public List<Empresa> listarEmpresas(String usuarioId) {
+        return repositorio.listarEmpresas(usuarioId);
     }
 
     /** Devolve a vaga com detalhes. Só consulta a fonte na primeira vez, e guarda o resultado. */
