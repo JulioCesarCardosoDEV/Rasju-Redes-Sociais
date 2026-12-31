@@ -82,6 +82,10 @@ A `V1` cria 27 tabelas. Destas, 11 são usadas pelo código:
 
 As outras 16 existem no banco, mas nenhum código do repositório as usa: `linkedin_aprendizado`, `linkedin_busca`, `linkedin_candidatura`, `linkedin_comentario`, `linkedin_compartilhamento`, `linkedin_email`, `linkedin_empresa_seguida`, `linkedin_evento`, `linkedin_grupo`, `linkedin_item_salvo`, `linkedin_metrica`, `linkedin_pagamento`, `linkedin_preferencia_vaga`, `linkedin_reacao`, `linkedin_vaga_salva`, `linkedin_voto`.
 
+## Busca textual
+
+A `V5` adiciona a coluna gerada `busca` (tsvector) com índice GIN em `linkedin_publicacao`, `linkedin_vaga` e `linkedin_vaga_detalhe`. Ela usa a extensão `unaccent` e duas configurações: `rasju_pt` (radical da palavra) e `rasju_simples` (começo da palavra). As tabelas de vagas são `linkedin_vaga` e `linkedin_vaga_detalhe`.
+
 ## Testes
 
 Os testes do backend rodam no banco `rasju` configurado em `application.properties`. Não existe um banco separado para teste. Cada teste faz rollback do que grava, mas um banco de teste próprio ainda não foi configurado.
