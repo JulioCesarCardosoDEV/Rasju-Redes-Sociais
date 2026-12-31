@@ -40,8 +40,8 @@ export function urlImagemPublicacao(id: number): string {
 }
 
 /** Busca as publicações salvas no banco. */
-export async function buscarPublicacoes(): Promise<Publicacao[]> {
-  const resposta = await fetch('/api/publicacoes')
+export async function buscarPublicacoes(filtros = '', sinal?: AbortSignal): Promise<Publicacao[]> {
+  const resposta = await fetch(`/api/publicacoes?${filtros}`, { signal: sinal })
   if (!resposta.ok) throw new Error(`Falha ao consultar as publicações: ${resposta.status}`)
   return resposta.json()
 }

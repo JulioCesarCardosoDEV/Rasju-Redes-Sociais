@@ -9,8 +9,8 @@ export interface Vaga {
   termoBusca: string
 }
 
-export async function buscarVagas(): Promise<Vaga[]> {
-  const resposta = await fetch('/api/vagas')
+export async function buscarVagas(filtros = '', sinal?: AbortSignal): Promise<Vaga[]> {
+  const resposta = await fetch(`/api/vagas?${filtros}`, { signal: sinal })
   if (!resposta.ok) throw new Error(`Falha ao consultar as vagas: ${resposta.status}`)
   return resposta.json()
 }

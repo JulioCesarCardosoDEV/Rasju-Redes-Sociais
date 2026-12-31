@@ -10,4 +10,9 @@ export const ATALHOS = {
     teclas: 'Alt + N',
     descricao: 'Abre “Nova publicação” em Publicações e “Buscar vagas” em Vagas',
   },
+  pesquisar: {
+    letra: 'p',
+    teclas: 'Alt + P',
+    descricao: 'Vai para o campo de pesquisa em Publicações e em Vagas',
+  },
 } satisfies Record<string, Atalho>
