@@ -3,36 +3,32 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-borda-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--sombra-card);
   background: var(--color-bg);
   overflow: hidden;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .root:hover {
-  box-shadow: 0 14px 32px rgb(41 61 76 / 0.3);
+  box-shadow: 0 20px 40px rgb(41 61 76 / 0.36);
   transform: translateY(-4px);
 }
 
-.capa {
-  display: flex;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3);
-  background: linear-gradient(135deg, var(--color-brand), var(--color-accent));
-}
-
-.tituloCapa {
+.titulo {
+  display: -webkit-box;
+  min-height: 2.7em;
   margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-titulo);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   line-height: 1.35;
-  text-align: center;
-  color: var(--color-text-on-dark);
+  color: var(--color-texto-card);
   overflow-wrap: anywhere;
 }
 
@@ -40,8 +36,8 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
+  gap: 6px;
+  padding: var(--space-3);
 }
 
 .empresaLinha {
@@ -54,9 +50,10 @@
 .empresa {
   min-width: 0;
   margin: 0;
-  font-size: var(--font-size-md);
+  font-family: var(--font-titulo);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  color: var(--color-texto-card);
   overflow-wrap: anywhere;
 }
 
@@ -65,15 +62,19 @@
   display: flex;
   align-items: center;
   gap: 6px;
+  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--color-texto-card);
+}
+
+.local {
+  font-weight: var(--font-weight-medium);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  align-self: flex-start;
   font-size: var(--font-size-sm);
   color: var(--color-primary);
   text-decoration: none;
@@ -90,6 +91,10 @@
   inset: 0;
 }
 
+.local {
+  font-weight: var(--font-weight-medium);
+}
+
 .link {
   position: relative;
   z-index: 1;
@@ -102,20 +107,36 @@
 .rodape {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
-  margin: auto 0 0;
-  padding: var(--space-3) 0 0;
-  border-top: 1px solid var(--color-border);
-  list-style: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: auto calc(-1 * var(--space-3)) 0;
+  padding: var(--space-2) var(--space-3) 0;
+  border-top: 1px solid var(--color-borda-card);
+}
+
+.textoOculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .busca {
+  align-self: flex-start;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   padding: 2px var(--space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
   background: var(--color-surface-badge);
-  border: 1px solid var(--color-border);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-muted);
+  border: 1px solid var(--color-borda-card);
+  font-size: var(--font-size-sm);
+  color: var(--color-texto-card);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -126,4 +147,10 @@
   .root:hover {
     transform: none;
   }
+}
+
+.empresaLinha > span:first-child {
+  border: 1px solid var(--color-borda-card);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-titulo-pagina);
 }

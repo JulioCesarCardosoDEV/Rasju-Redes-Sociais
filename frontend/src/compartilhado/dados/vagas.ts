@@ -7,6 +7,8 @@ export interface Vaga {
   publicadaEm: string | null
   link: string | null
   termoBusca: string
+  /** Conhecido depois que alguma vaga da empresa é aberta */
+  urlLogo: string | null
 }
 
 export async function buscarVagas(filtros = '', sinal?: AbortSignal): Promise<Vaga[]> {

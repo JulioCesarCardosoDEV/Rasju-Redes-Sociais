@@ -2,6 +2,7 @@ import { ExternalLink, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 
 import { ROTAS } from '@/compartilhado/configuracao'
+import { iniciaisDaEmpresa } from '@/compartilhado/dados/iniciaisEmpresa'
 import type { Vaga } from '@/compartilhado/dados/vagas'
 import { Avatar, IconeLinkedin } from '@/compartilhado/interface'
 
@@ -17,33 +18,25 @@ function formatarData(data: string | null) {
   return `${dia}/${mes}/${ano}`
 }
 
-function iniciaisDaEmpresa(nome: string) {
-  return nome
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((palavra) => palavra[0].toUpperCase())
-    .join('')
-}
 
 export function CardVaga({ vaga }: CardVagaProps) {
   const publicadaEm = formatarData(vaga.publicadaEm)
 
   return (
     <article className={styles.root}>
-      <div className={styles.capa}>
-        <h3 className={styles.tituloCapa}>
-          <Link to={`${ROTAS.vagas}/${vaga.jobId}`} className={styles.linkCard}>
+      <div className={styles.corpo}>
+        <div className={styles.empresaLinha}>
+          <Avatar initials={iniciaisDaEmpresa(vaga.empresa)} variant="workspace" imagemUrl={vaga.urlLogo} />
+          <p className={styles.empresa}>
+            {vaga.empresa}
+          </p>
+        </div>
+
+        <h3 className={styles.titulo}>
+          <Link to={`${ROTAS.vagas}/${vaga.jobId}`} className={styles.linkCard} title={vaga.titulo}>
             {vaga.titulo}
           </Link>
         </h3>
-      </div>
-
-      <div className={styles.corpo}>
-        <div className={styles.empresaLinha}>
-          <Avatar initials={iniciaisDaEmpresa(vaga.empresa)} variant="workspace" />
-          <p className={styles.empresa}>{vaga.empresa}</p>
-        </div>
 
         {vaga.localizacao && (
           <span className={styles.local}>
@@ -52,21 +45,21 @@ export function CardVaga({ vaga }: CardVagaProps) {
           </span>
         )}
 
-        <span className={styles.origem}>
-          <IconeLinkedin size={14} />
-          LinkedIn
-          {publicadaEm && ` · publicada em ${publicadaEm}`}
-        </span>
-
-        {vaga.link && (
-          <a className={styles.link} href={vaga.link} target="_blank" rel="noopener noreferrer">
-            <ExternalLink size={14} aria-hidden="true" />
-            Ver vaga
-          </a>
-        )}
+        <span className={styles.busca}>Busca: {vaga.termoBusca}</span>
 
         <div className={styles.rodape}>
-          <span className={styles.busca}>Busca: {vaga.termoBusca}</span>
+          <span className={styles.origem}>
+            <IconeLinkedin size={14} />
+            <span className={styles.textoOculto}>LinkedIn</span>
+            {publicadaEm}
+          </span>
+
+          {vaga.link && (
+            <a className={styles.link} href={vaga.link} target="_blank" rel="noopener noreferrer">
+              <ExternalLink size={14} aria-hidden="true" />
+              Ver vaga
+            </a>
+          )}
         </div>
       </div>
     </article>
