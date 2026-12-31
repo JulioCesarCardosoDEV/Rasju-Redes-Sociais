@@ -1,5 +1,8 @@
 package com.rasju.backend.publicacoes.infrastructure;
 
+import com.rasju.backend.compartilhado.infrastructure.TermosDeBusca;
+import com.rasju.backend.publicacoes.application.cadastro.FiltroPublicacoes;
+import com.rasju.backend.publicacoes.application.cadastro.FiltroPublicacoes.Ordem;
 import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta;
 import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta.PublicacaoListada;
 import com.rasju.backend.publicacoes.domain.Publicacao;
@@ -11,6 +14,7 @@ import com.rasju.backend.publicacoes.domain.PublicacaoParaSalvarNoSistema;
 import com.rasju.backend.publicacoes.domain.PublicacaoRepositorio;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -36,11 +40,40 @@ public class PublicacaoRepositorioJdbc implements PublicacaoRepositorio, Publica
     }
 
     @Override
-    public List<PublicacaoListada> listarPorUsuario(String usuarioId) {
-        // A data importada é só um texto ("há 1 ano"), então vale a ordem da importação
-        return jdbc.query(SELECAO + " WHERE c.usuario_id = ? ORDER BY p.id",
+    public List<PublicacaoListada> pesquisar(String usuarioId, FiltroPublicacoes filtro) {
+        StringBuilder sql = new StringBuilder(SELECAO).append(" WHERE c.usuario_id = ?");
+        List<Object> parametros = new ArrayList<>();
+        parametros.add(usuarioId);
+
+        for (String termo : TermosDeBusca.de(filtro.busca())) {
+            sql.append(" AND p.busca @@ (to_tsquery('rasju_pt', ?) || to_tsquery('rasju_simples', ?))");
+            parametros.add(termo);
+            parametros.add(termo);
+        }
+        if (filtro.tipo() != null) {
+            sql.append(" AND p.tipo = ?");
+            parametros.add(filtro.tipo().name().toLowerCase(Locale.ROOT));
+        }
+        if (filtro.comImagem() != null) {
+            sql.append(" AND EXISTS (SELECT 1 FROM linkedin_publicacao_imagem i WHERE i.publicacao_id = p.id) = ?");
+            parametros.add(filtro.comImagem());
+        }
+        sql.append(" ORDER BY ").append(ordenacao(filtro.ordem()));
+
+        return jdbc.query(sql.toString(),
                 (rs, n) -> new PublicacaoListada(publicacao(rs), rs.getString("publicado_em_relativo")),
-                usuarioId);
+                parametros.toArray());
+    }
+
+    /** A data importada é só um texto ("há 1 ano"), então a ordem padrão é a da importação. */
+    private static String ordenacao(Ordem ordem) {
+        return switch (ordem) {
+            case IMPORTACAO -> "p.id";
+            case CURTIDAS -> "p.curtidas DESC NULLS LAST, p.id";
+            case COMENTARIOS -> "p.comentarios DESC NULLS LAST, p.id";
+            case COMPARTILHAMENTOS -> "p.compartilhamentos DESC NULLS LAST, p.id";
+            case IMPRESSOES -> "p.impressoes DESC NULLS LAST, p.id";
+        };
     }
 
     @Override

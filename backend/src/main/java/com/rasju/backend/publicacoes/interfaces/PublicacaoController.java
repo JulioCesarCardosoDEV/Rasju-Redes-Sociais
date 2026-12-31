@@ -1,5 +1,7 @@
 package com.rasju.backend.publicacoes.interfaces;
 
+import com.rasju.backend.publicacoes.application.cadastro.FiltroPublicacoes;
+import com.rasju.backend.publicacoes.application.cadastro.FiltroPublicacoes.Ordem;
 import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao;
 import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao.Destino;
 import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
@@ -40,10 +42,14 @@ public class PublicacaoController {
         this.usuarioDeTeste = usuarioDeTeste;
     }
 
-    /** Lista as publicações do usuário. Responde 200 com lista vazia se não houver nenhuma. */
+    /** Lista as publicações do usuário, com busca, filtros e ordem opcionais. Responde 200 mesmo se vazia. */
     @GetMapping
-    public List<PublicacaoResposta> listar() {
-        return publicacoes.listar(usuarioDeTeste).stream().map(PublicacaoResposta::de).toList();
+    public List<PublicacaoResposta> listar(@RequestParam(required = false) String busca,
+                                           @RequestParam(required = false) Tipo tipo,
+                                           @RequestParam(required = false) Boolean comImagem,
+                                           @RequestParam(required = false) Ordem ordem) {
+        FiltroPublicacoes filtro = new FiltroPublicacoes(busca, tipo, comImagem, ordem);
+        return publicacoes.listar(usuarioDeTeste, filtro).stream().map(PublicacaoResposta::de).toList();
     }
 
     /** Diz se é possível publicar direto no LinkedIn agora. */

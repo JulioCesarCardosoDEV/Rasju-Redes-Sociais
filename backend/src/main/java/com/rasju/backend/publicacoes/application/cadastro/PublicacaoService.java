@@ -37,6 +37,11 @@ public class PublicacaoService {
     }
 
     @Transactional(readOnly = true)
+    public List<PublicacaoListada> listar(String usuarioId, FiltroPublicacoes filtro) {
+        return consulta.pesquisar(usuarioId, filtro);
+    }
+
+    @Transactional(readOnly = true)
     public Optional<PublicacaoImagem> buscarImagem(String usuarioId, long publicacaoId) {
         return repositorio.lerImagem(usuarioId, publicacaoId);
     }
