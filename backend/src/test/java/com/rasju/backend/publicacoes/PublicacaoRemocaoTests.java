@@ -2,9 +2,9 @@ package com.rasju.backend.publicacoes;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao;
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.PublicacaoService;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoService;
 import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

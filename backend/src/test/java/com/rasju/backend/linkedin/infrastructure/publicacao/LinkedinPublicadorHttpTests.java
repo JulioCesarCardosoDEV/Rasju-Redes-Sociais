@@ -15,8 +15,8 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
-import com.rasju.backend.publicacoes.application.PublicacaoNoLinkedinIndisponivelException;
-import com.rasju.backend.publicacoes.application.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
+import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
 import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 import java.time.Instant;
 import java.util.Optional;

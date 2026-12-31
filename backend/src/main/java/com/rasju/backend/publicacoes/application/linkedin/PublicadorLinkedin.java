@@ -1,4 +1,4 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.application.linkedin;
 
 import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 

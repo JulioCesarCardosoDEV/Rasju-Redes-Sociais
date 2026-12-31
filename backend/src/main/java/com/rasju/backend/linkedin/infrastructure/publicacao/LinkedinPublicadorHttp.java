@@ -4,8 +4,8 @@ import com.rasju.backend.linkedin.infrastructure.configuracao.LinkedinConfigurac
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.rasju.backend.linkedin.domain.LinkedinConta;
 import com.rasju.backend.linkedin.domain.LinkedinContaRepositorio;
-import com.rasju.backend.publicacoes.application.PublicacaoNoLinkedinIndisponivelException;
-import com.rasju.backend.publicacoes.application.PublicadorLinkedin;
+import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin;
 import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 import java.net.URI;
 import java.net.URLEncoder;

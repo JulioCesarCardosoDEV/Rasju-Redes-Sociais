@@ -1,5 +1,7 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.application.cadastro;
 
+import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
@@ -12,8 +14,8 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
 import com.rasju.backend.publicacoes.domain.Publicacao;
 import com.rasju.backend.publicacoes.domain.Publicacao.Origem;
 import com.rasju.backend.publicacoes.domain.Publicacao.Rede;

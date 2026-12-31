@@ -1,6 +1,6 @@
 package com.rasju.backend.publicacoes.interfaces;
 
-import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta.PublicacaoListada;
 import com.rasju.backend.publicacoes.domain.Publicacao;
 import com.rasju.backend.publicacoes.domain.Publicacao.Origem;
 import com.rasju.backend.publicacoes.domain.Publicacao.Rede;

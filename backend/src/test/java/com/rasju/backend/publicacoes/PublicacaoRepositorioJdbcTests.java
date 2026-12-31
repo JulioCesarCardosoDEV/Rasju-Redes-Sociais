@@ -2,8 +2,8 @@ package com.rasju.backend.publicacoes;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.rasju.backend.publicacoes.application.PublicacaoConsulta;
-import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta.PublicacaoListada;
 import com.rasju.backend.publicacoes.domain.Publicacao;
 import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
 import com.rasju.backend.publicacoes.domain.PublicacaoRepositorio;

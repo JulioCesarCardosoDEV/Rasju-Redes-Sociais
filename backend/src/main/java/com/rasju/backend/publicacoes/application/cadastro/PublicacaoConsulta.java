@@ -1,4 +1,4 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.application.cadastro;
 
 import com.rasju.backend.publicacoes.domain.Publicacao;
 import java.util.List;

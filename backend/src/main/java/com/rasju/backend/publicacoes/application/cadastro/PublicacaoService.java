@@ -1,8 +1,10 @@
-package com.rasju.backend.publicacoes.application;
+package com.rasju.backend.publicacoes.application.cadastro;
 
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.PublicacaoConsulta.PublicacaoListada;
-import com.rasju.backend.publicacoes.application.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
+import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoConsulta.PublicacaoListada;
+import com.rasju.backend.publicacoes.application.linkedin.PublicadorLinkedin.PublicacaoCriadaNoLinkedin;
 import com.rasju.backend.publicacoes.domain.ConteudoPublicacao;
 import com.rasju.backend.publicacoes.domain.Publicacao;
 import com.rasju.backend.publicacoes.domain.PublicacaoImagem;

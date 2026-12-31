@@ -1,9 +1,9 @@
 package com.rasju.backend.publicacoes.interfaces;
 
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao;
-import com.rasju.backend.publicacoes.application.PedidoCadastroPublicacao.Destino;
-import com.rasju.backend.publicacoes.application.PublicacaoNoLinkedinIndisponivelException;
-import com.rasju.backend.publicacoes.application.PublicacaoService;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao;
+import com.rasju.backend.publicacoes.application.cadastro.PedidoCadastroPublicacao.Destino;
+import com.rasju.backend.publicacoes.application.linkedin.PublicacaoNoLinkedinIndisponivelException;
+import com.rasju.backend.publicacoes.application.cadastro.PublicacaoService;
 import com.rasju.backend.publicacoes.domain.Publicacao.Tipo;
 import com.rasju.backend.publicacoes.domain.PublicacaoImagem;
 import java.io.IOException;
