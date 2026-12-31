@@ -1,4 +1,4 @@
-import { ChartNoAxesColumn, ExternalLink, MessageCircle, Pencil, Repeat2, ThumbsUp, Trash2 } from 'lucide-react'
+import { ChartNoAxesColumn, ExternalLink, ImageOff, MessageCircle, Pencil, Repeat2, ThumbsUp, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { urlImagemPublicacao, type Publicacao } from '@/compartilhado/dados/publicacoes'
@@ -43,19 +43,47 @@ export function CardPublicacao({ publicacao, onEditar, onRemover }: CardPublicac
           />
         </>
       ) : (
-        <div className={styles.capa}>
-          <h3 className={styles.assuntoCapa}>{assunto}</h3>
+        <div className={styles.semImagem}>
+          <ImageOff size={20} aria-hidden="true" />
+          Sem imagem
         </div>
       )}
 
       <div className={styles.corpo}>
-        {publicacao.temImagem && <h3 className={styles.assunto}>{assunto}</h3>}
+        <h3 className={styles.assunto} title={assunto}>
+          {assunto}
+        </h3>
 
-        <span className={styles.origem}>
-          {publicacao.origem === 'LINKEDIN' && <IconeLinkedin size={14} />}
-          {publicacao.origem === 'LINKEDIN' ? 'LinkedIn' : 'Sistema'}
-          {publicacao.publicadoEmRelativo && ` · ${publicacao.publicadoEmRelativo}`}
-        </span>
+        <div className={styles.resumo}>
+          {metricas.length > 0 ? (
+            <ul className={styles.metricas}>
+              {metricas.map(({ singular, plural, valor, icone: Icone }) => {
+                const rotulo = valor === 1 ? singular : plural
+                return (
+                  <li key={plural} className={styles.metrica} title={rotulo}>
+                    <Icone size={14} aria-hidden="true" />
+                    {valor?.toLocaleString('pt-BR')}
+                    <span className={styles.textoOculto}> {rotulo}</span>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <span className={styles.semMetricas}>Sem métricas</span>
+          )}
+
+          <span className={styles.origem}>
+            {publicacao.origem === 'LINKEDIN' ? (
+              <>
+                <IconeLinkedin size={14} />
+                <span className={styles.textoOculto}>LinkedIn</span>
+              </>
+            ) : (
+              !publicacao.publicadoEmRelativo && 'Sistema'
+            )}
+            {publicacao.publicadoEmRelativo}
+          </span>
+        </div>
 
         {publicacao.url && (
           <a className={styles.link} href={publicacao.url} target="_blank" rel="noopener noreferrer">
@@ -64,31 +92,14 @@ export function CardPublicacao({ publicacao, onEditar, onRemover }: CardPublicac
           </a>
         )}
 
-        {metricas.length > 0 ? (
-          <ul className={styles.metricas}>
-            {metricas.map(({ singular, plural, valor, icone: Icone }) => {
-              const rotulo = valor === 1 ? singular : plural
-              return (
-                <li key={plural} className={styles.metrica} title={rotulo}>
-                  <Icone size={14} aria-hidden="true" />
-                  {valor?.toLocaleString('pt-BR')}
-                  <span className={styles.textoOculto}> {rotulo}</span>
-                </li>
-              )
-            })}
-          </ul>
-        ) : (
-          <span className={styles.semMetricas}>Sem métricas</span>
-        )}
-
         <div className={styles.acoes}>
-          <button type="button" className={styles.botaoAcao} onClick={() => onEditar(publicacao)}>
-            <Pencil size={14} aria-hidden="true" />
-            Editar
-          </button>
           <button type="button" className={`${styles.botaoAcao} ${styles.botaoPerigo}`} onClick={() => onRemover(publicacao)}>
             <Trash2 size={14} aria-hidden="true" />
             Remover
+          </button>
+          <button type="button" className={`${styles.botaoAcao} ${styles.botaoEditar}`} onClick={() => onEditar(publicacao)}>
+            <Pencil size={14} aria-hidden="true" />
+            Editar
           </button>
         </div>
       </div>

@@ -2,56 +2,55 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  border: 1px solid var(--color-border-medium);
-  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-borda-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--sombra-card);
   background: var(--color-bg);
   overflow: hidden;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .root:hover {
-  box-shadow: 0 14px 32px rgb(41 61 76 / 0.3);
+  box-shadow: 0 20px 40px rgb(41 61 76 / 0.36);
   transform: translateY(-4px);
 }
 
 .botaoImagem {
   display: block;
-  width: 100%;
+  margin: var(--space-2) var(--space-2) 0;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-imagem);
   background: none;
   cursor: zoom-in;
 }
 
+.imagem,
+.semImagem {
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-imagem);
+  background: var(--color-surface);
+}
+
 .imagem {
   display: block;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1);
+  object-fit: contain;
 }
 
-.capa {
+.semImagem {
   display: flex;
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-3);
-  background: linear-gradient(135deg, var(--color-brand), var(--color-accent));
-}
-
-.assuntoCapa {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.35;
-  text-align: center;
-  color: var(--color-text-on-dark);
-  overflow-wrap: anywhere;
+  gap: var(--space-1);
+  width: auto;
+  margin: var(--space-2) var(--space-2) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
 }
 
 .corpo {
@@ -59,7 +58,7 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-2);
-  padding: var(--space-4);
+  padding: var(--space-1) var(--space-3) var(--space-3);
 }
 
 .link {
@@ -77,62 +76,87 @@
 }
 
 .acoes {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: auto calc(-1 * var(--space-3)) 0;
+  padding: var(--space-3) var(--space-3) 0;
+  border-top: 1px solid var(--color-borda-card);
 }
 
 .botaoAcao {
   display: inline-flex;
+  min-height: 28px;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
-  padding: 0;
-  border: 0;
-  background: none;
+  padding: 0 var(--space-2);
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
   font: inherit;
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-.botaoAcao:hover {
+.botaoEditar {
   color: var(--color-primary);
 }
 
+.botaoEditar:hover {
+  background: var(--color-primary-soft);
+}
+
+.botaoPerigo {
+  color: var(--color-danger);
+}
+
 .botaoPerigo:hover {
-  color: var(--color-danger, #b42318);
+  background: var(--color-danger-soft);
 }
 
 .assunto {
+  display: -webkit-box;
+  min-height: 2.8em;
   margin: 0;
-  font-size: var(--font-size-md);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-titulo);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
   line-height: 1.4;
-  color: var(--color-text);
+  color: var(--color-texto-card);
   overflow-wrap: anywhere;
+}
+
+.resumo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--font-size-sm);
 }
 
 .origem {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
-}
-
-.metricas,
-.semMetricas {
-  margin: auto 0 0;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--font-size-sm);
+  margin-left: auto;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-texto-card);
 }
 
 .metricas {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  padding-left: 0;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
@@ -142,11 +166,16 @@
   align-items: center;
   gap: 5px;
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-body);
+  color: var(--color-texto-card);
+}
+
+.metrica svg {
+  color: var(--color-text-muted);
 }
 
 .semMetricas {
-  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-texto-card);
 }
 
 .textoOculto {
